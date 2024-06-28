@@ -1,0 +1,402 @@
+\textbf{(Th)} Площадь треугольника равна половине произведения длины высоты и длины стороны, к которой проведена высота.
+
+\begin{center}
+    \begin{asy}
+        size(7cm);
+    
+        point A = (2,4), B = (0,0), C = (6,0), D = (8,4);
+    
+        dot("$A$", A, NW, PointPen);
+        dot("$B$", B, SW, PointPen);
+        dot("$C$", C, SE, PointPen);
+        dot("$D$", D, NE, PointPen);
+        
+        line AB = line(A, false, B, false);
+        line BC = line(B, false, C, false);
+        line CA = line(C, false, A, false);
+
+        line AD = line(A, false, D, false);
+        line CD = line(C, false, D, false);
+
+        draw(AB); draw(Label("$a$", Relative(0.5), align=S), BC); draw(CA);
+        draw(AD, p=dashed); draw(CD, p=dashed);
+
+        point H = PerpendicularBase(A, BC);
+        dot("$H$", H, S, PointPen);
+
+        line AH = line(A, false, H, false);
+        draw(Label("$h_a$", Relative(0.5), align=E), AH);
+        perpendicularmark(AH, BC, quarter=3);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $\triangle{ABC}$, в котором проведена высота $AH$. Пусть $h_a = AH$, $a = BC$.
+
+Докажем, что $S_{ABC} = \frac{h_a \cdot a}{2}$.
+
+Достроим $\triangle{ABC}$ до параллелограмма $ABCD$.
+
+$\triangle{ABC} = \triangle{CDA}$ - по 3 сторонам ($AC$ - общая, $BC = AD$ и $AB = CD$) $\Rightarrow S_{ABC} = S_{ADB}$ - по 2 второму свойству площади $\Rightarrow$
+
+$\Rightarrow S_{ABC} = \frac{S_{ABCD}}{2} = \frac{AH \cdot BC}{2} = \frac{h_{a} \cdot a}{2}$
+
+\newpage
+
+Следствия:
+\begin{enumerate}
+    \item Площадь прямоугольного треугольника равна половине произведения катетов.
+
+    \begin{center}
+        \begin{asy}
+            size(5cm);
+        
+            point A = (0,3), B = (4,0), C = (0,0);
+        
+            dot("$A$", A, NW, PointPen);
+            dot("$B$", B, SE, PointPen);
+            dot("$C$", C, SW, PointPen);
+            
+            line AB = line(A, false, B, false);
+            line BC = line(B, false, C, false);
+            line AC = line(A, false, C, false);
+    
+            draw(AB); draw(BC); draw(AC);
+            perpendicularmark(AC, BC, quarter=2);
+        \end{asy}
+    \end{center}
+
+    \textbf{Доказательство.} Рассмотрим прямоугольный треугольник \\ $\triangle{ABC}$ с прямым углом $\angle C$.
+
+    Докажем, что $S_{ABC} = \frac{BC \cdot AC}{2}$.
+
+    $S_{\triangle{ABC}} = \frac{h_a \cdot a}{2}, \ a = BC, \ h_a = AC \Rightarrow S_{\triangle{ABC}} = \frac{BC \cdot AC}{2}$
+
+    \item В прямоугольном треугольнике высота, проведенная к гипотенузе, равна произведению катетов, деленному на гипотенузу.
+
+    \begin{center}
+        \begin{asy}
+            size(5cm);
+        
+            point A = (0,3), B = (4,0), C = (0,0);
+        
+            dot("$A$", A, NW, PointPen);
+            dot("$B$", B, SE, PointPen);
+            dot("$C$", C, SW, PointPen);
+            
+            line AB = line(A, false, B, false);
+            line BC = line(B, false, C, false);
+            line AC = line(A, false, C, false);
+    
+            draw(AB); draw(BC); draw(AC);
+            perpendicularmark(AC, BC, quarter=2);
+    
+            point H = PerpendicularBase(C, AB);
+            line CH = line(C, false, H, false);
+            
+            dot("$H$", H, NE, PointPen);
+            draw(CH);
+    
+            perpendicularmark(AB, CH, quarter=4);
+        \end{asy}
+    \end{center}
+
+    \textbf{Доказательство.} Рассмотрим прямоугольный треугольник \\ $\triangle{ABC}$ с прямым углом $\angle C$, в котором проведена высота $CH$.
+
+    Докажем, что $CH = \frac{AC \cdot BC}{AB}$.
+    
+    $S_{\triangle{ABC}} = \frac{AC \cdot BC}{2}$ - по 1 следствию из площади треугольника
+    
+    $S_{\triangle{ABC}} = \frac{AB \cdot CH}{2}$ как площадь треугольника
+    
+    $\Rightarrow AC \cdot BC = AB \cdot CH \Rightarrow CH = \frac{AC \cdot BC}{AB}$
+
+    \item Площади треугольников с равными высотами относятся как стороны, к которым проведены высоты.
+
+    \begin{center}
+        \begin{asy}
+            size(10cm);
+        
+            triangle t1 = triangle((2,4), (0,0), (6,0));
+            triangle t2 = triangle((12,4), (11,0), (18,0));
+    
+            DrawTriangle(t1, LA="$A_1$", LB="$B_1$", LC="$C_1$");
+            DrawTriangle(t2, LA="$A_2$", LB="$B_2$", LC="$C_2$");
+    
+            point H1 = foot(t1.BC);
+            line A1H1 = altitude(t1.BC);
+            draw(segment(A1H1));
+            dot("$H_1$", H1, S, PointPen);
+            perpendicularmark(t1.BC, A1H1, quarter=1);
+    
+            point H2 = foot(t2.BC);
+            line A2H2 = altitude(t2.BC);
+            draw(segment(A2H2));
+            dot("$H_2$", H2, S, PointPen);
+            perpendicularmark(t2.BC, A2H2, quarter=1);
+        \end{asy}
+    \end{center}
+
+    \textbf{Доказательство.} Рассмотрим треугольники $\triangle{A_1B_1C_1}$ и \\ $\triangle{A_2B_2C_2}$ с равными высотами $A_1H_1$ и $A_2H_2$.
+
+    Докажем, что $\frac{S_{A_1B_1C_1}}{S_{A_2B_2C_2}} = \frac{B_1C_1}{B_2C_2}$.
+    
+    $A_1H_1 = A_2H_2$, $S_{A_1B_1C_1} = \frac{B_1C_1 \cdot A_1H_1}{2}$, $S_{A_2B_2C_2} = \frac{B_2C_2 \cdot A_2H_2}{2} \Rightarrow$
+
+    $\Rightarrow \frac{S_{A_1B_1C_1}}{S_{A_2B_2C_2}} = \frac{B_1C_1 \cdot A_1H_1}{B_2C_2 \cdot A_2H_2} = \frac{B_1C_1}{B_2C_2}$
+
+    \item Если угол одного треугольника равен углу другого треугольника, то площади этих треугольников относятся как произведения сторон, заключающих равные углы.
+
+    \begin{center}
+        \begin{asy}
+            size(7cm);
+        
+            point A = (0,0), B1 = (4,3), C1 = (5,0), B2 = (9,6.75), C2 = (7,0);
+        
+            dot("$A_1 (A_2)$", A, SW, PointPen);
+            dot("$B_1$", B1, NW, PointPen);
+            dot("$C_1$", C1, S, PointPen);
+            dot("$B_2$", B2, NW, PointPen);
+            dot("$C_2$", C2, S, PointPen);
+            
+            line AB = line(A, false, B2, true);
+            line AC = line(A, false, C2, true);
+    
+            draw(AB); draw(AC);
+    
+            line B1C1 = line(B1, false, C1, false);
+            line B2C2 = line(B2, false, C2, false);
+    
+            draw(B1C1); draw(B2C2);
+
+
+            line C1B2 = line(C1, false, B2, false);
+            draw(C1B2, dashed);
+    
+            point H1 = PerpendicularBase(C1, AB);
+            line C1H1 = line(C1, false, H1, false);
+            point H2 = PerpendicularBase(B2, AC);
+            line B2H2 = line(B2, false, H2, false);
+    
+            dot("$H_1$", H1, NW, PointPen);
+            dot("$H_2$", H2, S, PointPen);
+    
+            draw(C1H1); draw(B2H2);
+    
+            perpendicularmark(C1H1, AB, quarter=2);
+            perpendicularmark(B2H2, AC, quarter=3);
+
+            addMargins(rmargin=1cm);
+        \end{asy}
+    \end{center}
+
+    \textbf{Доказательство.} Рассмотрим треугольники $\triangle{A_1B_1C_1}$ и \\ $\triangle{A_2B_2C_2}$ с равными углами $\angle B_1A_1C_1$ и $\angle B_2A_2C_2$.
+
+    Докажем, что $\frac{S_{A_2B_2C_2}}{S_{A_1B_1C_1}} = \frac{A_2B_2 \cdot A_2C_2}{A_1B_1 \cdot A_1C_1}$.
+    
+    Так как $\angle B_1A_1C_1 = \angle B_2A_2C_2$, можно наложить $\triangle{A_2B_2C_2}$ на $\triangle{A_1B_1C_1}$ так, чтобы вершина $A_1$ совпадала с вершиной $A_2$, сторона $A_2B_2$ лежала на луче $A_1B_1$, а сторона $A_2C_2$ - на луче $A_1C_1$.
+
+    Опустим перпендикуляр $C_1H_1$ из точки $C_1$ на прямую $A_1B_1$ и перпендикуляр $B_2H_2$ из точки $B_2$ на прямую $A_1C_1$.
+
+    Рассмотрим $\triangle{A_1B_1C_1}$ и $\triangle{A_1B_2C_1}$:\\
+    $C_1H_1$ - общая высота $\Rightarrow \frac{S_{A_1B_2C_1}}{S_{A_1B_1C_1}} = \frac{A_1B_2}{A_1B_1}$ - по 3 следствию
+
+    Аналогично рассмотрим $\triangle{A_2B_2C_2}$ и $\triangle{A_1B_2C_1}$:\\
+    $B_2H_2$ - общая высота $\Rightarrow \frac{S_{A_2B_2C_2}}{S_{A_1B_2C_1}} = \frac{A_1C_2}{A_1C_1}$ - по 3 следствию
+
+    $\Rightarrow \frac{S_{A_2B_2C_2}}{S_{A_1B_1C_1}} = \frac{A_1B_2}{A_1B_1} \cdot \frac{A_1C_2}{A_1C_1} = \frac{A_2B_2 \cdot A_2C_2}{A_1B_1 \cdot A_1C_1}$
+
+    \item Медиана треугольника делит его на 2 равновеликих треугольника.
+
+    \begin{center}
+        \begin{asy}
+            size(5cm);
+    
+            point A = (2,4), B = (0,0), C = (6,0);
+    
+            triangle t = triangle(A, B, C);
+        
+            dot("$A$", A, NW, PointPen);
+            dot("$B$", B, SW, PointPen);
+            dot("$C$", C, SE, PointPen);
+    
+            draw(segment(t.AB)); draw(segment(t.AC));
+            draw(segment(t.BC), StickIntervalMarker(2,1));
+    
+            point M = midpoint(t.BC);
+            dot("$M$", M, S, PointPen);
+            draw(segment(median(t.BC)));
+    
+            point H = foot(t.BC);
+            line AH = altitude(t.BC);
+            dot("$H$", H, S, PointPen);
+            draw(segment(AH));
+            perpendicularmark(AH, t.BC, quarter=2);
+        \end{asy}
+    \end{center}
+
+    \textbf{Доказательство.} Рассмотрим треугольник $\triangle{ABC}$, в котором проведены медиана $AM$ и высота $AH$.
+
+    Докажем, что $S_{ABM} = S_{ACM}$.
+
+    $S_{ABM} = \frac{BM \cdot AH}{2} = \frac{CM \cdot AH}{2} = S_{ACM}$
+
+    \item При пересечении медиан образуется 6 равновеликих треугольников.
+
+    \begin{center}
+        \begin{asy}
+            size(5cm);
+    
+            point A = (2,4), B = (0,0), C = (6,0);
+    
+            triangle t = triangle(A, B, C);
+        
+            dot("$A$", A, NW, PointPen);
+            dot("$B$", B, SW, PointPen);
+            dot("$C$", C, SE, PointPen);
+    
+            draw(segment(t.BC), StickIntervalMarker(2,1));
+            draw(segment(t.AB), StickIntervalMarker(2,2));
+            draw(segment(t.CA), StickIntervalMarker(2,3));
+    
+            point A1 = midpoint(t.BC);
+            dot("$A_1$", A1, S, PointPen);
+            draw(segment(median(t.BC)));
+    
+            point B1 = midpoint(t.CA);
+            dot("$B_1$", B1, NE, PointPen);
+            draw(segment(median(t.CA)));
+    
+            point C1 = midpoint(t.AB);
+            dot("$C_1$", C1, NW, PointPen);
+            draw(segment(median(t.AB)));
+    
+            point M = (A + B + C) / 3;
+            dot("$M$", M, S * 2 + W * 0.8, PointPen);
+        \end{asy}
+    \end{center}
+
+    \textbf{Доказательство.} Рассмотрим треугольник $\triangle{ABC}$, в котором проведены медианы $AA_1$, $BB_1$, $CC_1$.
+
+    Докажем, что $S_{MBA_1} = S_{MCA_1} = S_{MCB_1} = S_{MAB_1} = S_{MAC_1} = S_{MBC_1}$.
+
+    $S_{BMA_1} = S_{MCA_1}$, $S_{ABA_1} = S_{ACA_1}$ - по 5 следствию
+
+    $\Rightarrow S_{AMB} = S_{ABA_1} - S_{BMA_1} = S_{ACA_1} - S_{MCA_1} = S_{AMC}$
+
+    Аналогично получим, что $S_{BMC} = S_{AMC} = S_{AMB} = S$.
+
+    Тогда: $S_{MBA_1} = S_{MCA_1} = \frac{S}{2}$, $S_{MCB_1} = S_{MAB_1} = \frac{S}{2}$, $S_{MAC_1} = S_{MBC_1} = \frac{S}{2}$ $\Rightarrow$ площади всех 6 треугольников равны.
+
+    \item Средняя линия треугольника отсекает от него треугольник, площадь которого равна $\frac{1}{4}$ площади треугольника.
+
+    \begin{center}
+        \begin{asy}
+            size(5cm);
+    
+            point A = (2,4), B = (0,0), C = (6,0);
+    
+            triangle t = triangle(A, B, C);
+        
+            dot("$A$", A, NW, PointPen);
+            dot("$B$", B, SW, PointPen);
+            dot("$C$", C, SE, PointPen);
+    
+            draw(segment(t.BC));
+            draw(segment(t.AB), StickIntervalMarker(2,1));
+            draw(segment(t.CA), StickIntervalMarker(2,2));
+    
+            point N = midpoint(t.CA);
+            dot("$N$", N, NE, PointPen);
+    
+            point M = midpoint(t.AB);
+            dot("$M$", M, NW, PointPen);
+    
+            line MN = line(M, N);
+            draw(segment(MN));
+        \end{asy}
+    \end{center}
+
+    \textbf{Доказательство.} Рассмотрим треугольник $\triangle{ABC}$, в котром проведан средняя линия $MN$.
+
+    Докажем, что $\frac{S_{AMN}}{S_{ABC}} = \frac{1}{4}$.
+
+    $MN$ - средняя линия $\Rightarrow AM = \frac{AB}{2}$, $AN = \frac{AC}{2}$
+
+    Тогда по 4 следствию: $\frac{S_{AMN}}{S_{ABC}} = \frac{AM \cdot AN}{AB \cdot AC} = \frac{1 \cdot 1}{2 \cdot 2} = \frac{1}{4}$.
+
+    \item Диагонали параллелограмма делят его на 4 равновеликих треугольников.
+
+    \begin{center}
+        \begin{asy}
+            size(7cm);
+        
+            point A = (2,3), B = (0,0), C = (6,0);
+    
+            point O = (A + C) / 2, D = (A + C - B);
+        
+            dot("$A$", A, NW, PointPen);
+            dot("$B$", B, SW, PointPen);
+            dot("$C$", C, SE, PointPen);
+            dot("$D$", D, NE, PointPen);
+            dot("$O$", O, N * 1.3 + E * 0.2, PointPen);
+    
+            draw(segment(line(A, B)));
+            draw(segment(line(B, C)));
+            draw(segment(line(C, D)));
+            draw(segment(line(D, A)));
+            draw(segment(line(B, D)));
+            draw(segment(line(A, C)));
+        \end{asy}
+    \end{center}
+
+    \textbf{Доказательство.} Рассмотрим параллелограмм $ABCD$, диагонали которого пересекаются в точке $O$.
+
+    Докажем, что $S_{AOB} = S_{BOC} = S_{COD} = S_{AOD}$.
+
+    $AO = OC$, $BO = OD$ - по свойству параллелограмма \\
+    $\Rightarrow S_{AOB} = S_{BOC}$, $S_{BOC} = S_{COD}$, $S_{AOD} = S_{COD}$ - по 3 следствию $\Rightarrow S_{AOB} = S_{BOC} = S_{COD} = S_{AOD}$
+\end{enumerate}
+
+\textbf{(Th) (Следствие из теоремы Вариньона)} Площадь параллелограмма Вариньона равна половине площади исходного четырехугольника.
+
+\begin{center}
+    \begin{asy}
+        size(6cm);
+
+        point A = (0,0), B = (1,5), C = (5,6), D = (7, -2);
+
+        point P = (A + B) / 2, Q = (B + C) / 2, R = (C + D) / 2, S = (A + D) / 2;
+
+        dot("$A$", A, SW, PointPen);
+        dot("$B$", B, NW, PointPen);
+        dot("$C$", C, NE, PointPen);
+        dot("$D$", D, SE, PointPen);
+
+        dot("$P$", P, W, PointPen);
+        dot("$Q$", Q, N, PointPen);
+        dot("$R$", R, E, PointPen);
+        dot("$S$", S, -N, PointPen);
+
+        draw(segment(line(A, B)));
+        draw(segment(line(B, C)));
+        draw(segment(line(C, D)));
+        draw(segment(line(A, D)));
+        draw(segment(line(P, Q)));
+        draw(segment(line(Q, R)));
+        draw(segment(line(R, S)));
+        draw(segment(line(P, S)));
+
+        draw(segment(line(A, C)), dashed);
+        draw(segment(line(B, D)), dashed);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим четырехугольник $ABCD$, в котором $P$, $Q$, $R$, $S$ - середины сторон $AB$, $BC$, $CD$, $AD$ соответственно.
+
+Докажем, что $S_{PQRS} = \frac{S_{ABCD}}{2}$.
+
+$S_{BPQ} = \frac{1}{4} \cdot S_{ABC}$, $S_{DRS} = \frac{1}{4} \cdot S_{ADC}$ - по 7 следствию из площади треугольника $\Rightarrow S_{BPQ} + S_{DRS} = \frac{1}{4} \cdot (S_{ABC} + S_{ADC}) = \frac{1}{4} \cdot S_{ABCD}$
+
+Аналогично: $S_{APS} + S_{CQR} = \frac{1}{4} \cdot S_{ABCD}$.
+
+$\Rightarrow S_{PQRS} = S_{ABCD} - (S_{PBQ} + S_{DRS} + S_{APS} + S_{CQR}) = S_{ABCD} - (\frac{1}{4} \cdot S_{ABCD} + \frac{1}{4} \cdot S_{ABCD}) = \frac{1}{2} \cdot S_{ABCD} = \frac{S_{ABCD}}{2}$

@@ -1,0 +1,110 @@
+\documentclass[a5paper,12pt]{book}
+\usepackage[left=10mm, right=10mm, top=8mm, bottom=15mm]{geometry}
+
+\pagestyle{plain}
+\usepackage[T1,T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{anyfontsize}
+\usepackage{amsmath,amssymb,amsthm,amscd,amsfonts}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{mdframed}
+\usepackage{wrapfig}
+\usepackage{asymptote}
+
+\begin{asydef}
+defaultpen(fontsize(10pt));
+pen PointPen = fontsize(12pt);
+
+size(8cm);
+texpreamble("\usepackage[T1,T2A]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{mathtext}\usepackage[russian]{babel}");
+import geometry;
+
+void RectByCenter(pair center, real width, real height, Label rectLabel = null, Label bottomLabel = null, Label rightLabel = null, Label topLabel = null, Label leftLabel = null, pen p = defaultpen) {
+    pair A = (center.x - width / 2, center.y - height / 2);
+    pair B = (center.x + width / 2, center.y - height / 2);
+    pair C = (center.x + width / 2, center.y + height / 2);
+    pair D = (center.x - width / 2, center.y + height / 2);
+    path m = A--B--C--D--cycle;
+    draw(rectLabel, m, p=p);
+
+    if(bottomLabel != null) label(bottomLabel, A--B, S);
+    if(rightLabel != null) label(rightLabel, B--C, E);
+    if(topLabel != null) label(topLabel, C--D, N);
+    if(leftLabel != null) label(leftLabel, D--A, W);
+}
+
+void DrawTriangle(picture pic=currentpicture, triangle t, Label LA="$A$", Label LB="$B$", Label LC="$C$", pen p = defaultpen, pen LabelPen = PointPen) {
+    draw(segment(t.AB), p=p); draw(segment(t.BC), p=p); draw(segment(t.CA), p=p);
+
+    dot(LA, t.A, NW, p=LabelPen);
+    dot(LB, t.B, SW, p=LabelPen);
+    dot(LC, t.C, SE, p=LabelPen);
+}
+
+point PerpendicularBase(point M, line l) {
+    return intersectionpoint(l, perpendicular(M, l));
+}
+\end{asydef}
+
+\parindent=0mm
+\parskip=2mm
+
+\jot = 2mm
+
+\abovedisplayskip=4mm
+\abovedisplayshortskip=4mm
+\belowdisplayskip=4mm
+\belowdisplayshortskip=4mm
+
+\def\thskip{0.5cm}
+
+\newmdenv[
+  topline=false,
+  bottomline=false,
+  rightline=false,
+  skipbelow=\parskip,
+  innerrightmargin=0pt
+]{defenv}
+
+\def\define#1 {
+\begin{defenv}
+\textbf{(Def)} \textit{#1}
+\end{defenv}
+}
+
+\setcounter{secnumdepth}{0}
+
+\let\cleardoublepage=\clearpage
+
+\begin{document}
+
+\input{title_page/title}
+\input{title_page/about}
+\newpage
+\input{title_page/table_of_contents}
+
+\chapter{Площадь}
+
+\section{Определение}
+\input{01_area/01_definition}
+
+\section{Площадь прямоугольника}
+\input{01_area/02_rectangle}
+
+\section{Площадь параллелограмма}
+\input{01_area/03_parallelogram}
+
+\section{Площадь треугольника}
+\input{01_area/04_triangle}
+
+\section{Площадь ромба}
+\input{01_area/05_rhombus}
+
+\section{Площадь трапеции}
+\input{01_area/06_trapezoid}
+
+\end{document}
+

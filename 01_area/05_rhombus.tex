@@ -1,0 +1,105 @@
+\textbf{(Th)} Площадь ромба равна произведению его высоты на сторону.
+
+\begin{center}
+    \begin{asy}
+        size(5cm);
+    
+        point A = (0,-2), B = (-3,0), C = (0,2), D = (3,0);
+
+        line AB = line(A, B);
+        line BC = line(B, C);
+        line CD = line(C, D);
+        line AD = line(A, D);
+        
+        point H = PerpendicularBase(C, AB);
+        line CH = line(C, H);
+
+        dot("$A$", A, S, PointPen);
+        dot("$B$", B, W, PointPen);
+        dot("$C$", C, N, PointPen);
+        dot("$D$", D, E, PointPen);
+        dot("$H$", H, SW, PointPen);
+
+        draw(segment(AB)); draw(segment(BC)); draw(segment(CD)); draw(segment(AD)); draw(segment(CH));
+
+        perpendicularmark(AB, CH, quarter=4);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим ромб $ABCD$, в котором проведена высота $CH$. Пусть $a$ - сторона ромба, $h = CH$.
+
+Докажем, что $S_{ABCD} = a \cdot h$.
+
+$S_{ABCD} = AB \cdot CH = a \cdot h$ - как площадь параллелограмма
+
+\vspace{\thskip}
+
+\textbf{(Th)} Площадь выпуклого четырехугольника со взаимно перпендикулярными диагоналями равна половине произведения его диагоналей.
+
+\textbf{Доказательство.} Рассмотрим выпуклый четырехугольник $ABCD$ со взаимно перпендикулярными диагоналями $AC$ и $BD$, пересекающимися в точке $O$.
+
+Докажем, что $S_{ABCD} = \frac{AC \cdot BD}{2}$.
+
+\begin{center}
+    \begin{asy}
+        size(6cm);
+    
+        point A = (0,0), B = (1,6), C = (7,7), D = (9,-2), O = (3.5,3.5);
+    
+        dot("$A$", A, SW, PointPen);
+        dot("$B$", B, NW, PointPen);
+        dot("$C$", C, NE, PointPen);
+        dot("$D$", D, SE, PointPen);
+        dot("$O$", O, 2 * N, PointPen);
+
+        draw(segment(line(A, B)));
+        draw(segment(line(B, C)));
+        draw(segment(line(C, D)));
+        draw(segment(line(D, A)));
+        draw(segment(line(B, D)));
+        draw(segment(line(A, C)));
+
+        perpendicularmark(line(B, D), line(A, C), quarter=4);
+    \end{asy}
+\end{center}
+
+Треугольники $\triangle{AOB}$, $\triangle{BOC}$, $\triangle{COD}$, $\triangle{AOD}$ - прямоугольные с прямым углом при вершине $O$.
+
+Тогда по 1 следствию из площади треугольника:
+\begin{align*}
+S_{ABCD} &= S_{AOB} + S_{BOC} + S_{COD} + S_{AOD} = \\
+&= \frac{1}{2} (AO \cdot BO + BO \cdot CO + CO \cdot DO + DO \cdot AO) = \\
+&= \frac{1}{2} (AO + CO) \cdot (BO + CO) = \frac{AC \cdot BD}{2}
+\end{align*}
+
+\vspace{\thskip}
+
+\textbf{(Th)} Площадь ромба равна половине произведения длин его диагоналей.
+
+\begin{center}
+    \begin{asy}
+        size(5cm);
+    
+        point A = (0,-2), B = (-3,0), C = (0,2), D = (3,0);
+
+        line AB = line(A, B);
+        line BC = line(B, C);
+        line CD = line(C, D);
+        line AD = line(A, D);
+        line AC = line(A, C);
+        line BD = line(B, D);
+
+        dot("$A$", A, S, PointPen);
+        dot("$B$", B, W, PointPen);
+        dot("$C$", C, N, PointPen);
+        dot("$D$", D, E, PointPen);
+
+        draw(segment(AB)); draw(segment(BC)); draw(segment(CD)); draw(segment(AD)); draw(segment(AC)); draw(segment(BD));
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим ромб $ABCD$.
+
+Докажем, что $S_{ABCD} = \frac{AC \cdot BD}{2}$.
+
+$ABCD$ - ромб $\Rightarrow AC \perp BD \Rightarrow S_{ABCD} = \frac{AC \cdot BD}{2}$ - как площадь выпуклого четырехугольника с взаимно перпендикулярными диагоналями

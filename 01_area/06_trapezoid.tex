@@ -1,0 +1,178 @@
+\textbf{(Th)} Площадь трапеции равна произведению полусуммы оснований и высоты.
+
+\begin{center}
+    \begin{asy}
+        size(6cm);
+    
+        point A = (0,0), B = (2,4), C = (4,4), D = (7,0);
+
+        point H1 = (2,0), H2 = (7,4);
+
+        dot("$A$", A, SW, PointPen);
+        dot("$B$", B, NW, PointPen);
+        dot("$C$", C, NE, PointPen);
+        dot("$D$", D, SE, PointPen);
+        dot("$H_1$", H1, S, PointPen);
+        dot("$H_2$", H2, N, PointPen);
+
+        draw(segment(line(A, B)));
+        draw(line(B, false, C, true));
+        draw(segment(line(C, D)));
+        draw(segment(line(A, D)));
+        draw(segment(line(B, H1)));
+        draw(segment(line(D, H2)));
+
+        perpendicularmark(line(B, H1), line(A, D), quarter=3);
+        perpendicularmark(line(D, H2), line(B, C), quarter=2);
+
+        label("$a$", A--D, S);
+        label("$b$", B--C, N);
+        label("$h$", B--H1, E);
+        label("$h$", D--H2, E);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство 1.} Рассмотрим трапецию $ABCD$ с основаниями $AD$ и $BC$. Пусть $h$ - длина высоты трапеции, $a = AD$, $b = BC$.
+
+Докажем, что $S_{ABCD} = \frac{a + b}{2} \cdot h$.
+
+Проведем высоту $BH_1$ треугольника $\triangle{ABD}$ и высоту $DH_2$ треугольника $BCD$. Тогда: $BH_1 = DH_2 = h$.
+
+$S_{ABCD} = S_{ABD} + S_{BCD} = \frac{a \cdot h}{2} + \frac{b \cdot h}{2} = \frac{a + b}{2} \cdot h$
+
+\begin{center}
+    \begin{asy}
+        size(7cm);
+    
+        point A = (0,0), B = (2,4), C = (5,4), D = (8,0);
+
+        point H1 = (2,0), H2 = (5,0);
+
+        point E = A + C - B;
+
+        dot("$A$", A, SW, PointPen);
+        dot("$B$", B, NW, PointPen);
+        dot("$C$", C, NE, PointPen);
+        dot("$D$", D, SE, PointPen);
+        dot("$E$", E, S, PointPen);
+        dot("$H_1$", H1, S, PointPen);
+        dot("$H_2$", H2, S, PointPen);
+
+        draw(segment(line(A, B)));
+        draw(segment(line(B, C)));
+        draw(segment(line(C, D)));
+        draw(segment(line(A, D)));
+        draw(segment(line(B, H1)));
+        draw(segment(line(C, H2)));
+        draw(segment(line(C, E)));
+
+        perpendicularmark(line(B, H1), line(A, D), quarter=3);
+        perpendicularmark(line(C, H2), line(A, D), quarter=3);
+
+        label("$a$", A--D, S);
+        label("$b$", B--C, N);
+        label("$h$", B--H1, -W);
+        label("$h$", C--H2, -W);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство 2.}  Рассмотрим трапецию $ABCD$ с основаниями $AD$ и $BC$. Пусть $h$ - длина высоты трапеции, $a = AD$, $b = BC$.
+
+Докажем, что $S_{ABCD} = \frac{a + b}{2} \cdot h$.
+
+Опустим из точек $B$ и $C$ перпендикуляры $BH_1$ и $CH_2$ соответственно на прямую $AD$. Тогда: $BH_1 = CH_2 = h$.
+\begin{align*}
+S_{ABCD} &= S_{ABCE} + S_{CDE} = AE \cdot BH_1 + \frac{ED \cdot CH_2}{2} =\\
+&= (AE + \frac{ED}{2}) \cdot h = (2 \cdot AE + ED) \cdot \frac{h}{2} =\\
+&= (BC + (AE + ED)) \cdot \frac{h}{2} = (BC + AD) \cdot \frac{h}{2} =\\
+&= \frac{a + b}{2} \cdot h
+\end{align*}
+
+\vspace{\thskip}
+
+\textbf{(Опорная задача 1)} Если в произвольной трапеции проведены диагонали, делящие её на четыре треугольника с площадями $S_1$, $S_2$, $S_3$, $S_4$ как показано на рисунке, то $S_1 = S_3$, а также $S_1 \cdot S_3 = S_2 \cdot S_4$.
+
+\begin{center}
+    \begin{asy}
+        size(6cm);
+
+        point A = (0,0), B = (2,4), C = (5,4), D = (8,0);
+
+        point O = intersectionpoint(line(A, C), line(B, D));
+
+        dot("$A$", A, SW, PointPen);
+        dot("$B$", B, NW, PointPen);
+        dot("$C$", C, NE, PointPen);
+        dot("$D$", D, SE, PointPen);
+        dot("$O$", O, 1.5 * S, PointPen);
+
+        draw(segment(line(A, B)));
+        draw(segment(line(B, C)));
+        draw(segment(line(C, D)));
+        draw(segment(line(A, D)));
+        draw(segment(line(A, C)));
+        draw(segment(line(B, D)));
+
+        label("$S_1$", (A + B + O) / 3);
+        label("$S_2$", (B + C + O) / 3);
+        label("$S_3$", (C + D + O) / 3);
+        label("$S_4$", (A + D + O) / 3);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим трапецию $ABCD$ с основаниями $AD$ и $BC$, у которой диагонали пересекаются в точке $O$. Пусть $S_1$, $S_2$, $S_3$, $S_4$ - площади треугольников $\triangle{AOB}$, $\triangle{BOC}$, $\triangle{COD}$, $\triangle{AOD}$ соответственно. Опустим из точек $B$ и $D$ перпендикуляры $BH_1$ и $DH_2$ соответственно на прямую $BC$.
+
+Докажем, что $S_1 = S_3$ и $S_1 \cdot S_3 = S_2 \cdot S_4$
+
+$\triangle{ABD}$ и $\triangle{ACD}$ имеют равную высоту, равную высоте трапеции, и общую сторону $AD$ $\Rightarrow S_{ABD} = S_{ACD} \Rightarrow S_1 = S_{ABD} - S_{AOD} = S_{ACD} - S_{AOD} = S_3$ - первое равенство доказано
+
+$\triangle{AOB}$ и $\triangle{BOC}$ имеет общую высоту, проведенную из вершины $B$ $\Rightarrow \frac{S_1}{S_2} = \frac{S_{AOB}}{S_{BOC}} = \frac{AO}{CO}$
+
+$\triangle{AOD}$ и $\triangle{COD}$ имеют общую высоту, проведенную из вершины $D$ $\Rightarrow \frac{S_4}{S_3} = \frac{S_{AOD}}{S_{COD}} = \frac{AO}{CO}$
+
+$\Rightarrow \frac{S_1}{S_2} = \frac{AO}{CO} = \frac{S_4}{S_3} \Rightarrow S_1 \cdot S_3 = S_2 \cdot S_4$ - второе равенство доказано
+
+\vspace{\thskip}
+
+\textbf{(Опорная задача 2)} В равнобедренной трапеции, диагонали которой взаимно перпендикулярны, площадь равна квадрату высоты или квадрату средней линии (высота равна средней линии).
+
+\begin{center}
+    \begin{asy}
+        size(5.5cm);
+
+        point A = (0,0), B = (5,11), C = (11,11), D = (16,0), O = (8,8);
+
+        dot("$A$", A, SW, PointPen);
+        dot("$B$", B, NW, PointPen);
+        dot("$C$", C, NE, PointPen);
+        dot("$D$", D, SE, PointPen);
+        dot("$O$", O, 1.6 * N, PointPen);
+
+        draw(segment(line(A, B)));
+        draw(segment(line(B, C)));
+        draw(segment(line(C, D)));
+        draw(segment(line(A, D)));
+        draw(segment(line(A, C)));
+        draw(segment(line(B, D)));
+
+        perpendicularmark(line(A, C), line(B, D), quarter=3);
+
+        point H = (5,0);
+
+        dot("$H$", H, S, PointPen);
+        draw(segment(line(B, H)));
+        perpendicularmark(line(B, H), line(A, D), quarter=3);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим равнобедренную трапецию $ABCD$ с основаниями $AD$ и $BC$, диагонали которой взаимно перпендикулярны и пересекаются в точке $O$. Пусть $BH$ - высота трапеции, проведённая из точки $B$.
+
+Докажем, что $S_{ABCD} = BH^2 = (\frac{AD + BC}{2})^2$.
+
+$ABCD$ - равнобедренная $\Rightarrow DH = \frac{BC + AD}{2}$
+
+$\triangle{AOD}$ - прямоугольный по условию и равнобедренный, так как $ABCD$ - равнобедренная трапеция $\Rightarrow \angle{BDA} = 45^\circ$
+
+$BH \perp AD$, $\angle{BDH} = \angle{BDA} = 45^\circ$ $\Rightarrow \triangle{BHD}$ - равнобедренный прямоугольный треугольник $\Rightarrow BH = DH = \frac{BC + AD}{2}$
+
+$\Rightarrow S_{ABCD} = BH \cdot \frac{BC + AD}{2} = BH^2 = (\frac{AD + BC}{2})^2$

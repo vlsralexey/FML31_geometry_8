@@ -1,0 +1,104 @@
+\textbf{(Th)} Площадь параллелограмма равна произведению длины высоты на длину стороны, к которой проведена высота.
+
+\textbf{Доказательство.} Рассмотрим параллелограмм $ABCD$ и отметим на прямой $AD$ точки $E$ и $F$ так, что $BE \perp AD$ и $CF \perp AD$. Пусть $a = AD$, $h = BE$.
+
+Докажем, что $S_{ABCD} = a \cdot h$.
+
+\begingroup
+\renewcommand\labelenumi{\theenumi)}
+
+\begin{enumerate}
+    \item Одна из точек $E$, $F$ попала на отрезок $AD$
+
+    Не умаляя общности, можно считать, что $E$ попала на отрезок $AD$, а $F$ - на продолжение $AD$ за точку $D$.
+
+    \begin{center}
+        \begin{asy}
+            size(8cm);
+        
+            point A = (0,0), B = (1,2), C = (4,2), D = (3,0);
+        
+            dot("$A$", A, S, PointPen);
+            dot("$B$", B, N, PointPen);
+            dot("$C$", C, N, PointPen);
+            dot("$D$", D, S, PointPen);
+            
+            line AB = line(A, false, B, false);
+            line BC = line(B, false, C, false);
+            line CD = line(C, false, D, false);
+            line AD = line(D, A);
+        
+            draw(AB); draw(BC); draw(CD); draw(AD);
+    
+            point E = PerpendicularBase(B, AD);
+            point F = PerpendicularBase(C, AD);
+    
+            dot("$E$", E, S, PointPen);
+            dot("$F$", F, S, PointPen);
+            
+            line BE = line(B, false, E, false);
+            line CF = line(C, false, F, false);
+    
+            draw(Label("$h$", Relative(0.5), align=-W), BE); draw(CF);
+    
+            perpendicularmark(AD, BE, quarter=4);
+            perpendicularmark(AD, CF, quarter=4);
+    
+            label("$a$", A--D, S);
+        
+            addMargins(1cm,0);
+        \end{asy}
+    \end{center}
+    
+    $\triangle ABE = \triangle DCF$ - по катету и гипотенузе ($\angle{AEB} = \angle{DFC} = 90^{\circ},\ BE = CF,\ AB = DC$) $\Rightarrow S_{ABE} = S_{DCF}$ - по 2 свойству площади
+
+    По 3 свойству площади: $S_{ABCD} = S_{EBCD} + S_{ABE} = (S_{EBCF} - S_{DCF}) + S_{ABE} = S_{EBCF} = BC \cdot BE = AD \cdot BE = a \cdot h$.
+
+    \item Ни одна из точек $E$, $F$ не попала на отрезок $AD$
+
+    Не умаляя общности, можно считать, что $E$ и $F$ лежат на продолжении $AD$ за $D$.
+
+    $\triangle ABE = \triangle DCF$ - по катету и гипотенузе ($\angle{AEB} = \angle{DFC} = 90^{\circ},\ BE = CF,\ AB = DC$) $\Rightarrow S_{ABE} = S_{DCF}$ - по 2 свойству площади
+
+    \begin{center}
+        \begin{asy}
+            size(8cm);
+        
+            point A = (0,0), B = (3,3), C = (5,3), D = (2,0);
+        
+            dot("$A$", A, S, PointPen);
+            dot("$B$", B, N, PointPen);
+            dot("$C$", C, N, PointPen);
+            dot("$D$", D, S, PointPen);
+            
+            line AB = line(A, false, B, false);
+            line BC = line(B, false, C, false);
+            line CD = line(C, false, D, false);
+            line AD = line(D, A);
+        
+            draw(AB); draw(BC); draw(CD); draw(AD);
+    
+            point E = PerpendicularBase(B, AD);
+            point F = PerpendicularBase(C, AD);
+    
+            dot("$E$", E, S, PointPen);
+            dot("$F$", F, S, PointPen);
+            
+            line BE = line(B, false, E, false);
+            line CF = line(C, false, F, false);
+    
+            draw(Label("$h$", Relative(0.5), align=W), BE); draw(CF);
+    
+            perpendicularmark(AD, BE, quarter=4);
+            perpendicularmark(AD, CF, quarter=4);
+    
+            label("$a$", A--D, S);
+        
+            addMargins(1cm,0);
+        \end{asy}
+    \end{center}
+
+    По 3 свойству площади: $S_{ABCD} = S_{ABCF} - S_{DCF} = S_{EBCF} + S_{ABE} - S_{DCF} = S_{EBCF} = BC \cdot BE = AD \cdot BE = a \cdot h$.
+\end{enumerate}
+
+\endgroup
