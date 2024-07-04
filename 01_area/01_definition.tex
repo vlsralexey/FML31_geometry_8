@@ -5,7 +5,7 @@
     \item Площади равных фигур равны.\\
     $\forall \ m_1, m_2 \in M: m_1 = m_2 \Rightarrow S(m_1)=S(m_2)$
     \item Если фигуру разбить на части, не имеющие общих внутренних точек, то площадь фигуры равна сумме площадей её частей.\\
-    $\forall \ m, m_1, m_2, ..., m_n \in M: (m_1 \cup m_2 \cup ... \cup m_n = m, \ \forall \ 1 \leq i < j \leq n : m_i \cap m_j = \varnothing) \Rightarrow S(m) = S(m_1) + S(m_2) + ... + S(m_n)$
+    $\forall \ m, m_1, m_2, ..., m_n \in M: (m_1 \cup m_2 \cup ... \cup m_n = m, \ \forall \ 1 \leqslant i < j \leqslant n : m_i \cap m_j = \varnothing) \Rightarrow S(m) = S(m_1) + S(m_2) + ... + S(m_n)$
     \item За единицу измерения площади принимается площадь квадрата со стороной, равной 1 единице измерения.\\
     $K$ - ед. квадрат $\Rightarrow S(K) = 1$
 \end{enumerate}
@@ -15,7 +15,7 @@
 Следствия:
 \begin{enumerate}
     \item Если одна фигура содержит внутри себя другую фигуру, то площадь первой фигуры не меньше площади второй. \\ 
-    $m_2 \subset m_1 \Rightarrow S(m_2) \leq S(m_1)$
+    $m_2 \subset m_1 \Rightarrow S(m_2) \leqslant S(m_1)$
 
     \begin{center}
         \begin{asy}
@@ -25,7 +25,7 @@
         \end{asy}
     \end{center}
 
-    \textbf{Доказательство.} Пусть $m = m_1 \setminus m_2$. Тогда: $m_2 \cup m = m_1$ и $m_2 \cap m = \varnothing \Rightarrow$ по 3 свойству площади $S(m_1) = S(m_2) + S(m) \\ \Rightarrow$ по 1 свойству площади $S(m_2) \leq S(m_1)$.
+    \textbf{Доказательство.} Пусть $m = m_1 \setminus m_2$. Тогда: $m_2 \cup m = m_1$ и $m_2 \cap m = \varnothing \Rightarrow$ по 3 свойству площади $S(m_1) = S(m_2) + S(m) \\ \Rightarrow$ по 1 свойству площади $S(m_2) \leqslant S(m_1)$.
 
     \item Площадь квадрата со стороной равной $\frac{1}{n}, n \in \mathbb N$ равна $\frac{1}{n^2}$.
 
