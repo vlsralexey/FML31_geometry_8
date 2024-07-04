@@ -1,0 +1,131 @@
+\textbf{(Th) (Формула Герона)} Площадь треугольника со сторонами $a$, $b$, $c$ определяется формулой:
+$$S = \sqrt{p(p-a)(p-b)(p-c)}$$
+где $p$ - полупериметр треугольника: $p = \frac{a + b + c}{2}$.
+
+\begin{center}
+	\begin{asy}
+		size(4.5cm);
+		
+		point A = (2,4), B = (0,0), C = (6,0);
+		
+		triangle t = triangle(A, B, C);
+		
+		dot("$A$", A, NW, PointPen);
+		dot("$B$", B, SW, PointPen);
+		dot("$C$", C, SE, PointPen);
+		
+		draw(segment(line(A, B)));
+		draw(segment(line(B, C)));
+		draw(segment(line(A, C)));
+		
+		label("$a$", B--C, S);
+		label("$b$", A--C, NE);
+		label("$c$", A--B, NW);
+		
+		label("$S$", incenter(t));
+	\end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $\triangle ABC$, в котором $a = BC$, $b = AC$, $c = AB$, $p = \frac{a+b+c}{2}$.
+
+Докажем, что $S = \sqrt{p(p-a)(p-b)(p-c)}$.
+
+Опустим из $A$ высоту $AH$, равную $h$.
+
+\begingroup
+
+\renewcommand\labelenumi{\theenumi)}
+
+\begin{enumerate}
+	
+	\item $H$ лежит на отрезке $BC$
+
+	\begin{center}
+		\begin{asy}
+		size(6cm);
+		
+		point A = (2,4), B = (0,0), C = (6,0);
+		
+		dot("$A$", A, NW, PointPen);
+		dot("$B$", B, SW, PointPen);
+		dot("$C$", C, SE, PointPen);
+		
+		draw(segment(line(A, B)));
+		draw(segment(line(B, C)));
+		draw(segment(line(A, C)));
+		
+		point H = PerpendicularBase(A, line(B, C));
+		dot("$H$", H, S, PointPen);
+		draw(segment(line(A, H)));
+		perpendicularmark(line(A, H), line(B, C), quarter=2);
+		
+		label("$x$", B--H, S);
+		label("$a - x$", C--H, S);
+		
+		label("$b$", A--C, NE);
+		label("$c$", A--B, NW);
+		label("$h$", A--H, E);
+		\end{asy}
+	\end{center}
+
+	Пусть $BH = x \Rightarrow CH = BC - BH = a - x$.
+
+	По теореме Пифагора для $\triangle ABH$ и $\triangle ACH$:
+	\begin{align*}
+		h^2 &= c^2 - x^2 = b^2 - (a - x)^2 \Rightarrow b^2 - a^2 + 2ax = c^2 \Rightarrow \\
+		\Rightarrow x&=\frac{c^2+a^2-b^2}{2a} \Rightarrow h^2 = c^2 - x^2 = (c - x)(c + x) =\\
+		&= (c-\frac{c^2+a^2-b^2}{2a})(c + \frac{c^2+a^2-b^2}{2a})
+	\end{align*}
+
+
+	\item H лежит вне отрезка $BC$
+	
+	Не умаляя общности, можно считать, что $H$ лежит на продолжении $BC$ за $B$.
+	
+	\begin{center}
+		\begin{asy}
+		size(6cm);
+		
+		point A = (-2,4), B = (0,0), C = (5,0);
+		
+		dot("$A$", A, NW, PointPen);
+		dot("$B$", B, S, PointPen);
+		dot("$C$", C, SE, PointPen);
+		
+		draw(segment(line(A, B)));
+		draw(line(B, true, C, false));
+		draw(segment(line(A, C)));
+		
+		point H = PerpendicularBase(A, line(B, C));
+		dot("$H$", H, S, PointPen);
+		draw(segment(line(A, H)));
+		perpendicularmark(line(A, H), line(B, C), quarter=2);
+		
+		label("$x$", B--H, S);
+		
+		label("$a$", B--C, S);
+		label("$b$", A--C, NE);
+		label("$c$", A--B, NE);
+		label("$h$", A--H, W);
+		\end{asy}
+	\end{center}
+
+	Пусть $BH = x \Rightarrow CH = BC + BH = a + x$.
+	
+	По теореме Пифагора для $\triangle ABH$ и $\triangle ACH$:
+	\begin{align*}
+		h^2 &= c^2 - x^2 = b^2 - (a + x)^2 \Rightarrow b^2 - a^2 - 2ax = c^2 \Rightarrow \\
+		\Rightarrow x&=-\frac{c^2+a^2-b^2}{2a} \Rightarrow h^2 = c^2 - x^2 = (c + x)(c - x) =\\
+		&= (c-\frac{c^2+a^2-b^2}{2a})(c + \frac{с^2+a^2-b^2}{2a})
+	\end{align*}
+\end{enumerate}
+
+В обоих случаях:
+\begin{align*}
+	h^2 &= (c-\frac{c^2+a^2-b^2}{2a})(c + \frac{c^2+a^2-b^2}{2a}) =\\
+	&= (\frac{b^2-(a - c)^2}{2a})(\frac{(a + c)^2 - b^2}{2a}) =\\
+	&= \frac{(a + b - c)(b + c - a)(a + c - b)(a + b + c)}{4{a^2}} =\\
+	&= \frac{2p(2p - 2a)(2p - 2b)(2p-2c)}{4{a^2}} = \frac{4p(p - b)(p - a)(p-c)}{{a^2}}	\Rightarrow \\
+	\Rightarrow h &= \frac{2 \cdot \sqrt{p(p - a)(p - b)(p-c)}}{a} \Rightarrow \\
+	\Rightarrow S &= \frac{ah}{2} = {\frac{a}{2}} \cdot {\frac{2 \cdot \sqrt{p(p - b)(p - a)(p-c)}}{a}} = \sqrt{p(p-a)(p-b)(p-c)}
+\end{align*}

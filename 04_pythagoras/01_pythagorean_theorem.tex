@@ -1,0 +1,193 @@
+\textbf{(Th)} В прямоугольном треугольнике квадрат длины гипотенузы равен сумме квадратов длин катетов.
+
+\begin{center}
+	\begin{asy}
+		size(6cm);
+		
+		pair Nc=N, Sc=S, Wc=W, Ec=E;
+		
+		point A=(0,3), B=(4,0), C=(0,0), A1=(0,7), B1=(7,0), C1=(7,7), M=(7,4), N=(3,7);
+		
+		dot("$A$", A, Wc, PointPen);
+		dot("$B$", B, Sc, PointPen);
+		dot("$C$", C, SW, PointPen);
+		dot("$A_1$", A1, NW, PointPen);
+		dot("$B_1$", B1, SE, PointPen);
+		dot("$C_1$", C1, NE, PointPen);
+		dot("$M$", M, Ec, PointPen);
+		dot("$N$", N, Nc, PointPen);
+		
+		line CA1 = line(C, false, A1, false);
+		line CB1 = line(C, false, B1, false);
+		line B1C1 = line(B1, false, C1, false);
+		line A1C1 = line(A1, false, C1, false);
+		line AB = line(A, false, B, false);
+		line BM = line(B, false, M, false);
+		line MN = line(M, false, N, false);
+		line AN = line(A, false, N, false);
+		
+		draw(CA1); draw(CB1); draw(B1C1); draw(A1C1); draw(AB); draw(BM); draw(MN); draw(AN);
+		
+		label("$a$", C--B, Sc);
+		label("$b$", C--A, Wc);
+		label("$a$", B1--M, Ec);
+		label("$b$", B--B1, Sc);
+		label("$a$", C1--N, Nc);
+		label("$b$", M--C1, Ec);
+		label("$a$", A--A1, Wc);
+		label("$b$", A1--N, Nc);
+		
+		label("$c$", A--B, NE);
+		label("$c$", B--M, NW);
+		label("$c$", M--N, SW);
+		label("$c$", A--N, SE);
+		
+		perpendicularmark(CA1, CB1, quarter=4);
+		perpendicularmark(CB1, B1C1, quarter=2);
+		perpendicularmark(B1C1, A1C1, quarter=2);
+		perpendicularmark(A1C1, CA1, quarter=4);
+		perpendicularmark(AB, BM, quarter=2);
+		perpendicularmark(BM, MN, quarter=2);
+		perpendicularmark(MN, AN, quarter=2);
+		perpendicularmark(AN, AB, quarter=4);
+	\end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $\triangle{ABC}$ с прямым углом $\angle C$. Пусть $a = BC$, $b = AC$, $c = AB$.
+
+Докажем, что $a^2 + b^2 = c^2$.
+
+На луче $CA$ от точки $A$ отложим отрезок $A A_1 = a$, на луче $CB$ от точки $B$ отложим отрезок $B B_1 = b$.
+
+Через $A_1$ и $B_1$ проведём прямые параллельные $BC$ и $AC$ соответстенно. Пусть они пересекаются в точке $C_1$.
+
+Отметим точки $M$ и $N$ на отрезках $B_1C_1$ и $A_1C_1$ так, что $B_1M = a$, $A_1N = b$ $\Rightarrow NC_1 = a$, $MC_1 = b$.
+
+$\triangle CBA = \triangle AA_1N = \triangle NC_1M = \triangle BMB_1$ - по второму признаку равенства треугольников $\Rightarrow AB = BM = MN = AN \Rightarrow ABMN$ - ромб
+
+$\angle ABM = 180^\circ - \angle ABC - \angle MBB_1 = 180^\circ - \angle ABC - \angle BAC = 180^\circ - 90^\circ = 90^\circ \Rightarrow ABMN$ - квадрат
+
+\begin{align*}
+(a + b)^2 &= S_{A_1CB_1C_1} = S_{ABMN} + S_{ABC} + S_{BMB_1} + S_{MNC_1} + S_{NAA_1} =\\
+&= S_{ABMN} + 4 \cdot S_{ABC} = c^2 + 4 \cdot \frac{ab}{2} = c^2 + 2ab \Rightarrow a^2 + b^2 = c^2
+\end{align*}
+
+\textbf{(Th) (Теорема, обратная к теореме Пифагора)} Если в треугольнике квадрат одной из сторон равен сумме квадратов двух других его сторон, то треугольник прямоугольный.
+
+\begin{center}
+	\begin{asy}
+	size(7cm);
+	
+	point shift = (7, 0);
+	
+	// ABC
+	point A=(0,4), B=(3,0), C=(0,0);
+	
+	dot("$A$", A, NW, PointPen);
+	dot("$B$", B, SE, PointPen);
+	dot("$C$", C, SW, PointPen);
+	
+	draw(segment(line(A, C)));
+	draw(segment(line(B, C)));
+	draw(segment(line(A, B)));
+	
+	label("$a$", C--B, S);
+	label("$b$", C--A, W);
+	label("$c$", A--B, NE);
+	
+	// A1B1C1
+	point A1 = A + shift, B1 = B + shift, C1 = C + shift;
+	
+	dot("$A_1$", A1, NW, PointPen);
+	dot("$B_1$", B1, SE, PointPen);
+	dot("$C_1$", C1, SW, PointPen);
+	
+	draw(segment(line(A1, C1)));
+	draw(segment(line(B1, C1)));
+	draw(segment(line(A1, B1)));
+	
+	perpendicularmark(line(A1, C1), line(B1, C1), quarter=2);
+	
+	label("$a$", C1--B1, S);
+	label("$b$", C1--A1, W);
+	label("$c$", A1--B1, NE);
+	\end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим $\triangle ABC$, $a = BC$, $b = AC$, $c = AB$, у которого $a^2 + b^2 = c^2$.
+
+Построем $\triangle A_1B_1C_1$: $\angle C_1 = 90^\circ$, $C_1A_1 = b$, $C_1B_1 = a$.
+
+Тогда по теореме Пифагора: $(A_1B_1)^2 = a^2 + b^2$, $c^2 = a^2 + b^2 \Rightarrow A_1B_1 = c \Rightarrow \triangle ABC = \triangle A_1B_1C_1$ - по третьему признаку равенства треугольников $\Rightarrow ABC$ - прямоугольный
+
+\vspace{\thskip}
+
+\textbf{(Th) (Обобщенная теорема Пифагора)} Треугольник является прямоугольным тогда и только тогда, когда квадрат длины одной из его сторон равен сумме квадратов длин двух других его сторон.
+
+\begin{enumerate}
+	\item Стороны прямоугольного треугольника с углом $30^\circ$ равны: $a$, $\sqrt{3}a$, $2a$, где $a$ - сторона напротив угла $30^\circ$.
+	
+	\textbf{Доказательство.} Рассмотрим треугольник $\triangle ABC$, в котором $\angle C = 90^\circ$, $\angle A = 30^\circ$, $a = BC$.
+	
+	Докажем, что $AC = 2a$, $AB = \sqrt{3}a$.
+	
+	\begin{center}
+		\begin{asy}
+			size(5cm);
+			
+			point A=(5.196,0), B=(0,3), C=(0,0);
+			
+			dot("$A$", A, SE, PointPen);
+			dot("$B$", B, NW, PointPen);
+			dot("$C$", C, SW, PointPen);
+			
+			draw(segment(line(A, C)));
+			draw(segment(line(B, C)));
+			draw(segment(line(A, B)));
+			
+			label("$a$", C--B, W);
+			label("$\sqrt{3}a$", C--A, S);
+			label("$2a$", A--B, NE);
+			
+			markangle("$30^\circ$", line(A,B), line(A, C));
+			perpendicularmark(line(C, A), line(C, B), quarter=1);
+		\end{asy}
+	\end{center}
+
+	$AB = 2AC = 2a$ - по свойству прямоугольного треугольника с углом $30^\circ$
+	
+	$AC = \sqrt{AB^2 - BC^2} = \sqrt{4a^2 - a^2} = \sqrt{3a^2} = \sqrt{3}a$ - по теореме Пифагора
+	
+	\item Стороны равнобедренного прямоугольного треугольника равны: $a$, $a$, $\sqrt{2}a$.
+	
+	\begin{center}
+		\begin{asy}
+		size(4cm);
+		
+		point A=(4,0), B=(0,4), C=(0,0);
+		
+		dot("$A$", A, SE, PointPen);
+		dot("$B$", B, NW, PointPen);
+		dot("$C$", C, SW, PointPen);
+		
+		draw(segment(line(A, C)));
+		draw(segment(line(B, C)));
+		draw(segment(line(A, B)));
+		
+		label("$a$", C--B, W);
+		label("$a$", C--A, S);
+		label("$\sqrt{2}a$", A--B, NE);
+		
+		markangle("$45^\circ$", line(A,B), line(A, C));
+		perpendicularmark(line(C, A), line(C, B), quarter=1);
+		\end{asy}
+	\end{center}
+
+	\textbf{Доказательство.} Рассмотрим треугольник $\triangle ABC$, в котором $\angle C = 90^\circ$, $a = BC = AC$.
+	
+	Докажем, что $AB = \sqrt{2}a$.
+	
+	$AB = \sqrt{AC^2 + BC^2} = \sqrt{a^2 + a^2} = \sqrt{2a^2} = \sqrt{2}a$
+	
+	\item Диагональ квадрата со стороной $a$ равна $\sqrt{2}a$.
+\end{enumerate}
