@@ -1,0 +1,40 @@
+\textbf{(Th)} В треугольнике $\triangle ABC$ со сторонами $a = BC$, $b = AC$, $c = AB$ медиана $m_a = AM$ выражается формулой:
+$$m_a = \frac{\sqrt{2b^2 + 2c^2 - a^2}}{2}$$
+
+\begin{center}
+	\begin{asy}
+		size(6cm);
+		
+		point A = (2,3), B = (0,0), C = (6,0), D = (B + C - A);
+		
+		dot("$A$", A, N, PointPen);
+		dot("$B$", B, SW, PointPen);
+		dot("$C$", C, SE, PointPen);
+		dot("$D$", D, S, PointPen);
+		
+		draw(segment(line(A, B)));
+		draw(segment(line(A, C)));
+		draw(segment(line(B, C)), StickIntervalMarker(2,1));
+		draw(segment(line(B, D)), dashed);
+		draw(segment(line(C, D)), dashed);
+		
+		point M = (B + C) / 2;
+		dot("$M$", M, SW, PointPen);
+		
+		draw(segment(line(A, M)));
+		draw(segment(line(M, D)), dashed);
+	\end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $\triangle ABC$, в котором проведена медиана $AM$. Пусть $a = BC$, $b = AC$, $c = AB$, $m_a = AM$.
+
+Докажем, что:
+$$m_a = \frac{\sqrt{2b^2 + 2c^2 - a^2}}{2}$$
+
+Удвоим медиану $AM$ - получим некоторую точку $D$ такую, что $AM = MD \Rightarrow ABCD$ - параллелограмм
+
+По метрическому свойству параллелограмма:
+\begin{align*}
+	4m_a^2 &= AD^2 = 2AC^2 + 2AB^2 - BC^2 = 2b^2 + 2c^2 - a^2 \Rightarrow \\
+	\Rightarrow m_a &= \frac{\sqrt{2b^2 + 2c^2 - a^2}}{2}
+\end{align*}

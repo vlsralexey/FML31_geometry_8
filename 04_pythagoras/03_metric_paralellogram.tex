@@ -1,0 +1,111 @@
+\textbf{(Th)} В параллелограмме сумма квадратов диагоналей равна сумме квадратов длин его сторон.
+
+\textbf{Доказательство.} Рассмотрим параллелограмм $ABCD$ и докажем, что $AC^2 + BD^2 = AB^2 + BC^2 + CD^2 + AD^2$.
+
+Отметим на прямой $AD$ точки $E$ и $F$ так, что $BE \perp AD$ и $CF \perp AD$.
+
+\begingroup
+\renewcommand\labelenumi{\theenumi)}
+
+\begin{enumerate}
+	\item Одна из точек $E$, $F$ попала на отрезок $AD$
+	
+	Не умаляя общности, можно считать, что $E$ попала на отрезок $AD$, а $F$ - на продолжение $AD$ за точку $D$.
+	
+	\begin{center}
+		\begin{asy}
+		size(7cm);
+		
+		point A = (0,0), B = (1,2), C = (4,2), D = (3,0);
+		
+		dot("$A$", A, S, PointPen);
+		dot("$B$", B, N, PointPen);
+		dot("$C$", C, N, PointPen);
+		dot("$D$", D, S, PointPen);
+		
+		line AB = line(A, false, B, false);
+		line BC = line(B, false, C, false);
+		line CD = line(C, false, D, false);
+		line AD = line(D, A);
+		
+		draw(AB); draw(BC); draw(CD); draw(AD);
+		
+		point E = PerpendicularBase(B, AD);
+		point F = PerpendicularBase(C, AD);
+		
+		dot("$E$", E, S, PointPen);
+		dot("$F$", F, S, PointPen);
+		
+		line BE = line(B, false, E, false);
+		line CF = line(C, false, F, false);
+		draw(BE); draw(CF);
+		
+		perpendicularmark(AD, BE, quarter=4);
+		perpendicularmark(AD, CF, quarter=4);
+		
+		addMargins(1cm,0);
+		\end{asy}
+	\end{center}
+
+	$\triangle BAE = \triangle CDF$ по катету и гипотенузе ($BE = CF$, $AB = CD$) $\Rightarrow AE = DF$
+	
+	$AC^2 = AF^2 + CF^2$, $BD^2 = DE^2 + BE^2$, $AB^2 = AE^2 + BE^2$ - по теореме Пифагора
+	\begin{align*}
+		\Rightarrow& \ AC^2 + BD^2 = AF^2 + CF^2 + DE^2 + BE^2 =\\
+		=& \ (AD + DF)^2 + BE^2 + (AD - AE)^2 + BE^2 =\\
+		=& \ 2(AD^2 + BE^2) + DF^2 + AE^2 + 2AD \cdot DF - 2AD \cdot AE =\\
+		=& \ 2(AD^2 + BE^2 + AE^2) = 2(AD^2 + AB^2) = \\
+		=& \ AB^2 + BC^2 + CD^2 + AD^2
+	\end{align*}
+
+	\item Ни одна из точек $E$, $F$ не попала на отрезок $AD$
+	
+	Не умаляя общности, можно считать, что $E$ и $F$ лежат на продолжении $AD$ за $D$.
+	
+	\begin{center}
+		\begin{asy}
+		size(7cm);
+		
+		point A = (0,0), B = (3,3), C = (5,3), D = (2,0);
+		
+		dot("$A$", A, S, PointPen);
+		dot("$B$", B, N, PointPen);
+		dot("$C$", C, N, PointPen);
+		dot("$D$", D, S, PointPen);
+		
+		line AB = line(A, false, B, false);
+		line BC = line(B, false, C, false);
+		line CD = line(C, false, D, false);
+		line AD = line(D, A);
+		
+		draw(AB); draw(BC); draw(CD); draw(AD);
+		
+		point E = PerpendicularBase(B, AD);
+		point F = PerpendicularBase(C, AD);
+		
+		dot("$E$", E, S, PointPen);
+		dot("$F$", F, S, PointPen);
+		
+		line BE = line(B, false, E, false);
+		line CF = line(C, false, F, false);
+		
+		draw(BE); draw(CF);
+		
+		perpendicularmark(AD, BE, quarter=4);
+		perpendicularmark(AD, CF, quarter=4);
+		
+		addMargins(1cm,0);
+		\end{asy}
+	\end{center}
+
+	$\triangle BAE = \triangle CDF$ по катету и гипотенузе ($BE = CF$, $AB = CD$) $\Rightarrow AE = DF$
+	
+	$AC^2 = AF^2 + CF^2$, $BD^2 = DE^2 + BE^2$, $AB^2 = AE^2 + BE^2$ - по теореме Пифагора
+	\begin{align*}
+		\Rightarrow& \ AC^2 + BD^2 = AF^2 + CF^2 + DE^2 + BE^2 =\\
+		=& \ (AD + DF)^2 + BE^2 + (AE - AD)^2 + BE^2 =\\
+		=& \ 2(AD^2 + BE^2) + DF^2 + AE^2 + 2AD \cdot DF - 2AD \cdot AE =\\
+		=& \ 2(AD^2 + BE^2 + AE^2) = 2(AD^2 + AB^2) = \\
+		=& \ AB^2 + BC^2 + CD^2 + AD^2
+	\end{align*}
+\end{enumerate}
