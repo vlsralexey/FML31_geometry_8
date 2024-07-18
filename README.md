@@ -4,12 +4,12 @@
 ```
 FML31_geometry_8/
 ├── <chapter number>_<chapter title>/
-│ 		├── <section number>_<section title>
-│		...
+│   ├── <section number>_<section title>.tex
+│   ...
 ├── title_page/
-│		├── about.tex
-│		├── table_of_contents.tex
-│		└── title.tex
+│   ├── about.tex
+│   ├── table_of_contents.tex
+│   └── title.tex
 └── main.tex
 ```
 
