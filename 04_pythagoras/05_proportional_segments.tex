@@ -1,0 +1,79 @@
+\textbf{(Th)} Высота прямоугольного треугольника, проведенная к его гипотенузе, делит его на два треугольника, подобные данному.
+
+\begin{center}
+	\begin{asy}
+	size(5cm);
+	
+	point A=(4,0), B=(0,3), C=(0,0);
+	
+	point H = PerpendicularBase(C, line(A, B));
+	
+	dot("$A$", A, SE, PointPen);
+	dot("$B$", B, NW, PointPen);
+	dot("$C$", C, SW, PointPen);
+	dot("$H$", H, NE, PointPen);
+	
+	draw(segment(line(A, C)));
+	draw(segment(line(B, C)));
+	draw(segment(line(A, B)));
+	draw(segment(line(C, H)));
+	perpendicularmark(line(C, A), line(C, B), quarter=1);
+	perpendicularmark(line(C, H), line(A, B), quarter=3);
+	\end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $\triangle ABC$ с прямым углом $\angle C$, в котором проведена высота $CH$.
+
+Докажем, что $\triangle ABC \sim \triangle CBH \sim \triangle ACH$.
+
+$\triangle ABC \sim \triangle CBH$ - по двум углам ($\angle CHB = \angle ACB = 90^\circ$, $\angle CBA$ - общий)
+
+$\triangle ABC \sim \triangle ACH$ - по двум углам ($\angle AHC = \angle ACB = 90^\circ$, $\angle CAB$ - общий)
+
+\vspace{\thskip}
+
+\textbf{(Th)} Высота прямоугольного треугольника, проведенная к гипотенузе из вершины прямого угла, есть среднее пропорциональное (среднее геометрическое) между отрезками, на которые делится гипотенуза этой высотой.
+\begin{align*}
+	\triangle ACH \sim \triangle CBH &\Rightarrow \frac{AH}{CH} = \frac{CH}{BH} \Rightarrow CH^2 = AH \cdot BH \Rightarrow \\
+	&\Rightarrow CH = \sqrt{AH \cdot BH}
+\end{align*}
+
+\textbf{(Th)} Катет прямоугольного треугольника есть среднее пропорциональное (среднее геометрическое) между гипотенузой и отрезком гипотенузы, заключенным между данным катетом и высотой, проведенной к гипотенузе.
+\begin{align*}
+\triangle ABC \sim \triangle ACH &\Rightarrow \frac{AB}{AC} = \frac{AC}{AH} \Rightarrow AC^2 = AB \cdot AH \\
+&\Rightarrow AC = \sqrt{AB \cdot AH}
+\end{align*}
+Аналогично: $BC = \sqrt{AB \cdot BH}$.
+
+\begin{center}
+	\begin{asy}
+	size(8cm);
+	
+	point A=(4,0), B=(0,3), C=(0,0);
+	
+	point H = PerpendicularBase(C, line(A, B));
+	
+	dot("$A$", A, SE, PointPen);
+	dot("$B$", B, NW, PointPen);
+	dot("$C$", C, SW, PointPen);
+	dot("$H$", H, NE, PointPen);
+	
+	draw(segment(line(A, C)));
+	draw(segment(line(B, C)));
+	draw(segment(line(A, B)));
+	draw(segment(line(C, H)));
+	perpendicularmark(line(C, A), line(C, B), quarter=1);
+	perpendicularmark(line(C, H), line(A, B), quarter=3);
+	
+	label("$a$", B--C, W);
+	label("$b$", A--C, S);
+	label("$b_c$", B--H, NE);
+	label("$a_c$", A--H, NE);
+	label("$c$", A--B, 4 * NE);
+	label("$h_c$", C--H, NW);
+	
+	label("$h_c = \sqrt{a_c \cdot b_c}$", (6, 2.25), align=E);
+	label("$a = \sqrt{a_c \cdot c}$", (6, 1.5), align=E);
+	label("$b  = \sqrt{b_c \cdot c}$", (6, 0.75), align=E);
+	\end{asy}
+\end{center}
