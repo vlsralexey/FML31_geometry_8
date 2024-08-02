@@ -1,11 +1,65 @@
 \textbf{(Th) (Св-во касательной)} Касательная к окружности перпендикулярна к радиусу проведенному в точку касания.
-
-\textbf{Доказательство.} Пусть $O$ - центр окружности $\omega$ радиуса r, а прямая $a$ касается ее в точке $H$, Опустим перпендикуляр $OM$ на прямую $a$ и предположим что $M$ не совпадает с $H$, Тогда $OM > OH = r$ значит расстояние от $a$ до $O$ меньше радиуса, значит $a$ - секущая, а не касательная, противоречие, значит предположение неверно $\Rightarrow OH \perp a$.
-\textbf{(Th)} Отрезки касательных к окружности проведенные из одной точкиравны и составляют равные углы с прямой, проходящей через эту точку и центр окружности. 
+\begin{center}
+	\begin{asy}
+	pair S_dir = S;
+	size(5cm);
+	import graph;
+	
+	point O = (0,0), H = (0,5), A = (4,5), B = (-4, 5), S = (5, 5), X = (4, -3);
+	dot("$O$", O, S_dir, PointPen);
+	dot("$M$", S, NE, PointPen);
+	dot("$H$", H, N, PointPen);
+	
+	draw(Circle((0,0),5));
+	draw(line(B, true, S, true));
+	draw(O--H);
+	draw(O--S);
+	
+	perpendicularmark(line(B, S), line(O, H), quarter=3);
+	label("$\omega$",X,SE);
+	label("$a$", B, NW);
+	label("$r$", O--H);
+	\end{asy}
+\end{center}
+\textbf{Доказательство.} Пусть $O$ - центр окружности $\omega$ радиуса r, а прямая $a$ касается ее в точке $H$,
+\\
+Предположим противное,что $M$ - основание перпендикуляра из $O$ на $a$, не совпадает с $H$.
+\\
+$OM > OH = r$ - как наклонная $\Rightarrow$
+расстояние от $a$ до $O$ меньше радиуса $\omega$,
+значит $a$ - секущая, а не касательная, противоречие $\Rightarrow OH \perp a$.
+\\
+\textbf{(Th)} Отрезки касательных к окружности проведенные из одной точки равны и составляют равные углы с прямой, проходящей через эту точку и центр окружности. 
+\begin{center}
+	\begin{asy}
+	pair S_dir = S;
+	size(5cm);
+	import graph;
+	
+	point O = (0,0), A = (25/3,0), B = (3,4), C = (3,-4);
+	
+	dot("$O$", O, N, PointPen);
+	dot("$A$", A, E, PointPen);
+	dot("$B$", B, NE, PointPen);
+	dot("$C$", C, SE, PointPen);
+	
+	draw(Circle((0,0),5));
+	draw(A--O, TildeIntervalMarker(1));
+	draw(O--B, StickIntervalMarker(1,1));
+	draw(O--C, StickIntervalMarker(1,1));
+	draw(A--B, StickIntervalMarker(1,2));
+	draw(A--C, StickIntervalMarker(1,2));
+	
+	perpendicularmark(line(O,B),line(B,A) ,quarter=3);
+	perpendicularmark(line(O,C),line(C,A) ,quarter=2);perpendicularmark(line(O,B),line(B,A) ,quarter=3);
+	markangle(radius=11, line(A, B), line(A, O));
+	markangle(radius=9, line(A,O), line(A, C));
+	\end{asy}
+\end{center}
 \textbf{Доказательство.} Пусть $AB$ и $AC$ - касательные из $A$ к окружности $\omega$($B,C \in \omega$), a $O$ - её центр,тогда
-$\begin{cases}
-	$OC = OB$ \text{ (как радиусы)}
-	\\
-	$OA$ \text{ - общая}
-\end{cases}$
-$\Rightarrow \triangle ABO = \triangle ACO$ по катету и гипотенузе, откуда $\angle BAO = \angle CAO$ и $AB = AC$.
+\\
+$OC = OB$ - как радиусы, $OA$ - общая $\Rightarrow$ 
+\\
+$\triangle ABO = \triangle ACO$ - по катету и гипотенузе,
+\\
+откуда $\angle BAO = \angle CAO$ и $AB = AC$.

@@ -36,29 +36,83 @@ $ \angle ASB = \frac{\overset{\smile}{AB}}{2}$
 	 	
 	 	markangle("$\alpha$", radius=10, line(S,B), line(S, A));
 	 	markangle("$\alpha$", radius=10, line(B,O), line(B, S));
-	 	markangle("$2\alpha$", radius=15, line(O,B), line(O, A));
+	 	markangle("$2\alpha$",n=2, radius=15, line(O,B), line(O, A));
 	\end{asy}
 \end{center}
 $BO = SO$ - как радиусы $\Rightarrow \triangle BOS$ - равнобедренный $\Rightarrow \angle OBS = \angle OSB$
 
 $\Rightarrow \overset{\smile}{AB} = \angle AOB = \angle OBS + \angle OSB = 2\angle OSB \Rightarrow \angle OSB = \frac{\overset{\smile}{AB}}{2}$ 
 \item Если центр окружности лежит внутри вписанного угла.
-Пусть луч SO пересекает окружность в точке T. Рассмотрим два вписанных угла: $\angle$TSA и $\angle$TSB и два центральных угла: $\angle$TOA и $\angle$TOB.
-Из случая 1: 
-$\begin{cases}
-    \angle TOA = 2\angle TSA
-	\\
-	 \angle TOB = 2 \angle TSB
-	\end{cases}$ $\Rightarrow$ $\angle TOA + \angle TOB = 2\angle TSA + 2\angle TSA \Rightarrow$ 
-$\angle AOB = 2 \angle ASB$
+\begin{center}
+	\begin{asy}
+	pair S_dir = S;
+	
+	import markers;
+	import graph;
+	size(5.2cm);
+	
+	point O = (0,0), B = (-3,0), S = (1.8, 2.4), T = (-1.8, -2.4), A = (2.4, -1.8);
+	dot("$O$", O, N, PointPen);
+	dot("$A$", A, SE, PointPen);
+	dot("$B$", B, W, PointPen);
+	dot("$S$", S, NE, PointPen);
+	dot("$T$", T, SW, PointPen);
+	
+	draw(Circle((0,0),3));
+	draw(T -- S);
+	draw(B -- O);
+	draw(A -- O);
+	draw(B -- S);
+	draw(A -- S);
+	
+	markangle("$\beta$", radius=15, line(S,B), line(S, O));
+	markangle("$2\beta$",n = 2, radius=15, line(O,B), line(O, T));
+	markangle("$\alpha$", radius=12, line(S,O), line(S, A), marker(markinterval(stickframe(n=1, size = 3),true)));
+	markangle("$2\alpha$",n = 2, radius=10, line(O,T), line(O, A), marker(markinterval(stickframe(n=1, size = 3),true)));
+	\end{asy}
+\end{center}
+Пусть луч SO пересекает окружность в точке T.
+
+$\angle TOA = 2\angle TSA$ и $\angle TOB = 2 \angle TSB$ - из первого случая
+
+$\Rightarrow \angle AOB =\angle TOA + \angle TOB = 2\angle TSA + 2\angle TSA  = 2 \angle ASB$
+
+$\Rightarrow \angle ASB =\frac{\angle AOB}{2} =\frac{\overset{\smile}{AB}}{2}$
 
 \item Если центр окружности лежит снаружи вписанного угла.
-Пусть луч SO перескает окружность в точке T. Рассмотрим два вписанных угла: $\angle$TSA и $\angle$TSB и два центральных угла: $\angle TOA$ и  $\angle TOB$.
-Из случая 1: 
-$\begin{cases}
-	\angle TOA = 2 \angle TSA
-	\\
-	\angle TOB = 2\angle TSB
-	\end{cases}$ $\Rightarrow$ $\angle TOB - \angle TOA= 2\angle TSA - 2\angle TSB \Rightarrow$ 
- $\angle AOB = 2\angle ASB$
+\begin{center}
+	\begin{asy}
+	pair S_dir = S;
+	
+	import markers;
+	import graph;
+	size(5.2cm);
+	
+	point O = (0,0), B = (0,-3), T = (-2.4, -1.8), A = (1.8, -2.4), S = (2.4, 1.8);
+	dot("$O$", O, N, PointPen);
+	dot("$A$", A, SE, PointPen);
+	dot("$B$", B, S_dir, PointPen);
+	dot("$S$", S, NE, PointPen);
+	dot("$T$", T, SW, PointPen);
+	
+	draw(Circle((0,0),3));
+	draw(T -- S);
+	draw(B -- O);
+	draw(A -- O);
+	draw(B -- S);
+	draw(A -- S);
+	
+	markangle(radius=25, line(S,O), line(S, B), marker(markinterval(stickframe(n=1, size = 3),true)));
+	markangle(n = 2, radius=25, line(O,T), line(O, B), marker(markinterval(stickframe(n=1, size = 3),true)));
+	markangle(radius=10, line(S,O), line(S, A));
+	markangle(n = 2, radius=10, line(O,T), line(O, A));
+	\end{asy}
+\end{center}
+Пусть луч SO пересекает окружность в точке T.
+
+$\angle TOA = 2\angle TSA$ и $\angle TOB = 2 \angle TSB$ - из первого случая
+
+$\Rightarrow \angle AOB =\angle TOA - \angle TOB = 2\angle TSA - 2\angle TSB  = 2 \angle ASB$
+
+$\Rightarrow \angle ASB =\frac{\angle AOB}{2} =\frac{\overset{\smile}{AB}}{2}$
 \end{enumerate}
