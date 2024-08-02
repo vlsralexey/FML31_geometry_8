@@ -1,0 +1,64 @@
+\begin{defenv}
+	\simpledefine{Окружность - все точки плоскости, находящиеся на данном расстоянии от данной точки. Данная точка называется центром окружности данное расстояние называется радиусом окружности.}
+	
+	\simpledefine{Вписанный угол в окружность - угол, вершина которого принадлежит окружности, а стороны пересекают окружность.}
+	
+	\simpledefine{Центральный угол - угол, вершина которого совпадает с центром окружности.}
+	
+	\simpledefine{Дуга окружности - часть окружности, ограниченная двумя точками.}
+	
+	\simpledefine{Градусная мера дуги окружности равна градусной мере центрального угла, опирающегося на эту дугу.}
+\end{defenv}
+
+\textbf{(Th)} Вписанный угол равен половине градусной меры дуги, на которую он опирается.
+
+\textbf{Доказательство.} Пусть точки $A, B$ и $S$ лежат на окружности с центром в точке $O$. Докажем, что 
+$ \angle ASB = \frac{\overset{\smile}{AB}}{2}$ 
+\begin{enumerate}
+\item Если один из лучей вписанного угла проходит через центр окружности.
+\begin{center}
+	\begin{asy}
+		pair S_dir = S;
+	
+		import graph;
+		size(5.2cm);
+		
+		point O = (0,0), S = (3,0), A = (-3,0), B = (1.8, 2.4);
+		dot("$O$", O, S_dir, PointPen);
+	 	dot("$A$", A, W, PointPen);
+	 	dot("$B$", B, NE, PointPen);
+	 	dot("$S$", S, E, PointPen);
+	 	
+	 	draw(Circle((0,0),3));
+	 	draw(A -- S, StickIntervalMarker(2,1));
+	 	draw(B -- O, StickIntervalMarker(1,1));
+	 	draw(B -- S);
+	 	
+	 	markangle("$\alpha$", radius=10, line(S,B), line(S, A));
+	 	markangle("$\alpha$", radius=10, line(B,O), line(B, S));
+	 	markangle("$2\alpha$", radius=15, line(O,B), line(O, A));
+	\end{asy}
+\end{center}
+$BO = SO$ - как радиусы $\Rightarrow \triangle BOS$ - равнобедренный $\Rightarrow \angle OBS = \angle OSB$
+
+$\Rightarrow \overset{\smile}{AB} = \angle AOB = \angle OBS + \angle OSB = 2\angle OSB \Rightarrow \angle OSB = \frac{\overset{\smile}{AB}}{2}$ 
+\item Если центр окружности лежит внутри вписанного угла.
+Пусть луч SO пересекает окружность в точке T. Рассмотрим два вписанных угла: $\angle$TSA и $\angle$TSB и два центральных угла: $\angle$TOA и $\angle$TOB.
+Из случая 1: 
+$\begin{cases}
+    \angle TOA = 2\angle TSA
+	\\
+	 \angle TOB = 2 \angle TSB
+	\end{cases}$ $\Rightarrow$ $\angle TOA + \angle TOB = 2\angle TSA + 2\angle TSA \Rightarrow$ 
+$\angle AOB = 2 \angle ASB$
+
+\item Если центр окружности лежит снаружи вписанного угла.
+Пусть луч SO перескает окружность в точке T. Рассмотрим два вписанных угла: $\angle$TSA и $\angle$TSB и два центральных угла: $\angle TOA$ и  $\angle TOB$.
+Из случая 1: 
+$\begin{cases}
+	\angle TOA = 2 \angle TSA
+	\\
+	\angle TOB = 2\angle TSB
+	\end{cases}$ $\Rightarrow$ $\angle TOB - \angle TOA= 2\angle TSA - 2\angle TSB \Rightarrow$ 
+ $\angle AOB = 2\angle ASB$
+\end{enumerate}
