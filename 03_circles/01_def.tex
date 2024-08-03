@@ -13,15 +13,19 @@
 \textbf{(Th)} Вписанный угол равен половине градусной меры дуги, на которую он опирается.
 
 \textbf{Доказательство.} Пусть точки $A, B$ и $S$ лежат на окружности с центром в точке $O$. Докажем, что 
-$ \angle ASB = \frac{\overset{\smile}{AB}}{2}$ 
+$ \angle ASB = \frac{\overset{\smile}{AB}}{2}$.
+
+\begingroup
+\renewcommand\labelenumi{\theenumi)}
+
 \begin{enumerate}
-\item Если один из лучей вписанного угла проходит через центр окружности.
+\item Один из лучей данного угла проходит через центр окружности
 \begin{center}
 	\begin{asy}
 		pair S_dir = S;
 	
 		import graph;
-		size(5.2cm);
+		size(5ю2cm);
 		
 		point O = (0,0), S = (3,0), A = (-3,0), B = (1.8, 2.4);
 		dot("$O$", O, S_dir, PointPen);
@@ -42,7 +46,7 @@ $ \angle ASB = \frac{\overset{\smile}{AB}}{2}$
 $BO = SO$ - как радиусы $\Rightarrow \triangle BOS$ - равнобедренный $\Rightarrow \angle OBS = \angle OSB$
 
 $\Rightarrow \overset{\smile}{AB} = \angle AOB = \angle OBS + \angle OSB = 2\angle OSB \Rightarrow \angle OSB = \frac{\overset{\smile}{AB}}{2}$ 
-\item Если центр окружности лежит внутри вписанного угла.
+\item Центр окружности лежит внутри данного угла
 \begin{center}
 	\begin{asy}
 	pair S_dir = S;
@@ -79,7 +83,7 @@ $\Rightarrow \angle AOB =\angle TOA + \angle TOB = 2\angle TSA + 2\angle TSA  = 
 
 $\Rightarrow \angle ASB =\frac{\angle AOB}{2} =\frac{\overset{\smile}{AB}}{2}$
 
-\item Если центр окружности лежит снаружи вписанного угла.
+\item Центр окружности лежит снаружи данного угла
 \begin{center}
 	\begin{asy}
 	pair S_dir = S;
@@ -116,3 +120,5 @@ $\Rightarrow \angle AOB =\angle TOA - \angle TOB = 2\angle TSA - 2\angle TSB  = 
 
 $\Rightarrow \angle ASB =\frac{\angle AOB}{2} =\frac{\overset{\smile}{AB}}{2}$
 \end{enumerate}
+
+\endgroup
