@@ -1,0 +1,77 @@
+\textbf{(Th)} Угол между пересекающимися хордами равен полусумме дуг, заключенных внутри данного и вертикального данному углов.
+
+\textbf{Доказательство.}
+
+Пусть ходры $AB$ и $CD$ окружности $\omega$ пересекаются в точке $E$.
+
+Докажем, что $\angle BEC = \frac{\overset{\smile}{DA} + \overset{\smile}{BC}}{2}$
+\begin{center}
+	\begin{asy}
+	pair E_dir = E;
+	import graph;
+	
+	size(5cm);
+	
+	point O = (0,0), A = (-5,0), B = (3, 4), D = (-4, 3), C = (3, -4), E = (-7/3, 4/3);
+	dot("$A$", A, W, PointPen);
+	dot("$B$", B, NE, PointPen);
+	dot("$C$", C, SE, PointPen);
+	dot("$D$", D, NW, PointPen);
+	dot("$E$", E, SSW, PointPen);
+	
+	draw(Circle((0,0),5));
+	draw(A--E);
+	draw(B--E);
+	draw(C--E);
+	draw(D--E);
+	draw(A--C);
+	
+	markangle("$\alpha$", radius=10, line(A, C), line(A, B));
+	markangle("$\beta$", radius=27,n=2, line(C,D), line(C, A));
+	markangle("$\alpha + \beta$",n=3, radius=13, line(E,C), line(E, B));
+	\end{asy}
+\end{center}
+
+$\angle ECA = \frac{\overset{\smile}{DA}}{2}, \angle EAC = \frac{\overset{\smile}{BC}}{2}$ - как вписанные углы, значит
+
+$\frac{\overset{\smile}{DA} + \overset{\smile}{BC}}{2} = \angle EAC + \angle ECA = \angle BEC$ как внешний угол в $\triangle AEC$.
+
+\textbf{(Th)}Угол между секущими, которые пересекаются вне окружности, равен полуразности дуг, заключенных внутри этого угла.
+
+\textbf{Доказательство.}
+\begin{center}
+	\begin{asy}
+	pair E_dir = E;
+	import graph;
+	
+	size(7cm);
+	
+	point O = (0,0), A = (-5,0), B = (3, 4), D = (-4, 3), C = (3, -4), E = (-86/9, 20/9);
+	dot("$A$", A, W, PointPen);
+	dot("$B$", B, NE, PointPen);
+	dot("$C$", C, SE, PointPen);
+	dot("$D$", D, NW, PointPen);
+	dot("$E$", E, SSW, PointPen);
+	
+	draw(Circle((0,0),5));
+	draw(B--E);
+	draw(C--E);
+	draw(D--C);
+	draw(A--B);
+	
+	markangle("$\alpha$", radius=10, line(A, C), line(A, B));
+	markangle("$\beta$", radius=27,n=2, line(B,D), line(B, A));
+	markangle("$\alpha - \beta$",n=3, radius=13, line(E,C), line(E, B));
+	\end{asy}
+\end{center}
+
+Пусть $AB$ и $CD$ - секущие окружности $\omega$, а лучи $CA$ и $BD$ пересекаются в точке $E$.
+
+Докажем, что $\angle BEC = \frac{\overset{\smile}{BC} - \overset{\smile}{DA}}{2}$
+
+$\angle ABD = \frac{\overset{\smile}{DA}}{2},  \angle BAC = \frac{\overset{\smile}{BC}}{2}$ - как вписанные углы, также
+
+$\angle BEA + \angle EBA = \angle BAC$ - как внешний угол в $\triangle EAB$, значит
+
+
+$\frac{\overset{\smile}{BC} - \overset{\smile}{DA}}{2} = \angle BAC - \angle ABD = \angle BEC$ 

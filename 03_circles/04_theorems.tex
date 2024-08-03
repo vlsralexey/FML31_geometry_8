@@ -1,9 +1,102 @@
-\textbf{(Th)} Диаметр, перпендикулярный хорде, делит эту хорду и стягиваемые ей дуги пополам.\\
+\textbf{(Th)} Диаметр, перпендикулярный хорде, делит эту хорду и стягиваемые ей дуги пополам.
+
 \textbf{Доказательство.} Пусть диаметр $KM$ пересекает хорду $AB$ окружности $\omega$ в точке $H$, и $KM \perp AB$.
-\\ Докажем, что $AH = BH$ и $\overset{\smile}{AM} = \overset{\smile}{BM}$.
-\\
+Докажем, что $AH = BH$ и $\overset{\smile}{AM} = \overset{\smile}{BM}$.
+
+Случай 1. Если AB - не диаметр.
+\begin{center}
+	\begin{asy}
+	pair S_dir = S;
+	size(7cm);
+	import graph;
+	
+	point O = (0,0), H = (0,3), A = (4,3), B = (-4, 3), S = (5, 3), X = (4, -3), K = (0, -5), M = (0, 5);
+	dot("$O$", O, W, PointPen);
+	dot("$A$", A, NNE, PointPen);
+	dot("$B$", B, NNW, PointPen);
+	dot("$H$", H, SW, PointPen);
+	dot("$M$", M, N, PointPen);	
+	dot("$K$", K, S_dir, PointPen);
+	
+	draw(Circle((0,0),5));
+	draw(A--B, StickIntervalMarker(2,2));
+	draw(K--M);
+	draw(O--B, StickIntervalMarker(1,1,size=5));
+	draw(A--O, StickIntervalMarker(1,1,size=5));
+	
+	markangle(radius=11, line(O,M), line(O, B));
+	markangle(radius=9, line(O,A), line(O, M));
+	perpendicularmark(line(B, S), line(O, H), quarter=4);
+	label("$\omega$",X,SE);
+	\end{asy}
+\end{center}
+
 $\triangle$AOB - равнобедренный(AO = OB как радиусы)
 
 OH - высота $\Rightarrow$ OH - медиана и биссектриса (по свойству) $\Rightarrow$
 
 $AH = BH$ и $\angle AOH = \angle HOB \Rightarrow \overset{\smile}{AM} = \angle AOH = \angle HOB = \overset{\smile}{BM}$.
+
+Случай 2. Если AB - диаметр.
+\begin{center}
+	\begin{asy}
+	pair S_dir = S;
+	size(5cm);
+	import graph;
+	
+	point O = (0,0), H = (0,3), A = (5,0), B = (-5, 0), S = (5, 0), X = (4, -3), K = (0, -5), M = (0, 5);
+	dot("$O \equiv H$", O, SW, PointPen);
+	dot("$A$", A, NE, PointPen);
+	dot("$B$", B, NW, PointPen);
+	dot("$M$", M, N, PointPen);	
+	dot("$K$", K, S_dir, PointPen);
+	
+	draw(Circle((0,0),5));
+	draw(A--B, StickIntervalMarker(2,1,size=5));
+	draw(K--M);
+	
+	perpendicularmark(line(B, S), line(O, H), quarter=1);
+	label("$\omega$",X,SE);
+	\end{asy}
+\end{center}
+$O \in AB \Rightarrow O \equiv H \Rightarrow BH = BO = OA = HB$,
+
+$KM \perp AB \Rightarrow \overset{\smile}{AM} = \angle AOH = 90^\circ = \angle HOB = \overset{\smile}{BM}$
+
+\textbf{(Th)} Диаметр, проведенный через середину хорды, не проходящей через центр, перпендикулярен к ней и делит стягиваемые ей дуги пополам.
+
+\textbf{Доказательство.} Пусть диаметр $KM$ пересекает хорду $AB$ окружности $\omega$ в точке $H$, и $AH = HB$.
+Докажем, что $KM \perp AB$ и $\overset{\smile}{AM} = \overset{\smile}{BM}$.
+\begin{center}
+	\begin{asy}
+	pair S_dir = S;
+	size(5cm);
+	import graph;
+	
+	point O = (0,0), H = (0,3), A = (4,3), B = (-4, 3), S = (5, 3), X = (4, -3), K = (0, -5), M = (0, 5);
+	dot("$O$", O, W, PointPen);
+	dot("$A$", A, NNE, PointPen);
+	dot("$B$", B, NNW, PointPen);
+	dot("$H$", H, SW, PointPen);
+	dot("$M$", M, N, PointPen);	
+	dot("$K$", K, S_dir, PointPen);
+	
+	draw(Circle((0,0),5));
+	draw(A--B, StickIntervalMarker(2,2));
+	draw(K--M);
+	draw(O--B, StickIntervalMarker(1,1,size=5));
+	draw(A--O, StickIntervalMarker(1,1,size=5));
+	
+	markangle(radius=11, line(O,M), line(O, B));
+	markangle(radius=9, line(O,A), line(O, M));
+	perpendicularmark(line(B, S), line(O, H), quarter=4);
+	label("$\omega$",X,SE);
+	\end{asy}
+\end{center}
+$OB = OA$ - как радиусы, значит $\triangle OBA -$ равнобедренный,
+
+$OH - $ медиана, а значит высота и биссектриса, получаем $OH \perp AB$, 
+
+$\angle AOH = \angle HOB \Rightarrow \overset{\smile}{AM} = \angle AOH = \angle HOB = \overset{\smile}{BM}$.
+
+   

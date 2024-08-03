@@ -4,47 +4,49 @@
 \simpledefine{ Прямая, которая имеет с окружностью ровно одну общую точку, называется касательной к окружности.}
 \end{defenv}
 \textbf{(Th)} Никакие три точки окружности не лежат на одной прямой.
+
 \textbf{Доказательство:} Предположим противное, что существуют прямая $a$, окружность $\omega$ с центром в $O$ и три точки $А, B$ и  $C$ принадлежащие им обеим. Тогда серединные перпендикуляры к $AB$ и $BC$, с одной стороны параллельны как две прямые, перпендикулярные к $a$, а с другой стороны пересекаются в $O$, т.к. $OA = OB = OC$, как радиусы, получаем противоречие, значит никакие три точки окружности не лежат на одной прямой.
 
 \textbf{(Th)} Пусть $D$ - расстояние от центра окружности $\omega$ до прямой $a$, $r$ - радиус этой окружности, а $O$ - её центр тогда:
-\begin{enumerate}
-	\item Если $D < r$, то $a$ имеет две общие точки с $\omega$(является секущей).	\textbf{Доказательство.} 
-	Пусть $H$ - проекция точки $O$ на прямую $a$, отметим на $a$ точку S на расстоянии r от H.
-	\\
 	\begin{center}
-		\begin{asy}
-			pair S_dir = S;
-			size(5cm);
-			import graph;
-			
-			point O = (0,0), H = (0,3), A = (4,3), B = (-4, 3), S = (5, 3), X = (4, -3);
-			dot("$O$", O, S_dir, PointPen);
-			dot("$A$", A, NNE, PointPen);
-			dot("$B$", B, NNW, PointPen);
-			dot("$S$", S, NE, PointPen);
-			dot("$H$", H, N, PointPen);
-			
-			draw(Circle((0,0),5));
-			draw(line(B, true, S, true));
-			draw(O--H);
-			draw(O--S);
-			draw(O--X);
-					
-			perpendicularmark(line(B, S), line(O, H), quarter=4);
-			label("$\omega$",X,SE);
-			label("$r$", O--X);
-		\end{asy}
-	\end{center}
+	\begin{asy}
+	pair S_dir = S;
+	size(5cm);
+	import graph;
+	
+	point O = (0,0), H = (0,3), A = (4,3), B = (-4, 3), S = (5, 3), X = (4, -3);
+	dot("$O$", O, S_dir, PointPen);
+	dot("$A$", A, NNE, PointPen);
+	dot("$B$", B, NNW, PointPen);
+	dot("$S$", S, NE, PointPen);
+	dot("$H$", H, N, PointPen);
+	
+	draw(Circle((0,0),5));
+	draw(line(B, true, S, true));
+	draw(O--H);
+	draw(O--S);
+	draw(O--X);
+	
+	perpendicularmark(line(B, S), line(O, H), quarter=4);
+	label("$\omega$",X,SE);
+	label("$r$", O--X);
+	\end{asy}
+\end{center}
+\begin{enumerate}
+	\item Если $D < r$, то $a$ имеет две общие точки с $\omega$(является секущей).
+	
+	\textbf{Доказательство.} 
+	Пусть $H$ - проекция точки $O$ на прямую $a$, отметим на $a$ точку S на расстоянии r от H.
 	$OH = D < r \Rightarrow H$ лежит внутри круга, ограниченного $\omega$.
-	\\
+	 
 	$SD > OH \Rightarrow S$ лежит вне этого круга, значит
 	отрезок $SH$ пересекает $\omega$ в некоторой точке A, отличной от $H$. 
-	\\
+	 
 	Отметим на $a$ точку $B$, отличную от $A$, такую, что $HB = HA$.
-	\\
+	 
 	$\triangle OHA$ и $\triangle OHB$ равны по двум катетам $\Rightarrow$
 	$OB = OA = r \Rightarrow B$ лежит на $\omega$. 
-	\\
+	 
 	Также никакие три точки окружности не лежат на одной прямой, значит $a$ пересекает $\omega$ ровно в двух точках $A$ и $B$.
 	\item Если $D = r$ то $a$ имеет ровно одну общую точку с $\omega$(является касательной).
 	\begin{center}
@@ -71,8 +73,12 @@
 	\end{center}
 	
 	\textbf{Доказательство.} Пусть $H$ - проекция точки $O$ на прямую $a$. Тогда $OH = D = r$, значит $H$ лежит на $\omega$.
-	\\
-	Для любой другой точки $M \in a$, $OM > OH = r$ (как наклонная и перпендикуляр), значит $M$ лежит вне $\omega$, то есть $H$ - единственная общая точка у $a$ и $\omega$.
+	 
+	Для любой другой точки $M \in a$,
+	
+	$OM > OH = r$ - как наклонная и перпендикуляр,
+	
+	значит $M$ лежит вне $\omega$, то есть $H$ - единственная общая точка у $a$ и $\omega$.
 	\item Если $D > r$, то $a$ и $\omega$ не пересекаются
 	\begin{center}
 		\begin{asy}
