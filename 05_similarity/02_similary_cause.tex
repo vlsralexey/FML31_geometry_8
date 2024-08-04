@@ -1,0 +1,309 @@
+\textbf{(Th)(Первый признак подобия треугольников)}\\ Если два угла одного треугольника соответственно равны двум углам другого треугольника, то эти треугольники подобны.
+
+\textbf{Доказательство.} Пусть $\angle A_1 = \angle A_2$ и $\angle B_1 = \angle B_2$ - углы треугольников $\triangle A_1B_1C_1$ и $\triangle A_2B_2C_2$ соответсвенно. 
+\\
+Докажем, что $\triangle A_1B_1C_1 \sim \triangle A_2B_2C_2$.
+\begin{center}
+	\begin{asy}
+	import markers;
+	
+	size(9cm);
+	point A = (0, 0), B = (2, 4), C = (6, 0), A1 = (12,0), B1 = (15, 6), C1 = (21,0);
+	
+	dot("$A_1$", A, SW, PointPen);
+	dot("$B_1$", B, NW, PointPen);
+	dot("$C_1$", C, SE, PointPen);
+	dot("$A_2$", A1, SW, PointPen);
+	dot("$B_2$", B1, NW, PointPen);
+	dot("$C_2$", C1, SE, PointPen);
+	
+	draw(C--B);
+	draw(A--C);
+	draw(A--B);
+	
+	draw(C1--B1);
+	draw(A1--C1);
+	draw(A1--B1);
+	
+	markangle(radius=8, line(A,C), line(A, B));
+	markangle(n=2, radius=8, line(B,A), line(B, C));
+	markangle(n=3, radius=8, line(C,B), line(C, A));
+	
+	
+	markangle(radius=8, line(A1,C1), line(A1, B1));
+	markangle(n=2, radius=8, line(B1,A1), line(B1, C1));
+	markangle(n=3, radius=8, line(C1,B1), line(C1, A1));
+	\end{asy}
+\end{center}
+
+$\angle C_1 = 180^\circ - \angle B_1 - \angle A_1 = 180^\circ - \angle B_2 - \angle A_2 = \angle C_2$ - по теореме о сумме углов треугольника.
+
+По теореме об отношении площадей треугольников с равным углом для углов $\angle A_1 = \angle A_2$ и $\angle B_1 = \angle B_2$:
+
+$\frac{A_1B_1 \cdot A_1C_1}{A_2B_2 \cdot A_2C_2} = \frac{S_{A_1B_1C_1}}{S_{A_2B_2C_2}} = \frac{B_1A_1 \cdot B_1C_1}{B_2A_2 \cdot B_2C_2} \Rightarrow
+\frac{A_1C_1}{A_2C_2} = \frac{B_1C_1}{B_2C_2}$.
+
+По теореме об отношении площадей треугольников с равным углом для углов $\angle C_1 = \angle C_2$ и $\angle B_1 = \angle B_2$:
+
+$\frac{C_1B_1 \cdot C_1A_1}{C_2B_2 \cdot C_2A_2} = \frac{S_{A_1B_1C_1}}{S_{A_2B_2C_2}} = \frac{B_1A_1 \cdot B_1C_1}{B_2A_2 \cdot B_2C_2} \Rightarrow
+\frac{A_1C_1}{A_2C_2} = \frac{B_1A_1}{B_2A_2}$ 
+
+$\frac{B_1C_1}{B_2C_2} = \frac{A_1C_1}{A_2C_2} = \frac{B_1A_1}{B_2A_2}$, $\angle C_1 = \angle C_2$, $\angle A_1 = \angle A_2$ и $\angle B_1 = \angle B_2$, значит
+
+$\triangle A_1B_1C_1 \sim \triangle A_2B_2C_2$ - по определению подобия.
+
+\vspace{\thskip}
+\textbf{(Th)(Второй признак подобия треугольников)}\\
+Если две стороны одного треугольника пропорциональны двум сторонам другого треугольника, и углы, заключённые между этими сторонами, равны, то такие треугольники подобны.
+
+\textbf{Доказательство.}
+
+Пусть $\frac{A_1C_1}{A_2C_2} = \frac{A_1B_1}{A_2B_2}$ и $\angle A_1 = \angle A_2$ - стороны и углы треугольников 
+
+$\triangle A_1B_1C_1$ и $\triangle A_2B_2C_2$ соответсвенно. 
+
+Докажем, что $\triangle A_1B_1C_1 \sim \triangle A_2B_2C_2$.
+
+\begin{center}
+	\begin{asy}
+	import markers;
+	
+	size(10cm);
+	point A = (0, 0), B = (2, 2), C = (6, 0), A1 = (12,0), B1 = (15, 3), C1 = (21,0), B3 = (2,-2);
+	
+	dot("$A_1$", A, SW, PointPen);
+	dot("$B_1$", B, NW, PointPen);
+	dot("$C_1$", C, SE, PointPen);
+	dot("$A_2$", A1, SW, PointPen);
+	dot("$B_2$", B1, NW, PointPen);
+	dot("$C_2$", C1, SE, PointPen);
+	dot("$B'$", B3, SE, PointPen);
+	draw(C--B);
+	draw(A--C);
+	draw(A--B);
+	draw(A--B3);
+	draw(C--B3);
+	draw(C1--B1);
+	draw(A1--C1);
+	draw(A1--B1);
+	
+	markangle(radius=8, line(A,C), line(A, B));;
+	markangle(radius=10, line(A,B3), line(A, C));;	
+	markangle(radius=12, line(A1,C1), line(A1, B1));
+	markangle(n=2,radius=10, line(C,A), line(C, B3));;	
+	markangle(n=2, radius=12, line(C1,B1), line(C1, A1));
+	\end{asy}
+\end{center}
+
+Построим $\triangle A_1B'C_1: \angle B'A_1C_1 = \angle B_2A_2C_2$ и $\angle B'C_1A_1 = \angle B_2C_2A_2$
+
+$\triangle A_1B'C_1 \sim \triangle A_2B_2C_2$ - по двум углам $\Rightarrow \frac{A_1B'}{A_2B_2} = \frac{A_1C_1}{A_2C_2} = \frac{A_1B_1}{A_2B_2}$,
+
+$\frac{A_1B'}{A_2B_2} = \frac{A_1B_1}{A_2B_2} \Rightarrow A_1B' = A_1B_1$, $A_1C_1$ - общая, $\angle B_1A_1C_1 = \angle B'A_1C_1$,
+
+$\triangle A_1B_1C_1 = \triangle A_1B'C_1$ - по двум сторонам и углу, значит
+
+$\angle B_1C_1A_1 = \angle B'CA = \angle B_2C_2A_2$, также $\angle B_1A_1C_1 = \angle B_2A_2C_2 \Rightarrow$
+
+$\triangle B_1C_1A_1 \sim \triangle B_2C_2A_2$ - по первому признаку.
+
+\vspace{\thskip}
+\textbf{(Th)(Третий признак подобия треугольников)}\\
+Если три стороны одного треугольника пропорциональны трём сторонам другого треугольника, то эти треугольники подобны.
+
+\textbf{Доказательство.}
+
+Пусть $\frac{A_1C_1}{A_2C_2} = \frac{A_1B_1}{A_2B_2} = \frac{B_1C_1}{B_2C_2}$ - стороны треугольников  
+$\triangle A_1B_1C_1$ и 
+
+$\triangle A_2B_2C_2$. 
+
+Докажем, что $\triangle A_1B_1C_1 \sim \triangle A_2B_2C_2$.
+
+\begin{center}
+	\begin{asy}
+	import markers;
+	
+	size(10cm);
+	point A = (0, 0), B = (2, 2), C = (6, 0), A1 = (12,0), B1 = (15, 3), C1 = (21,0), B3 = (2,-2);
+	
+	dot("$A_1$", A, SW, PointPen);
+	dot("$B_1$", B, NW, PointPen);
+	dot("$C_1$", C, SE, PointPen);
+	dot("$A_2$", A1, SW, PointPen);
+	dot("$B_2$", B1, NW, PointPen);
+	dot("$C_2$", C1, SE, PointPen);
+	dot("$B'$", B3, SE, PointPen);
+	draw(C--B);
+	draw(A--C);
+	draw(A--B);
+	draw(A--B3);
+	draw(C--B3);
+	draw(C1--B1);
+	draw(A1--C1);
+	draw(A1--B1);
+	
+	markangle(radius=10, line(A,B3), line(A, C));;	
+	markangle(radius=12, line(A1,C1), line(A1, B1));
+	markangle(n=2,radius=10, line(C,A), line(C, B3));;	
+	markangle(n=2, radius=12, line(C1,B1), line(C1, A1));
+	\end{asy}
+\end{center}
+Построим $\triangle A_1B'C_1: \angle B'A_1C_1 = \angle B_2A_2C_2$ и $\angle B'C_1A_1 = \angle B_2C_2A_2$
+
+$\triangle A_1B'C_1 \sim \triangle A_2B_2C_2$ - по двум углам,
+
+по определению подобия:
+
+$\frac{A_1B'}{A_2B_2} = \frac{A_1C_1}{A_2C_2} = \frac{A_1B_1}{A_2B_2}$ и 
+$\frac{C_1B'}{C_2B_2} = \frac{A_1C_1}{A_2C_2} = \frac{C_1B_1}{C_2B_2}$,
+
+$A_1B_1 = A_1B'$, $C_1B_1 = C_1B'$, $A_1C_1$ - общая:
+
+$\triangle A_1B_1C_1 = \triangle A_1B'C_1$ - по трем сторонам, значит
+
+$\angle B_1C_1A_1 = \angle B'CA = \angle B_2C_2A_2$, и $\angle B_1A_1C_1 = \angle B'A_1C_1 = \angle B_2A_2C_2 \Rightarrow$
+
+$\triangle B_1C_1A_1 \sim \triangle B_2C_2A_2$ - по первому признаку.  
+
+\vspace{\thskip}
+\textbf{(Th)(Cоотношение линейных элементов в подобных треугольниках)}
+\\
+Соответствующие линейные элементы (высоты/биссектрисы/медианы) в подобных треугольниках относятся как коэффициент подобия этих треугольников.
+
+\textbf{Доказательство.} Пусть $\triangle A_1B_1C_1 \overset{k}{\sim} \triangle A_2B_2C_2$ - подобные треугольники. 
+\begin{enumerate}
+\item Докажем, что $B_1H_1 = k \cdot B_2H_2$ - высоты $\triangle A_1B_1C_1$ и $\triangle A_2B_2C_2$
+	  относятся как коэфициент подобия.
+  
+	\begin{center}
+	  	\begin{asy}
+	  	import markers;
+	  	
+	  	size(10cm);
+	  	point A = (0, 0), B = (2, 4), C = (6, 0), A1 = (12,0), B1 = (15, 6), C1 = (21,0);
+	  	point H = (2, 0), H1 = (15, 0);
+	  	
+	  	dot("$A_1$", A, SW, PointPen);
+	  	dot("$H_1$", H, SE, PointPen);
+	  	dot("$H_2$", H1, SE, PointPen);
+	  	dot("$B_1$", B, NW, PointPen);
+	  	dot("$C_1$", C, SE, PointPen);
+	  	dot("$A_2$", A1, SW, PointPen);
+	  	dot("$B_2$", B1, NW, PointPen);
+	  	dot("$C_2$", C1, SE, PointPen);
+	  	
+	  	draw(C--B);
+	  	draw(A--C);
+	  	draw(A--B);
+	  	draw(B--H);
+	  	
+	  	draw(C1--B1);
+	  	draw(A1--C1);
+	  	draw(A1--B1);
+	  	draw(B1--H1);
+	  	
+	  	markangle(n=3, radius=8, line(C,B), line(C, A));
+	  
+	  	markangle(n=3, radius=8, line(C1,B1), line(C1, A1));
+	  	
+	  	perpendicularmark(size = 7, line(A,C), line(B, H), quarter=1);
+	  	perpendicularmark(size = 7, line(A1,C1), line(B1, H1), quarter=1);
+	  	\end{asy}
+	\end{center}
+	$\angle B_1H_1C_1 = 90^\circ =\angle B_2H_2C_2$,
+	
+	$\angle B_1C_1H_1 = \angle B_2C_2H_2$ - по определению подобия, значит
+	
+	$\triangle H_1B_1C_1 \overset{k}{\sim} \triangle H_2B_2C_2$ - по двум углам,
+	
+	$\frac{B_1H_1}{B_2H_2} = \frac{B_1C_1}{B_2C_2} = k$ - по определению подобия.
+	
+	\item Докажем, что $B_1M_1 = k \cdot B_2M_2$ - медианы $\triangle A_1B_1C_1$ и $\triangle A_2B_2C_2$
+	относятся как коэфициент подобия.
+	
+	\begin{center}
+		\begin{asy}
+		import markers;
+		
+		size(10cm);
+		point A = (0, 0), B = (2, 4), C = (6, 0), A1 = (12,0), B1 = (15, 6), C1 = (21,0);
+		point M = (3, 0), M1 = (16.5, 0);
+		
+		dot("$A_1$", A, SW, PointPen);
+		dot("$M_1$", M, SE, PointPen);
+		dot("$M_2$", M1, SE, PointPen);
+		dot("$B_1$", B, NW, PointPen);
+		dot("$C_1$", C, SE, PointPen);
+		dot("$A_2$", A1, SW, PointPen);
+		dot("$B_2$", B1, NW, PointPen);
+		dot("$C_2$", C1, SE, PointPen);
+		
+		draw(C--B);
+		draw(A--C, StickIntervalMarker(2,1));
+		draw(A--B);
+		draw(B--M);
+		
+		draw(C1--B1);
+		draw(A1--C1,StickIntervalMarker(2,2));
+		draw(A1--B1);
+		draw(B1--M1);
+		
+		markangle(n=3, radius=8, line(C,B), line(C, A));
+		
+		markangle(n=3, radius=8, line(C1,B1), line(C1, A1));
+		\end{asy}
+	\end{center}
+	
+	$\frac{M_1C_1}{M_2C_2} = \frac{\frac{1}{2}A_1C_1}{\frac{1}{2}A_2C_2} = \frac{A_1C_1}{A_2C_2} = k$,
+	
+	$\angle B_1C_1M_1 = \angle B_2C_2M_2$  и $\frac{B_1C_1}{B_2C_2} = k$ - по определению подобия,
+	
+	$\triangle M_1B_1C_1 \overset{k}{\sim} \triangle M_2B_2C_2$ - по двум сторонам и углу,
+	
+	$\frac{B_1M_1}{B_2M_2} = \frac{B_1C_1}{B_2C_2} = k$ - по определению подобия.
+	\item Докажем, что $B_1L_1 = k \cdot B_2L_2$ - биссектрисы $\triangle A_1B_1C_1$ и $\triangle A_2B_2C_2$
+	относятся как коэфициент подобия.
+		\begin{center}
+		\begin{asy}
+		import markers;
+		
+		size(10cm);
+		point 
+		B = (0, 0), A = (3, 4), C = (10, 0), B1 = (-1.5,-8), A1 = (3, -2), C1 = (13.5,-8);
+		point L = 2 * A / 3 + C/3, L1 = 2 * A1 / 3 + C1/3;
+		
+		dot("$A_1$", A, NW, PointPen);
+		dot("$L_1$", L, NE, PointPen);
+		dot("$L_2$", L1, NE, PointPen);
+		dot("$B_1$", B, SW, PointPen);
+		dot("$C_1$", C, SE, PointPen);
+		dot("$A_2$", A1, NW, PointPen);
+		dot("$B_2$", B1, SW, PointPen);
+		dot("$C_2$", C1, SE, PointPen);
+		
+		draw(C--B);
+		draw(A--C);
+		draw(A--B);
+		draw(B--L);
+		
+		draw(C1--B1);
+		draw(A1--C1);
+		draw(A1--B1);
+		draw(B1--L1);
+		
+		markangle(n=1, radius=10, line(B,L), line(B, A));
+		markangle(n=1, radius=15, line(B,C), line(B, L));
+		
+		markangle(n=1, radius=15, line(B1,L1), line(B1, A1));
+		markangle(n=1, radius=20, line(B1,C1), line(B1, L1));
+		
+		\end{asy}
+	\end{center}
+	$\angle L_1B_1C_1 = \frac{\angle A_1B_1C_1}{2} = \frac{\angle A_2B_2C_2}{2} = \angle L_2B_2C_2$, 
+	$\angle B_1C_1L_1 = \angle B_2C_2L_2$ - по определению подобия,
+	
+	$\triangle L_1B_1C_1 \overset{k}{\sim} \triangle L_2B_2C_2$ - по двум углам,
+	
+	$\frac{B_1L_1}{B_2L_2} = \frac{B_1C_1}{B_2C_2} = k$ - по определению подобия.
+\end{enumerate}

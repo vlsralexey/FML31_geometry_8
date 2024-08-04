@@ -1,0 +1,69 @@
+\begin{defenv}
+	\simpledefine{Отрезки длинн $a$, $b$, $c$, $d$ называются пропорциональными, если они связаны равенством 
+		$\frac{a}{b} = \frac{c}{d}$.}
+	
+	\simpledefine{В треугольниках с соответственно равными углами, стороны, лежащие против соответственно равных углов, называются сходственными.}
+	
+	\simpledefine{Два треугольника называются подобными, если их углы соответственно равны и их сходственные стороны пропорциональны.}
+	
+	\simpledefine{Отношение соответствующих сторон подобных треугольников называется коэффициентом подобия этих треугольников.}
+\end{defenv}
+
+\begin{center}
+	\begin{asy}
+		import markers;
+	
+		size(12cm);
+		point A = (0, 0), B = (2, 4), C = (6, 0), A1 = (12,0), B1 = (15, 6), C1 = (21,0);
+		
+		dot("$A_1$", A, SW, PointPen);
+		dot("$B_1$", B, NW, PointPen);
+		dot("$C_1$", C, SE, PointPen);
+		dot("$A_2$", A1, SW, PointPen);
+		dot("$B_2$", B1, NW, PointPen);
+		dot("$C_2$", C1, SE, PointPen);
+		
+		draw(C--B);
+		draw(A--C);
+		draw(A--B);
+		
+		draw(C1--B1);
+		draw(A1--C1);
+		draw(A1--B1);
+
+		markangle(radius=8, line(A,C), line(A, B));
+		markangle(n=2, radius=8, line(B,A), line(B, C));
+		markangle(n=3, radius=8, line(C,B), line(C, A));
+		
+		
+		markangle(radius=8, line(A1,C1), line(A1, B1));
+		markangle(n=2, radius=8, line(B1,A1), line(B1, C1));
+		markangle(n=3, radius=8, line(C1,B1), line(C1, A1));
+	\end{asy}
+	
+\vskip 5mm
+$\triangle A_1B_1C_1 \overset{k}{\sim} \triangle A_2B_2C_2$
+
+$\Updownarrow$ 
+
+$\frac{A_1B_1}{A_2B_2} = \frac{B_1C_1}{B_2C_2} = \frac{C_1A_1}{C_2A_2} = k$, $\angle A_1 = \angle A_2$, $\angle B_1 = \angle B_2$, $\angle C_1 = \angle C_2$
+\end{center}
+
+\textbf{(Th)} Периметры подобных треугольников относятся как коэффициент подобия.
+
+\textbf{Доказательство.} Пусть $\triangle A_1B_1C_1 \overset{k}{\sim} \triangle A_2B_2C_2$ -  два подобных треугольника. Докажем,что $\frac{P(\triangle A_1B_1C_1)}{P(\triangle A_2B_2C_2)} = k$.
+
+$A_1B_1 = k \cdot A_2B_2$, $B_1C_1 = k \cdot B_2C_2$, $C_1A_1 = k\cdot C_2A_2$ - по определению подобных треугольников,
+
+$\frac{P(\triangle A_1B_1C_1)}{P(\triangle A_2B_2C_2)} =\frac{A_1B_1 + B_1C_1 + C_1A_1}{A_2B_2 + B_2C_2 + C_2A_2} = \frac{k \cdot (A_2B_2 + B_2C_2 + C_2A_2)}{A_2B_2 + B_2C_2 + C_2A_2} = k$.
+
+\vspace{\thskip}
+\textbf{(Th)} Площади подобных треугольников относятся как квадрат коэффициента подобия.
+
+\textbf{Доказательство.} Пусть $\triangle A_1B_1C_1 \overset{k}{\sim} \triangle A_2B_2C_2$ -  два подобных треугольника. Докажем,что $\frac{S_{A_1B_1C_1}}{S_{A_2B_2C_2}} = k^{2}$.
+
+$A_1B_1 = k \cdot A_2B_2$, $B_1C_1 = k \cdot B_2C_2$ - по определению подобных треугольников,
+
+$\frac{S_{A_1B_1C_1}}{S_{A_2B_2C_2}} = \frac{A_1B_1 \cdot B_1C_1}{A_2B_2 \cdot B_2C_2}$ - по теореме об отношении площадей теругольников с равным углом $\angle A_1B_1C_1 = \angle A_2B_2C_2$,
+
+$\frac{S_{A_1B_1C_1}}{S_{A_2B_2C_2}} = \frac{A_1B_1 \cdot B_1C_1}{A_2B_2 \cdot B_2C_2} = \frac{(k \cdot A_2B_2) \cdot (k \cdot B_2C_2)}{A_2B_2 \cdot B_2C_2} = k^2$.

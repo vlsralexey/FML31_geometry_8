@@ -1,0 +1,163 @@
+\textbf{(Th)(Прямая теорема о пропорциональных отрезках)}
+\
+Если на одной стороне угла отложить последовательно несколько отрезков и через их концы провести параллельные прямые, пересекающие другую сторону угла, то на другой стороне угла отложатся отрезки, пропорциональные данным.
+\\
+\textbf{Доказательство.} Пусть точки $A_1$, $B_1$ и $C_1$ лежат на одной стороне угла с вершиной $O$, а $A_2$, $B_2$ и $C_2$ - на другой, и $A_1A_2 \parallel B_1B_2 \parallel C_1C_2$.
+
+Докажем, что $\frac{A_1B_1}{A_2B_2} = \frac{B_1C_1}{B_2C_2}$.
+\begin{center}
+	\begin{asy}
+	size(10cm);
+	
+	point O = (0,0), A = (3,2), B =(9,6), C = (18,12), A1 = (2,0), B1 = (6,0), C1 = (12,0);
+	point X = A + (A - A1)/2;
+	point Y = B + (A - A1)/2;
+	point Z = C + (A - A1)/2;
+	point T = C + A/3;
+	
+	dot("$O$", O, N, PointPen);	
+	dot("$A_1$", A, NW, PointPen);
+	dot("$B_1$", B, NW, PointPen);
+	dot("$C_1$", C, NW, PointPen);
+	dot("$A_2$", A1, SE, PointPen);
+	dot("$B_2$", B1, SE, PointPen);
+	dot("$C_2$", C1, SE, PointPen);
+	
+	draw(line(O, true, T, false));
+	draw(line(O, true, C1, true));
+	draw(line(X, false, A1, true));
+	draw(line(Y, false, B1, true));
+	draw(line(Z, false, C1, true));
+	
+	
+	markangle(n=1, radius=15, line(B,O), line(B, B1));
+	markangle(n=1, radius=15, line(A,O), line(A, A1));
+	markangle(n=1, radius=15, line(C,O), line(C, C1));
+	
+	markangle(n=2, radius=7, line(B1,B), line(B1, O));
+	markangle(n=2, radius=7, line(A1,A), line(A1, O));
+	markangle(n=2, radius=7, line(C1,C), line(C1, O));
+	\end{asy}
+\end{center}
+
+Не умаляя общости будем считать, что $B_1$ лежит между $A_1$ и $C_1$, тогда, в силу параллельности $A_1A_2 \parallel B_1B_2 \parallel C_1C_2$, $B_2$ лежит между $A_2$ и $C_2$. 
+
+$\angle OA_1A_2 = \angle OB_1B_2 = \angle OC_1C_2$, $\angle OA_2A_1 = \angle OB_2B_1 = \angle OC_2C_1$ -
+\\
+как соответсвенные углы, при пересечении параллельных прямых $A_1A_2$, $B_1B_2$ и $C_1C_2$ секущими $OA_1$ и $OA_2$.
+
+$\triangle OA_1A_2 \sim \triangle OB_1B_2 \sim \triangle OC_1C_2$ - по двум углам,
+
+$\frac{OA_1}{OB_1} = \frac{OA_2}{OB_2}$, $\frac{OB_1}{OC_1} = \frac{OB_2}{OC_2}$ - по определению подобия, значит
+
+$\frac{OA_1}{OA_2} = \frac{OB_1}{OB_2} = \frac{OC_1}{OC_2} = k$, откуда:
+
+$\frac{A_1B_1}{A_2B_2} = \frac{OB_1 - OA_1}{OB_2 - OA_2} = \frac{k \cdot (OB_2 - OA_2)}{OB_2 - OA_2} = k = 
+ \frac{k \cdot (OC_2 - OB_2)}{OC_2 - OB_2} = \frac{OC_1 - OB_1}{OC_2 - OB_2} = \frac{B_1C_1}{B_2C_2}$.    
+ 
+\vspace{\thskip}
+\textbf{(Th)(Обратная теорема о пропорциональных отрезках)}
+\\
+Если на сторонах угла от его вершины последовательно отложить пропорциональные отрезки, то то прямые, проходящие через их соответствующие концы, будут параллельны.
+
+\textbf{Доказательство.} Пусть точки $A_1$, $B_1$ лежат на одной стороне угла с вершиной $O$, а $A_2$, $B_2$ и - на другой, и $\frac{OA_1}{A_1B_1} = \frac{OA_2}{A_2B_2}$.
+
+Докажем, что $AA_1 \parallel BB_1$
+\begin{center}
+	\begin{asy}
+	size(10cm);
+	
+	point O = (0,0), A = (3,2), B =(9,6), A1 = (2,0), B1 = (6,0), C1 = (12,0);
+	point X = A + (A - A1)/2;
+	point Y = B + (A - A1)/2;
+	point T = B + A/3;
+	
+	dot("$O$", O, N, PointPen);	
+	dot("$A_1$", A, NW, PointPen);
+	dot("$B_1$", B, NW, PointPen);
+	dot("$A_2$", A1, SE, PointPen);
+	dot("$B_2$", B1, SE, PointPen);
+	
+	draw(line(O, true, T, false));
+	draw(line(O, true, B1, true));
+	draw(line(X, false, A1, true));
+	draw(line(Y, false, B1, true));
+	markangle(n=1, radius=15, line(B,O), line(B, B1));
+	markangle(n=1, radius=15, line(A,O), line(A, A1));
+	\end{asy}
+\end{center}
+
+$\frac{OA_1}{OA_2} = \frac{A_1B_1}{A_2B_2} = k \Rightarrow \frac{OB_1}{OB_2} = \frac{OA_1+A_1B_1}{OA_2+A_2B_2} = \frac{k \cdot (OA_2 + A_2B_2)}{OA_2+A_2B_2} = k = \frac{OA_1}{OA_2}$,
+
+$\angle O$ - общий, значит по двум сторонам и углу между ними
+
+$\triangle A_1OA_2 \sim \triangle B_1OB_2 \Rightarrow \angle OA_1A_2 = \angle OB_1B_2 \Rightarrow A_1A_2 \parallel B_1B_2$,
+
+так как равны соответственные углы при пересечении с прямой $OB_1$.
+
+\textbf{(Опорная задача)(Построение четвертого пропорционального отрезка)}
+Пусть даны отрезки длинн $a$,$b$ и $c$. \\
+Построим отрезок длины $d: \frac{a}{b} = \frac{c}{d}$. 
+
+\textbf{Построение.}
+\begin{enumerate}
+	\item Построим неразвернутый угол с вершиной в $O$.
+	\item На одной стороне угла отложим отрезки $OA = a$ и $OB = b$, на другой - $OC = c$.
+	\item Через точку $B$ проведем прямую, параллельную $AC$, она пересечет луч $OC$ в точке $D$
+	\item $OD$ - искомый: $AC \parallel BD \Rightarrow \frac{OA}{OB} = \frac{OC}{OD}$ - по теореме о пропорциональных отрезках
+\end{enumerate}
+
+\textbf{(Th)} Если через точку пересечения диагоналей трапеции провести отрезок, параллельный основаниям, концы которого лежат на боковых сторонах, то его длина равна $\frac{2ab}{a + b}$, где $a$, $b$ - длины оснований.
+
+\textbf{Доказательство.} Пусть $ABCD$ - трапеция с основаними $AD = a$, $BC = b$. Диагонали $AC$ и $BD$ пересекаются в точке $O$,прямая проходящая через $O$ параллельно основаниям пересекает $AB$ и $BC$ в точках $X$ и $Y$ соответственно. Докажем, что $XY = \frac{2ab}{a + b}$.
+
+\begin{center}
+	\begin{asy}
+	size(10cm);
+	
+	point A = (0,0), D = (6,0), B = (-2, -6), C = (10, -6), O = (10/3, -2);
+	point X = (-2/3, -2), Y = (22/3, -2);
+	
+	dot("$A$", A, NW, PointPen);
+	dot("$B$", B, SW, PointPen);
+	dot("$D$", D, NE, PointPen);
+	dot("$C$", C, SE, PointPen);
+	dot("$O$", O, 1.5*N, PointPen);
+	
+	dot("$X$", X, NW, PointPen);
+	dot("$Y$", Y, NE, PointPen);
+	
+	draw(A--D);
+	draw(C--D);
+	draw(A--B);
+	draw(C--B);
+	draw(X--Y);
+	draw(A--C);
+	draw(B--D);
+	
+	markangle(n=1, radius=15, line(O,A), line(O, X));
+	markangle(n=1, radius=15, line(A,O), line(A, D));
+	markangle(n=1, radius=15, line(C,A), line(C, B));
+	
+	markangle(n=2, radius=15, line(O, Y), line(O,D));
+	markangle(n=2, radius=15, line(D, A), line(D,O));
+	markangle(n=2, radius=15, line(B, C), line(B,D));
+	
+	label("$a$", A--D, N);
+	label("$b$", B--C, S);
+	label("$\frac{ab}{a+b}$", O--X,NW);
+	label("$\frac{ab}{a+b}$", O--Y,NE);
+	\end{asy}
+\end{center}
+
+$\angle BCA = \angle DAO =\angle XOA$, $\angle CBD = \angle ADO = \angle YOD$ - как накрест лежащие углы при пересечении секущими $BD$ и $AC$ параллельных прямых $BC \parallel AD \parallel XY$.
+
+$\angle BCO = \angle OAD$, $\angle OBC = \angle ODA \Rightarrow \triangle OBC \sim \triangle ODA$ - по двум углам, значит $\frac{OD}{OB} = \frac{OA}{OC} = \frac{AD}{BC} = \frac{a}{b}$ -по определению подобия, тогда $\frac{DO}{DB} = \frac{AO}{AC} = \frac{a}{a+b}$.
+
+$\angle AOX = \angle ACB$, $\angle BAC$ - общий $\Rightarrow \triangle ABC \sim \triangle AXO$ - по двум углам, значит $OX = BC \cdot\frac{OX}{BC} = BC \cdot \frac{AO}{AC} = b \cdot \frac{a}{a+b} = \frac{ab}{a+b}$. 
+
+$\angle DOY = \angle DBC$, $\angle BDC$ - общий $\Rightarrow \triangle DBC \sim \triangle DOY$ - по двум углам, значит $OY = BC \cdot\frac{OY}{BC} = BC \cdot \frac{DO}{DB} = b \cdot \frac{a}{a+b} = \frac{ab}{a+b}$. 
+
+$XY = OX + OY = \frac{ab}{a+b} + \frac{ab}{a+b} = \frac{2ab}{a+b}$.
+ 
+
