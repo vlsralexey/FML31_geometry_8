@@ -1,0 +1,245 @@
+\define{Если все вершины многоугольника лежат на окружности, то эта окружность называется описанной около этого многоугольника, а многоугольник называется вписанным в эту окружность.}
+
+\textbf{(Th)} Около любого треугольника можно описать окружность и притом единственную.
+
+\textbf{Доказательство.}
+Докажем, что около треугольника $\triangle ABC$ можно описать окружность.
+\\
+Построим O - точку пересечения серединных перпендикуляров к сторонам $AB$ и $AC$.
+(стороны $AB$ и $AC$ пересекаются, значит перпендикулярные к ним прямые тоже пересекаются)
+
+$\omega(O, OA)$ - описанная, так как $OB = OA = OC$ - по свойству серединных перпендикуляров.
+\\
+(Также это означает, что и серединный перпендикуляр к $BC$ проходит через $O$ по признаку серединного перпендикуляра). 
+\begin{center}
+	\begin{asy}
+		size(6cm);
+		import graph;
+		
+		point A = (-1.4, 4.8), B = (-4.8, -1.4), C = (4.8, -1.4), O = (0,0);
+		point H1 = (A + B)/2;
+		point H2 = (A + C)/2;
+		point X = (3, -4);
+		
+		dot("$A$", A, NW, PointPen);
+		dot("$B$", B, SW, PointPen);
+		dot("$C$", C, SE, PointPen);
+		dot("$O$", O, 1.5 * S, PointPen);
+		
+		draw(Circle(O, 5));
+		
+		draw(line(O, true, H1, true));
+		draw(line(O, true, H2, true));
+		draw(C -- A,StickIntervalMarker(2,3, size=7));
+		draw(A -- B,StickIntervalMarker(2,2, size=7));
+		draw(B -- C);
+		draw(A -- O,StickIntervalMarker(1,1, size=7));
+		draw(B -- O,StickIntervalMarker(1,1, size=7));
+		draw(C -- O,StickIntervalMarker(1,1, size=7));
+		
+		perpendicularmark(line(A, B), line(O, H1), quarter = 2);
+		perpendicularmark(line(A, C), line(O, H2), quarter = 3);
+		
+		label("$\omega$", X, SE);
+	\end{asy}
+\end{center}
+Докажем, что $\omega$ - единственная. Предположим, что есть еще одна окружность $\psi (O_1, r) : A, B, C \in \psi$.
+
+$O_1A = O_1B = O_1C$ - как радиусы, тогда $O_1$ лежит на серединных перпендикулярах к $AB$ и $AC$ по признаку, значит является их точкой пересечения $\Rightarrow$ совпадает с $O$. 
+
+$A \in \psi \Rightarrow r = O_1A = OA$, значит $\psi \equiv \omega$, так как их центры и радиусы совпадают.
+
+\textbf{(Th) Расположение центра описанной окружности.}
+\begin{enumerate}
+	\item Центр окружности, описанной около прямоугольного треугольника, - это середина его гипотенузы.
+	
+	\textbf{Доказательство.} Пусть $\triangle ABC : \angle ABC = 90^\circ$, $O$ - середина $AC$. Докажем, что $O$ - центр его описанной окружности. 
+	\begin{center}
+		\begin{asy}
+			size(6cm);
+			import graph;
+			
+			point A = (-3, 4), B = (-3, -4), C = (3, -4), O = (0,0);
+			point X = (3, 4);
+			
+			dot("$A$", A, NW, PointPen);
+			dot("$B$", B, SW, PointPen);
+			dot("$C$", C, SE, PointPen);
+			dot("$O$", O, NE, PointPen);
+			
+			draw(Circle(O, 5));
+			draw(A -- B);
+			draw(B -- C);
+			draw(A -- O,StickIntervalMarker(1,1, size=7));
+			draw(B -- O,StickIntervalMarker(1,1, size=7));
+			draw(C -- O,StickIntervalMarker(1,1, size=7));
+			
+			label("$\omega$", X, NE);
+		\end{asy}
+	\end{center}
+	$BO = AO = OC$ - как медиана в прямоугольном треугольнике, 
+	значит окружность $\omega(O, OA)$ - описанная, а $O$ - её центр.
+	
+  	\item Центр окружности, описанной около остроугольного треугольника принадлежит внутренней области треугольника.
+  	
+  	Пусть $\triangle ABC$ - остроугольный, $O$ - центр его описанной окружности. Докажем, что $O \in \triangle ABC$.
+  	\begin{center}
+  		\begin{asy}
+  		size(6cm);
+  		import graph;
+  		
+  		point A = (-1.4, 4.8), B = (-4.8, 1.4), C = (4.8, 1.4), O = (0,0);
+  		point X = (3, -4);
+  		point Z = (-6,0), Y = (6,0);
+	  	point T = (-5,0), F  = (5, 0);
+		dot("$E$", T, SW, PointPen);
+		dot("$F$", F, SE, PointPen);
+  		dot("$A$", A, NW, PointPen);
+  		dot("$B$", B, W, PointPen);
+  		dot("$C$", C, E, PointPen);
+  		dot("$O$", O, 1.5 * S, PointPen);
+  		
+  		draw(Circle(O, 5));
+  		draw(C -- A);
+  		draw(A -- B);
+  		draw(B -- C);
+  		markangle(radius=15, line(A,B), line(A, C));
+  		draw(Z--Y);
+  		label("$\omega$", X, SE);
+  		\end{asy}
+  	\end{center}
+  	Предположим, что $O \notin \triangle ABC$, тогда есть вершина треугольника, которая с точкой $O$ лежит по разные стороны относительно противоположной стороны.
+  	
+  	Пусть, не умаляя общности, это - $A$. 
+  	
+  	Проведем диаметр $EF \parallel BC$,
+  	
+  	$O \in EF \Rightarrow BC$ и $A$ лежат по одну сторону от $EF$, значит
+  	
+  	$\overset{\smile}{BC} > 180^\circ \Rightarrow \angle BAC > \frac{180^\circ}{2} = 90^\circ \Rightarrow \triangle ABC$ - не остроугольный, противоречие, значит $O \in ABC$
+  	
+  	\item Центр окружности, описанной около тупоугольного треугольника лежит вне треугольника.
+  	
+  	Пусть $\triangle ABC: \angle BAC > 90^\circ$ , $O$ - центр его описанной окружности. Докажем, что $O \notin \triangle ABC$.
+  	\begin{center}
+  		\begin{asy}
+	  		size(6cm);
+	  		import graph;
+	  		
+	  		point A = (-1.4, 4.8), B = (-4.8, -1.4), C = (4.8, -1.4), O = (0,0);
+	  		point X = (3, -4);
+	  		point Z = (-6,0), Y = (6,0);
+	  		point T = (-5,0), F  = (5, 0);
+	  		dot("$E$", T, NW, PointPen);
+	  		dot("$F$", F, NE, PointPen);
+	  		dot("$A$", A, NW, PointPen);
+	  		dot("$B$", B, W, PointPen);
+	  		dot("$C$", C, E, PointPen);
+	  		dot("$O$", O, 1.5 * S, PointPen);
+	  		
+	  		draw(Circle(O, 5));
+	  		draw(C -- A);
+	  		draw(A -- B);
+	  		draw(B -- C);
+	  		
+	  		draw(Z--Y);
+	  		label("$\omega$", X, SE);
+	  		markangle(radius=12, line(A,B), line(A, C));
+  		\end{asy}
+  	\end{center}
+
+  	Предположим, что $O \in \triangle ABC$, тогда $O$ и $A$ лежат по одну сторону от $BC$,
+  	проведем диаметр $EF \parallel BC$,
+  	
+  	$O \in EF \Rightarrow BC$ и $A$ лежат по разные стороны от $EF$, значит
+  	
+  	$\overset{\smile}{BC} < 180^\circ \Rightarrow \angle BAC < 90^\circ$, противоречие, значит $O \in ABC$.
+
+\end{enumerate}
+
+\textbf{(Th)}Радиус окружности, описанной около правильного треугольника со стороной $a$, равен
+$\frac{a}{\sqrt{3}}$.
+
+\textbf{Доказательство.} Пусть $\triangle ABC$ - правильный треугольник $O$ - центр его описанной окружности, $AB = a$. Докажем, что $OA = \frac{a}{\sqrt{3}}$.
+\begin{center}
+	\begin{asy}
+		size(6cm);
+		import graph;
+		
+		real x = sin(pi / 3);
+		point A = (0, 5), B = (-5 * x, -2.5), C = (5 * x, -2.5), O = (0,0);
+		point X = (3, -4);
+		point Z = (-6,0), Y = (6,0);
+		point A1 = B/2 + C/2;
+		point B1 = A/2 + C/2;
+		point C1 = B/2 + A/2;
+		dot("$A$", A, NW, PointPen);
+		dot("$B$", B, W, PointPen);
+		dot("$C$", C, E, PointPen);
+		dot("$O$", O, 2 * S + 1 * W, PointPen);
+		
+		draw(Circle(O, 5));
+		draw(C -- A);
+		draw(A -- B);
+		draw(B -- C);
+		
+		draw(A -- A1);
+		draw(B -- O);
+		draw(C -- O);
+		label("$\omega$", X, SE);
+		markangle(rotate(75)*Label("$30^\circ$"), radius=18, line(A,B), line(A, O));
+		
+		markangle("$120^\circ$", n=2, radius=7, line(O,A), line(O, B));
+	\end{asy}
+\end{center}
+По свойству равностороннего треугольника: $AO$ - биссектрисса угла  $\angle BAC \Rightarrow \angle BAO = 30^\circ$.
+
+$\angle BCA = 60^\circ \Rightarrow \overset{\smile}{BA} = 120^\circ$ - как дуга, на которую опирается вписанный угол.
+
+$\overset{\smile}{BA} = 120^\circ \Rightarrow \angle BOA = 120^\circ$ - как центральный угол.
+
+По теореме синусов для $\triangle AOB$:
+
+$\frac{AO}{\sin{30^{\circ}}}$ = $\frac{a}{\sin{120^{\circ}}} \Rightarrow OA = \frac{a \cdot \frac{1}{2}}{\frac{\sqrt{3}}{2}} = \frac{a}{\sqrt{3}}$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,156 @@
+\textbf{(Th)(Свойство вписанного четырехугольника)}
+
+Во вписанном четырёхугольнике суммы противоположных углов равны $180^{\circ}$
+
+\textbf{Доказательство.} Пусть четырехугольник $ABCD$ - вписанный. Докажем, что $\angle ABC + \angle CDA = 180^\circ$
+
+
+\begin{center}
+	\begin{asy}
+		size(6cm);
+		import graph;	
+		
+		point A = (-1.4, 4.8), B = (-4.8, -1.4), C = (4.8, -1.4), D = (-3, -4), O = (0,0);
+		point X = (3, -4);
+		
+		dot("$D$", D, SW, PointPen);
+		dot("$B$", A, NW, PointPen);
+		dot("$A$", B, W, PointPen);
+		dot("$C$", C, E, PointPen);
+		dot("$O$", O, 1.5 * S, PointPen);
+		
+		draw(Circle(O, 5));
+		draw(C -- A);
+		draw(A -- B);
+		draw(B -- D);
+		draw(D -- C);
+	
+		label("$\omega$", X, SE);
+		markangle(radius=12, line(A,B), line(A, C));
+		markangle(n=2, radius=9, line(D,C), line(D,B));
+	
+	\end{asy}
+\end{center}
+
+$\angle ABC = \frac{\overset{\smile}{ADC}}{2}$, $\angle ADC = \frac{\overset{\smile}{ABC}}{2}$ - как вписанные углы,
+
+$\angle ABC + \angle CDA = \frac{\overset{\smile}{BDC} + \overset{\smile}{BAC}}{2} = \frac{360^\circ}{2} = 180^\circ$.
+
+\textbf{(Th)(Признак вписанного четырехугольника)}
+
+Если в выпуклом четырёхугольнике сумма противоположных углов равна $180^\circ$, то этот четырехугольник является вписанным.
+
+\textbf{Доказательство.}
+
+Пусть в четырехугольнике $ABCD:$ $\angle ABC + \angle CDA = 180^\circ$.
+
+Докажем, что $ABCD$ - вписанный.
+
+Пусть $\omega $ - описанная окружность $\triangle ABC$, предположим, что $D \notin \omega$
+
+Возможны три случая:
+\begin{enumerate}
+	\item Прямая $AD$ касается $\omega$
+
+	\begin{center}
+		\begin{asy}
+			size(5cm);
+			import graph;
+			
+			point A = (0, 5), B = (-4.8, -1.4), C = (-3, -4), D = (5, 5), O = (0,0);
+			point X = (3, -4);
+			point Z = (-6,0), Y = (6,0);
+			
+			dot("$D$", D, NE, PointPen);
+			dot("$A$", A, NW, PointPen);
+			dot("$B$", B, W, PointPen);
+			dot("$C$", C, SW, PointPen);
+			
+			draw(Circle(O, 5));
+			draw(C -- B);
+			draw(A -- B);
+			draw(A -- D);
+			draw(D -- C);
+			draw(C -- A);
+			label("$\omega$", X, SE);
+			markangle(radius=9, line(B,C), line(B, A));
+			markangle(n=2, radius=9, line(D,A), line(D,C));
+			markangle(n=1, radius=9, line(A,C), line(A,D));
+			
+		\end{asy}
+	\end{center}
+	
+	$\angle ABC = \frac{\overset{\smile}{AC}}{2} = \angle CAD$ - как вписанный угол и угол между касательной и хордой,
+	
+	$\angle CAD + \angle ADC = \angle CBA + \angle CDA = 180^\circ \Rightarrow AC \parallel DC$, так как односторонние углы при секущей $AD$ в сумме дают $180^\circ$.
+	
+	\item Прямая $AD \cap \omega = T \not \equiv A $, $T \in \overset{\smile}{ABC}$
+	\begin{center}
+		\begin{asy}
+			size(5cm);
+			import graph;
+			
+			point A = (0, 5), B = (-4.8, -1.4), C = (-3, -4), D = (5, 5), O = (0,0), T =(-1.4, 4.8);
+			point D = A + 3.5 * (A - T);
+			point X = (3, -4);
+			point Z = (-6,0), Y = (6,0);
+			
+			dot("$D$", D, NE, PointPen);
+			dot("$A$", A, N, PointPen);
+			dot("$B$", B, W, PointPen);
+			dot("$C$", C, SW, PointPen);
+			dot("$T$", T, NW, PointPen);
+			
+			draw(Circle(O, 5));
+			draw(C -- B);
+			draw(A -- B);
+			draw(T -- D);
+			draw(D -- C);
+			draw(C -- T);
+			label("$\omega$", X, SE);
+			markangle(radius=9, line(B,C), line(B, A));
+			markangle(n=2, radius=9, line(D,A), line(D,C));
+			markangle(n=1, radius=9, line(T,C), line(T,D));
+		
+		\end{asy}
+	\end{center}
+	$\angle ABC = \frac{\overset{\smile}{AC}}{2} = \angle CTD$ - как вписанные углы, опирающиеся на дугу $\overset{\smile}{AC}$
+	
+	$\angle CTD + \angle ADC = \angle CBA + \angle CDA = 180^\circ \Rightarrow TC \parallel DC$, так как односторонние углы при секущей $TD$ в сумме дают $180^\circ$.
+	
+	\item Прямая $AD \cap \omega = T \not \equiv A $, $T \notin \overset{\smile}{ABC}$
+	\begin{center}
+		\begin{asy}
+			size(6cm);
+			import graph;
+			
+			point A = (0, 5), B = (-4.8, -1.4), C = (-3, -4), D = (5, 5), O = (0,0), T =(3, 4);
+			point D = T + 2 * (T - A);
+			point X = (3, -4);
+			point Z = (-6,0), Y = (6,0);
+			
+			dot("$D$", D, NE, PointPen);
+			dot("$A$", A, N, PointPen);
+			dot("$B$", B, W, PointPen);
+			dot("$C$", C, SW, PointPen);
+			dot("$T$", T, NE, PointPen);
+			
+			draw(Circle(O, 5));
+			draw(C -- B);
+			draw(A -- B);
+			draw(A -- D);
+			draw(D -- C);
+			draw(C -- T);
+			label("$\omega$", X, SE);
+			markangle(radius=9, line(B,C), line(B, A));
+			markangle(n=2, radius=9, line(D,A), line(D,C));
+			markangle(n=2, radius=9, line(T,A), line(T,C));
+		
+		\end{asy}
+	\end{center}
+	$\angle ATC + \angle ABC = 180^\circ $ - по свойству вписанного четырехугольника $ABCT$,
+	
+	$\angle ATC = 180^\circ - \angle ABC = \angle ADC \Rightarrow TC \parallel DC$, так как равны соответственные углы при секущей $TD$.
+	
+\end{enumerate}
+Во всех трех случаях получиди, что параллельные прямые пересекаются в точке $C$, что невозможно. Предположение неверно, значит $D \in \omega$ 
