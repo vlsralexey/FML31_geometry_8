@@ -7,7 +7,7 @@
 
 \begin{center}
 	\begin{asy}
-		size(6cm);
+		size(4.3cm);
 		import graph;	
 		
 		point A = (-1.4, 4.8), B = (-4.8, -1.4), C = (4.8, -1.4), D = (-3, -4), O = (0,0);
@@ -151,6 +151,199 @@ $\angle ABC + \angle CDA = \frac{\overset{\smile}{BDC} + \overset{\smile}{BAC}}{
 	$\angle ATC + \angle ABC = 180^\circ $ - по свойству вписанного четырехугольника $ABCT$,
 	
 	$\angle ATC = 180^\circ - \angle ABC = \angle ADC \Rightarrow TC \parallel DC$, так как равны соответственные углы при секущей $TD$.
+\end{enumerate}
+
+Во всех трех случаях получили, что параллельные прямые пересекаются в точке $C$, что невозможно. Предположение неверно, значит $D \in \omega$.
+
+\textbf{Следствия:}
+
+	1.  Около параллелограма можно описать окружность если и только если, этот параллелограмм - прямоугольник.
+	
+	2.  Около ромба можно описать окружность если и только если, этот ромб - квадрат.
+	
+	3.	Около трапеции можно описать окружность если и только если, эта трапеция - равнобокая.
+
+\textbf{(Th)(Признак вписанного четырехугольника)}
+
+Если отрезок виден под одинаовым углом из двух точек, лежащих в одной полуплоскости относительно прямой, содержащей этот отрезок, то эти две точки и концы отрезка лежат на одной окружности.
+
+\textbf{Доказательство.}
+
+Пусть точки $A$, $B$, $C$ и $D$, таковы, что $\angle ADB = \angle ACB$.
+
+Докажем, что $ABCD$ - вписанный.
+
+Пусть $\omega $ - описанная окружность $\triangle ABC$, предположим, что $D \notin \omega$
+
+Возможны три случая:
+\begin{enumerate}
+	\item Прямая $AD$ касается $\omega$
+
+	\begin{center}
+		\begin{asy}
+		size(4.8cm);
+		import graph;
+		
+		point A = (0, 5), B = (-4.8, -1.4), C = (-3, -4), D = (5, 5), O = (0,0);
+		point X = (3, -4);
+		point Z = (-6,0), Y = (6,0);
+		
+		dot("$D$", D, NE, PointPen);
+		dot("$A$", A, NW, PointPen);
+		dot("$B$", B, W, PointPen);
+		dot("$C$", C, SW, PointPen);
+		
+		draw(Circle(O, 5));
+		draw(C -- B);
+		draw(A -- B);
+		draw(A -- D);
+		draw(D -- B);
+		draw(C -- A);
+		label("$\omega$", X, SE);
+		markangle(n=2, radius=9, line(C,A), line(C,B));
+		markangle(n=2, radius=9, line(D,A), line(D,B));
+		markangle(n=1, radius=9, line(A,B), line(A,D));
+		
+		\end{asy}
+	\end{center}
+		
+	$\angle BAD = \frac{\overset{\smile}{ACB}}{2} = 180^\circ- \angle ACB$ - как вписанный угол и угол между касательной и хордой,
+	
+	$\angle BAD + \angle ADB = \angle BAD + \angle BCA = 180^\circ \Rightarrow AB \parallel DB$, так как односторонние углы при секущей $AD$ в сумме дают $180^\circ$.
+	\item Прямая $AD \cap \omega = T \not \equiv A $, $T \in \overset{\smile}{ABC}$
+	\begin{center}
+		\begin{asy}
+		size(5cm);
+		import graph;
+		
+		point A = (0, 5), B = (-4.8, -1.4), C = (-3, -4), D = (5, 5), O = (0,0), T =(-1.4, 4.8);
+		point D = A + 3.5 * (A - T);
+		point X = (3, -4);
+		point Z = (-6,0), Y = (6,0);
+		
+		dot("$D$", D, NE, PointPen);
+		dot("$A$", A, N, PointPen);
+		dot("$B$", B, W, PointPen);
+		dot("$C$", C, SW, PointPen);
+		dot("$T$", T, NW, PointPen);
+		
+		draw(Circle(O, 5));
+		draw(C -- B);
+		draw(A -- B);
+		draw(T -- D);
+		draw(D -- B);
+		draw(T -- B);
+		draw(A -- C);
+		label("$\omega$", X, SE);
+		markangle(n=2, radius=9, line(C,A), line(C, B));
+		markangle(n=2, radius=9, line(D,A), line(D,B));
+		markangle(n=1, radius=9, line(T,B), line(T,D));
+		
+		\end{asy}
+	\end{center}
+	$\angle ATB + \angle ACB = 180^\circ $ - по свойству вписанного четырехугольника $ABCT$,
+	
+	$\angle BTD + \angle ADB = \angle ATB + \angle ACB = 180^\circ \Rightarrow TB \parallel DB$, так как односторонние углы при секущей $TD$ в сумме дают $180^\circ$.
+	
+	\item Прямая $AD \cap \omega = T \not \equiv A $, $T \notin \overset{\smile}{ABC}$
+	\begin{center}
+		\begin{asy}
+		size(6cm);
+		import graph;
+		
+		point A = (0, 5), B = (-4.8, -1.4), C = (-3, -4), D = (5, 5), O = (0,0), T =(3, 4);
+		point D = T + 2 * (T - A);
+		point X = (3, -4);
+		point Z = (-6,0), Y = (6,0);
+		
+		dot("$D$", D, NE, PointPen);
+		dot("$A$", A, N, PointPen);
+		dot("$B$", B, W, PointPen);
+		dot("$C$", C, SW, PointPen);
+		dot("$T$", T, NE, PointPen);
+		
+		draw(Circle(O, 5));
+		draw(C -- B);
+		draw(A -- B);
+		draw(A -- D);
+		draw(D -- B);
+		draw(A -- C);
+		draw(B -- T);
+		
+		label("$\omega$", X, SE);
+		markangle(n=2, radius=9, line(C,A), line(C, B));
+		markangle(n=2, radius=9, line(D,A), line(D,B));
+		markangle(n=2, radius=9, line(T,A), line(T,B));
+		
+		\end{asy}
+	\end{center}
+	$\angle ATB = \angle ACB$ -как вписанные углы, опирающиеся на дугу $\overset{\smile}{AC}$,
+	
+	$\angle ATB =\angle ACB = \angle ADB \Rightarrow TB \parallel DB$, так как равны соответственные углы при секущей $TD$.
 	
 \end{enumerate}
-Во всех трех случаях получиди, что параллельные прямые пересекаются в точке $C$, что невозможно. Предположение неверно, значит $D \in \omega$ 
+Во всех трех случаях получили, что параллельные прямые пересекаются в точке $B$, что невозможно. Предположение неверно, значит $D \in \omega$.
+
+\define{Ортотреугольником данного треугольника называют треугольник, вершины которого являются основаниями высот данного треугольника}
+
+\textbf{(Th)} Высоты треугольника являются биссектрисами его ортотреугольника.
+
+\textbf{Доказательство.} Пусть $AA_1$, $BB_1$ и $CC_1$ - высоты $\triangle ABC$.
+
+Докажем, что $\angle C_1A_1A = \angle B_1A_1A$.
+\begin{center}
+	\begin{asy}
+		size(8cm);
+		import graph;
+		
+		point A = (2, 4), B = (0,0), C = (6,0);
+		
+		triangle t1 = triangle((2,4), (0,0), (6,0));
+		
+		dot("$A$", A, 1.5 * N, PointPen);
+		dot("$B$", B, SW, PointPen);
+		dot("$C$", C, SE, PointPen);
+		draw(A--B);
+		draw(B--C);
+		draw(C--A);
+		
+		point A1 = foot(t1.BC);
+		point B1 = foot(t1.AC);
+		point C1 = foot(t1.AB);
+		
+		dot("$A_1$", A1, S, PointPen);
+		dot("$B_1$", B1, NE,PointPen);
+		dot("$C_1$", C1, NW,PointPen);
+		
+		draw(A -- A1);
+		draw(B -- B1);
+		draw(C -- C1);
+		
+		draw(A1--C1);
+		draw(A1--B1);
+		
+		draw(Circle((1,2), 5^0.5));
+		draw(Circle((4,2), 8^0.5));
+		draw(Circle((3,0), 3));
+		
+		markangle(n=1, radius=24, line(A1, B1), line(A1, A));
+		markangle(n=1, radius=20, line(A1, A), line(A1, C1));
+		markangle(n=1, radius=24, line(B, B1), line(B, A));
+		markangle(n=1, radius=24, line(C, A), line(C, C1));
+		
+		perpendicularmark(size = 10, line(A1, C), line(A1, A), quarter = 1);
+		perpendicularmark(size = 10, line(B1, A), line(B1, B), quarter = 1);
+		perpendicularmark(size = 10, line(C1, B), line(C1, C), quarter = 1);
+	\end{asy}
+\end{center}
+$ACA_1C_1$ - вписанный по признаку, так как $\angle AC_1C = \angle AA_1C = 90^\circ$.
+
+Аналогично $ABA_1B_1$ и $BCB_1C_1$ - вписанные.
+
+Тогда по свойству вписанных углов:
+
+$\angle C_1A_1A = \frac{\overset{\smile}{C_1A}}{2} = \angle C_1CA = \frac{\overset{\smile}{C_1B_1}}{2} = \angle A_1BB_1 = \frac{\overset{\smile}{AB_1}}{2} = \angle C_1A_1A$.
+
+\vspace{1cm}
+\textbf{(Th)} 
+Точки, симметричные ортоцентру треугольника относительно его сторон, лежат на окружности, описанной около этого треугольника.

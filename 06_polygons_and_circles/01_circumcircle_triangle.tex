@@ -202,14 +202,51 @@ $\overset{\smile}{BA} = 120^\circ \Rightarrow \angle BOA = 120^\circ$ - как �
 
 $\frac{AO}{\sin{30^{\circ}}}$ = $\frac{a}{\sin{120^{\circ}}} \Rightarrow OA = \frac{a \cdot \frac{1}{2}}{\frac{\sqrt{3}}{2}} = \frac{a}{\sqrt{3}}$.
 
+\textbf{(Тh)} Площадь треугольника со сторонами $a$, $b$ и $c$, вписанного в окружность радиуса $R$, равна $\frac{abc}{4R}$
 
+\textbf{Доказательство.}
+\begin{center}
+	\begin{asy}
+	size(8cm);
+	import graph;
+	
+	point B = (-1.4, 4.8), A = (-4.8, -1.4), C = (4.8, -1.4), O = (0,0);
+	point X = (3, -4);
+	point A1 = -A;
+	dot("$A$", A, W, PointPen);
+	dot("$B$", B, NW, PointPen);
+	dot("$C$", C, E, PointPen);
+	dot("$A_1$", A1, NE, PointPen);
+	
+	draw(Circle(O, 5));
+	draw(C -- A);
+	draw(A -- B);
+	draw(B -- C);
+	draw(A -- A1);
+	draw(C -- A1);
+	
+	label("$\omega$", X, SE);
+	markangle(n=1, radius=9, line(A1,A), line(A1, C));
+	markangle(n=1, radius=9, line(B, A), line(B, C));
+	
+	perpendicularmark(line(C, A1), line(C, A));
+	
+	label("$a$", B -- C, NE);
+	label("$b$", A -- C, S);
+	label("$c$", B -- A, NW);
+	label(rotate(15) * "$2R$", A1 -- A, N);
+	\end{asy}
+\end{center}
 
+Проведем диаметр $AA_1$, тогда $\angle ACA_1 = 90^\circ$, как угол, опирающийся на диаметр.
 
+$S_{AA_1C} = \frac{AC \cdot A_1C}{2} = \frac{b \cdot A_1C}{2}$ - по формуле площади прямоугольного треугольника.
 
+$\angle ABC = \angle AA_1C$ - как вписанные, опирающиеся на дугу $\overset{\smile}{AC}$
 
+$\frac{S_{ABC}}{S_{AA_1C}} = \frac{AB \cdot BC}{AA_1 \cdot A_1C}$ - по теореме об отношении площадей треугольников с равным углом.
 
-
-
+$S_{ABC} = \frac{S_{AA_1C} \cdot AB \cdot BC}{AA_1 \cdot A_1C} = \frac{b \cdot A_1C \cdot c \cdot a}{2 \cdot 2R \cdot A_1C} = \frac{abc}{4R}$
 
 
 
