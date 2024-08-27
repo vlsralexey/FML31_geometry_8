@@ -1,0 +1,88 @@
+\textbf{(Th)} В треугольнике стороны относятся к синусом противолежащих углов как два радиуса описанной окружности.
+
+\textbf{Доказательство.}
+Пусть $\omega(O, R)$ - описанная окружность треугольника $ABC$.
+Докажем, что $\frac{BC}{sin \angle BAC} = 2R$
+\begin{center}
+	\begin{asy}
+		
+		point A = (-1.4, 4.8), B = (-4, -3), C = (4, -3);
+		point B1 = -B;
+		point X = (3,4);
+		triangle t1 = triangle(A, B, C);
+		
+		dot("$A$", A, NW, PointPen);
+		dot("$B$", B, SW, PointPen);
+		dot("$C$", C, SE, PointPen);
+		dot("$B_1$", B1, NE, PointPen);
+		
+		
+		draw(circle(t1));
+		draw(A -- B);
+		draw(B -- C);
+		draw(C -- A);
+		draw(B1 -- C);
+		draw(B -- B1);
+		
+		markangle(radius=12, line(A, B), line(A, C));
+		markangle(radius=12, line(B1, B), line(B1, C));
+		perpendicularmark(size=15, line(C, B1), line(C, B));
+		label("$2R$", B--B1);
+		label("$\omega$", X, NE);
+	\end{asy}
+\end{center}
+
+Проведем диаметр $BB_1$ окружности $\omega$.
+
+$BCB_1 = 90^\circ$ - как угол опирающийся на диаметр, 
+
+$BB_1 = 2R$ - как диаметр.
+
+$\angle BAC = \angle BB_1C$ - как вписанные углы.
+
+По определению синуса: $sin \angle BAC = \frac{BC}{BB_1} = \frac{BC}{2R} \Rightarrow \frac{2R}{sin\angle BAC} = 2R$.
+
+\textbf{(Th)} В подобных треугольниках радиусы описанных окружностей относятся как коэффициент подобия.
+
+\textbf{Доказательство.}
+
+Пусть $ \triangle A_1B_1C_1 \overset{k}{\sim} \triangle A_2B_2C_2 $ - подобные треугольники, а $R_1$ и $R_2$ - радиусы их описанных окружностей.
+\begin{center}
+	\begin{asy}
+		size(12cm);
+		point A = (0, 0), B = (2, 4), C = (6, 0), A1 = (10,0), B1 = (13, 6), C1 = (19,0);
+		triangle t1 = triangle (A, B, C);
+		triangle t2 = triangle (A1, B1, C1);
+		dot("$A_1$", A, SW, PointPen);
+		dot("$B_1$", B, NW, PointPen);
+		dot("$C_1$", C, SE, PointPen);
+		dot("$A_2$", A1, SW, PointPen);
+		dot("$B_2$", B1, NW, PointPen);
+		dot("$C_2$", C1, SE, PointPen);
+		
+		draw(C--B);
+		draw(A--C);
+		draw(A--B);
+		draw(circle(t1));
+		
+		draw(C1--B1);
+		draw(A1--C1);
+		draw(A1--B1);
+		draw(circle(t2));
+		
+		markangle(radius=8, line(A,C), line(A, B));
+		
+		markangle(radius=8, line(A1,C1), line(A1, B1));
+	\end{asy}
+\end{center}
+Докажем, что $\frac{R_1}{R_2} = k$.
+
+По определению подобия:
+
+$\angle B_1A_1C_1 = \angle B_2A_2C_2 \Rightarrow sin\angle B_1A_1C_1 = sin\angle B_2A_2C_2$.
+
+$\frac{B_1C_1}{B_2C_2} = k$  
+
+$\frac{B_1C_1}{2R_1} = sin\angle B_1A_1C_1 = sin\angle B_2A_2C_2 = \frac{B_2C_2}{2R_2}$ - по обобщенной теореме синусов.
+
+$\frac{B_1C_1}{2R_1} = \frac{B_2C_2}{2R_2} \Rightarrow \frac{R_1}{R_2} = \frac{B_1C_1}{B_2C_2} = k$.

@@ -1,0 +1,118 @@
+\define{Если все стороны многоугольника касаются некоторой окружности, то эта окружность называется вписнной в этот многоугольник, а многоугольник называется описанным около этой окружности.}
+
+\textbf{(Th)} В любой треугольник можно вписать окружность, и притом только одну.
+
+\textbf{Доказательство.}
+
+Докажем, что в треугольник $ABC$ можно вписать окружность.
+\begin{center}
+	\begin{asy}
+		point A = (0, 0), B = (2,4), C =(6, 0);
+		triangle t1 = triangle(A, B, C);
+		point I = incenter(t1);
+		triangle ta = triangle(I, B, C);
+		triangle tb = triangle(A, I, C);
+		triangle tc = triangle(A, B, I);
+		
+		point A1 = foot(ta.BC);
+		point B1 = foot(tb.CA);
+		point C1 = foot(tc.AB);
+		
+		dot("$A$", A, SW);
+		dot("$B$", B, NE);
+		dot("$C$", C, SE);
+		dot("$I$", I, SW);
+		dot("$A_1$", A1, NE);
+		dot("$B_1$", B1, S);
+		dot("$C_1$", C1, NW);
+		
+		draw(incircle(t1));
+		
+		draw(A--B);
+		draw(B--C);
+		draw(C--A);
+		
+		draw(C--I);
+		draw(B--I);
+		
+		draw(I -- A1, StickIntervalMarker(1,1, size = 5));
+		draw(I -- B1, StickIntervalMarker(1,1, size = 5));
+		draw(I -- C1, StickIntervalMarker(1,1, size = 5));
+		
+		markangle(n=1, radius=12, line(B, A), line(B, I));
+		markangle(n=1, radius=17, line(B, I), line(B, C));
+		markangle(n=2, radius=17, line(C, B), line(C, I));
+		markangle(n=2, radius=22, line(C, I), line(C, A));
+		
+		perpendicularmark(line(A1, I), line(B, C), quarter = 4);
+		perpendicularmark(line(B1, I), line(A, C));
+		perpendicularmark(line(C1, I), line(B, A));
+	\end{asy}
+\end{center}
+
+Пусть $I$ - точка пересечения биссектрис углов $\angle ABC$ и $\angle ACB$.
+ 
+$A_1$, $B_1$ и $C_1$ - проекции $I$ на стороны $BC$, $CA$ и $AB$ соответственно.
+
+$IB_1 = IA_1 = IC_1 = r$ - по свойству биссектрисы угла.
+
+Также это означает что и биссектриса угла $\angle BAC$ проходит через $I$ по признаку.
+
+Рассмотрим окружность $\omega(I, r)$.
+
+$\omega$ касается всех сторон треугольника $ABC$ по признаку касательной ($IA_1 \perp BC, r = IA_1$)
+
+Докажем, что $\omega$ - единственная, пусть окружность $\psi (J, r_1)$ касается сторон $AB$, $BC$ и $CA$ треугольника $ABC$ в точках $A_2$, $B_2$, $C_2$
+
+$JA_2 = JB_2 = JC_2 = r_1$ - по свойству касательной.
+ 
+$J$ - лежит на бисектрисах углов $\angle ABC$ и $\angle ACB$ по признаку биссектрисы, значит $J \equiv I$.
+ 
+Также $r_1 = r$, так как они оба равны расстоянию от $I$ до $AB$ по свойству касательной, значит $\psi \equiv \omega$, значит $\omega$ - единственная. 
+
+\textbf{(Th)} Площадь треугольника равна произведению полупериметра на радиус его вписанной окружности.
+
+\textbf{Доказательство.}
+
+Пусть $\omega(I, r)$ - вписанная окружность $\triangle ABC$, касается его сторон $AB$, $BC$ и $CA$ в точках $A_1$, $B_1$, $C_1$, а $p = \frac{AB+BC+CA}{2}$.
+ 
+\begin{center}
+	\begin{asy}
+	point A = (0, 0), B = (2,4), C =(6, 0);
+	triangle t1 = triangle(A, B, C);
+	point I = incenter(t1);
+	triangle ta = triangle(I, B, C);
+	triangle tb = triangle(A, I, C);
+	triangle tc = triangle(A, B, I);
+	
+	point A1 = foot(ta.BC);
+	point B1 = foot(tb.CA);
+	point C1 = foot(tc.AB);
+	
+	dot("$A$", A, SW);
+	dot("$B$", B, NE);
+	dot("$C$", C, SE);
+	dot("$I$", I, 2 * S + W);
+	dot("$A_1$", A1, NE);
+	dot("$B_1$", B1, S);
+	dot("$C_1$", C1, NW);
+	
+	draw(incircle(t1));
+	
+	draw(A--B);
+	draw(B--C);
+	draw(C--A);
+	
+	draw(C--I);
+	draw(B--I);
+	draw(A--I);
+		
+	draw(I -- A1, StickIntervalMarker(1,1, size = 5));
+	draw(I -- B1, StickIntervalMarker(1,1, size = 5));
+	draw(I -- C1, StickIntervalMarker(1,1, size = 5));
+	
+	perpendicularmark(line(A1, I), line(B, C), quarter = 4);
+	perpendicularmark(line(B1, I), line(A, C));
+	perpendicularmark(line(C1, I), line(B, A));
+	\end{asy}
+\end{center}

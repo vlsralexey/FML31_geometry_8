@@ -347,3 +347,63 @@ $\angle C_1A_1A = \frac{\overset{\smile}{C_1A}}{2} = \angle C_1CA = \frac{\overs
 \vspace{1cm}
 \textbf{(Th)} 
 Точки, симметричные ортоцентру треугольника относительно его сторон, лежат на окружности, описанной около этого треугольника.
+\begin{center}
+	\begin{asy}
+	size(8cm);
+	import graph;
+	
+	point A = (2, 4), B = (0,0), C = (6,0);
+	
+	triangle t1 = triangle(A, B, C);
+
+	point A1 = foot(t1.BC);
+	point B1 = foot(t1.AC);
+	point C1 = foot(t1.AB);
+	point H = orthocentercenter(t1);
+	point H1 = 2 * A1 - H;
+	
+	triangle t2 = triangle(C1, A, B1);
+	
+	dot("$H_1$", H1, S, PointPen);
+	dot("$H$", H, 1.5 * N, PointPen);
+	dot("$A$", A, 1.5 * N, PointPen);
+	dot("$B$", B, SW, PointPen);
+	dot("$C$", C, SE, PointPen);
+	
+	dot("$A_1$", A1, NW, PointPen);
+	dot("$B_1$", B1, NE,PointPen);
+	dot("$C_1$", C1, W,PointPen);
+	
+	draw(A--B);
+	draw(B--C);
+	draw(C--A);
+	draw(H -- B1);
+	draw(H -- C1);
+	draw(H1 -- B, StickIntervalMarker(1,1, size=7));
+	draw(H1 -- C, StickIntervalMarker(1,2, size=7));
+	draw(H1 -- H, StickIntervalMarker(2,3, size=7));
+	draw(B -- H, StickIntervalMarker(1,1, size=7));
+	draw(C -- H, StickIntervalMarker(1,2, size=7));
+	draw(circle(t1));
+	draw(circle(t2));
+	
+	perpendicularmark(size = 10, line(A1, H), line(B, C), quarter = 4);
+	perpendicularmark(size = 10, line(B1, A), line(B1, B), quarter = 1);
+	perpendicularmark(size = 10, line(C1, B), line(C1, C), quarter = 2);
+	\end{asy}
+\end{center}
+
+\textbf{Доказательство.} 
+Пусть $H_1$ - точка, симметричная ортоцентру $H$ $\triangle ABC$ относительно стороны $BC$.
+
+Докажем, что $ABCH_1$ - вписанный.
+ 
+$AB_1HC_1$ - вписанный по признаку - $\angle AB_1H = 90^\circ = \angle AC_1H$
+
+$\angle BHC = 180^\circ - \angle BAC$ - по свойству вписанного $AB_1HC_1$
+
+$BH = BH_1$, $CH = CH_1$ - так как $BC$ - серединный перпендикуляр к $HH_1$
+
+$\triangle BCH = \triangle BCH_1$ - по трем сторонам, значит $\angle BH_1C = \angle BHC$
+
+$\angle BH_1C + \angle BAC = \angle BHC + \angle BAC= 180^\circ  \Rightarrow ABH_1$ - вписанный по признаку.
