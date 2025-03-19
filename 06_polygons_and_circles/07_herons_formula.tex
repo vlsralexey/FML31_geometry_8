@@ -1,0 +1,107 @@
+\textit{Формулу Герона можно доказать и почти без счёта через отрезки касательных и радиусы вписанной и вневписанной окружности.}
+
+\textbf{(Th) (Формула Герона)} Площадь треугольника со сторонами $a$, $b$, $c$ определяется формулой:
+$$S = \sqrt{p(p-a)(p-b)(p-c)}$$
+где $p$ - полупериметр треугольника: $p = \frac{a + b + c}{2}$.
+
+\begin{center}
+    \begin{asy}
+        size(14cm);
+
+        point A = (1, 5), B = (0, 0), C = (6, 0);
+
+        dot("$A$", A, N, p=PointPen);
+        dot("$B$", B, W, p=PointPen);
+        dot("$C$", C, E, p=PointPen);
+
+        draw(line(A, false, B, true));
+        draw(line(A, false, C, true));
+        draw(B--C);
+
+        circle ic = incircle(A, B, C);
+        draw(ic);
+
+        point I = incenter(A, B, C);
+        dot("$I$", I, SE, PointPen);
+
+        point A_0 = PerpendicularBase(I, line(B, C));
+        point B_0 = PerpendicularBase(I, line(A, C));
+        point C_0 = PerpendicularBase(I, line(A, B));
+
+        dot("$A_0$", A_0, NE, PointPen);
+        dot(B_0);
+        dot(C_0);
+
+        draw(I--A_0);
+
+        perpendicularmark(line(A_0, I), line(B, C), quarter=1);
+
+        circle ec = excircle(C, B, A);
+        draw(ec);
+
+        point I_a = ec.C;
+        dot("$I_a$", I_a, SE);
+
+        point A_1 = PerpendicularBase(I_a, line(B, C));
+        point B_1 = PerpendicularBase(I_a, line(A, C));
+        point C_1 = PerpendicularBase(I_a, line(A, B));
+
+        dot("$A_1$", A_1, NE, PointPen);
+        dot("$B_1$", B_1, NE, PointPen);
+        dot("$C_1$", C_1, NW, PointPen);
+
+        perpendicularmark(line(A_1, I_a), line(B, C), quarter=3);
+
+        point D = A_1 + (I - A_0);
+        dot("$D$", D, SW, PointPen);
+
+        draw(D--I_a);
+
+        circle w = circle(B, C, I);
+        draw(w);
+
+        draw(B--A_0, StickIntervalMarker(1, 2, size=5));
+        draw(C--A_1, StickIntervalMarker(1, 2, size=5));
+        draw(D--A_1, StickIntervalMarker(1, 1, size=5));
+        draw(I--A_0, StickIntervalMarker(1, 1, size=5));
+
+        real k2 = 1;
+        label(rotate(GetDegrees(B, C)) * "$p-c$", B--A_1, -k2*NormalDir(B, C));
+        label(rotate(GetDegrees(B, C)) * "$p-b$", C--A_1, -k2*NormalDir(B, C));
+
+        label(rotate(180+GetDegrees(A, B)) * "$c$", A--B, -k2*NormalDir(A, B));
+        label(rotate(GetDegrees(A, C)) * "$b$", A--C, k2*NormalDir(A, C));
+
+        label(rotate(180+GetDegrees(I, A_0)) * "$r$", I--A_0, -k2*NormalDir(I, A_0));
+        label(rotate(GetDegrees(I_a, A_1)) * "$r_a$", I_a--A_1, k2*NormalDir(I_a, A_1));
+
+        label("$\omega$", w.C + w.r * dir(-40), dir(-40));
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $ABC$, в котором $a = BC$, $b = AC$, $c = AB$, $p = \frac{a+b+c}{2}$, $S$ - его площадь, $r$ - радиус его вписанной окружности, касающейся сторон $BC$, $AC$, $AB$ в точках $A_0$, $B_0$, $C_0$ соответственно, $r_a$ - радиус его вневписанной окружности, соответствующей вершине $A$ и касающейся прямых $BC$, $AC$, $AB$ в точках $A_1$, $B_1$, $C_1$ соответственно.
+
+Докажем, что $S = \sqrt{p(p-a)(p-b)(p-c)}$.
+
+$\angle I_aBI = \angle I_aBC + \angle IBC = \frac{1}{2} \angle ABC + \frac{1}{2} C_1BC = \frac{1}{2} \cdot 180^\circ = 90^\circ$
+
+Аналогично, $\angle I_aCI = 90^\circ$.
+
+$\angle IBI_a + \angle ICI_a = 180^\circ \Rightarrow BICI_a$ - вписанный четырёхугольник
+
+Пусть $\omega$ - описанная окружность четырёхугольника $BICI_a$.
+
+Отметим на прямой $I_aA_1$ в полуплоскости, содержащей точку $A$, точку $D$ такую, что $DA_1 = IA_0$.
+
+$IA_0 \perp BC, DA_1 \perp BC \Rightarrow IA_0 \parallel DA_1$
+
+$IA_0 = DA_1, IA_0 \parallel DA_1 \Rightarrow IADA_1$ - параллелограмм (по признаку) $\Rightarrow ID \parallel BC \Rightarrow BCDI$ - трапеция
+
+$BA_0 = p-b$, $CA_1 = CB_1$ - как отрезки касательных $\Rightarrow CA_1 = CB_1 = AB_1 - AC = p-b = BA_0 \Rightarrow BCDI$ - равнобокая трапеция $\Rightarrow$ точка $D$ лежит на описанной окружности $BIC$ - окружности $\omega$
+
+Следовательно:
+\begin{gather*}
+    DA_1 \cdot A_1I_a = BA_1 \cdot A_1C \Rightarrow IA_0 \cdot A_1I_a = BA_1 \cdot A_1C \Rightarrow\\
+    \Rightarrow r \cdot r_a = (p-c) \cdot (p-b) \Rightarrow \frac{S}{p} \cdot \frac{S}{p-a} = (p-c) \cdot (p-b) \Rightarrow\\
+    \Rightarrow S^2 = p(p-a)(p-b)(p-c) \Rightarrow S = \sqrt{p(p-a)(p-b)(p-c)}
+\end{gather*}

@@ -1,0 +1,120 @@
+\textbf{(Th)} Если выпуклый четырехугольник описан около окружности, то суммы длин его противоположных сторон равны.
+
+\begin{center}
+    \begin{asy}
+        size(10cm);
+        import graph;
+
+        real r = 5;
+        draw(Circle((0,0), r));
+
+        point O = (0,0);
+        point P0 = dir(110) * r;
+        point Q0 = dir(20) * r;
+        point R0 = dir(-40) * r;
+        point S0 = dir(-115) * r;
+
+        line AB = perpendicular(P0, line(O, P0));
+        line BC = perpendicular(Q0, line(O, Q0));
+        line CD = perpendicular(R0, line(O, R0));
+        line DA = perpendicular(S0, line(O, S0));
+
+        point A = intersectionpoint(AB, DA);
+        point B = intersectionpoint(AB, BC);
+        point C = intersectionpoint(BC, CD);
+        point D = intersectionpoint(CD, DA);
+
+        draw(A--P0, StickIntervalMarker(1,1,size=5));
+        draw(A--S0, StickIntervalMarker(1,1,size=5));
+        draw(B--Q0, StickIntervalMarker(1,2,size=5));
+        draw(B--P0, StickIntervalMarker(1,2,size=5));
+        draw(C--Q0, StickIntervalMarker(1,3,size=5));
+        draw(C--R0, StickIntervalMarker(1,3,size=5));
+        draw(D--R0, StickIntervalMarker(1,4,size=5));
+        draw(D--S0, StickIntervalMarker(1,4,size=5));
+
+        dot("$A$", A, NW, p=PointPen);
+        dot("$B$", B, NE, p=PointPen);
+        dot("$C$", C, SE, p=PointPen);
+        dot("$D$", D, S, p=PointPen);
+
+        dot("$P$", P0, NW, p=PointPen);
+        dot("$Q$", Q0, NE, p=PointPen);
+        dot("$R$", R0, SE, p=PointPen);
+        dot("$S$", S0, SW, p=PointPen);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим четырёхугольник $ABCD$, описанный около окружности, касающейся его сторон $AB$, $BC$, $CD$, $AD$ в точках $P$, $Q$, $R$ и $S$ соответственно.
+
+Докажем, что $AB + CD = BC + AD$.
+
+$AP=AS$, $BP=BQ$, $CQ=CR$, $DR=DS$ - как отрезки касательных
+
+Следовательно, $AB + CD = AP + BP + CR + DR = AS + BQ + CQ + DS = BC + AD$.
+
+\textbf{(Th)} Если в выпуклом четырёхугольнике суммы длин его противоположных сторон равны, то в него можно вписать окружность.
+
+\begin{center}
+    \begin{asy}
+        size(8cm);
+        import graph;
+
+        real r = 5;
+        draw(Circle((0,0), r), dashed);
+
+        point O = (0,0);
+        point P0 = dir(145) * r;
+        point Q0 = dir(30) * r;
+        point R0 = dir(-45) * r;
+        point S0 = dir(-115) * r;
+
+        line AB = perpendicular(P0, line(O, P0));
+        line BC = perpendicular(Q0, line(O, Q0));
+        line CD = perpendicular(R0, line(O, R0));
+        line DA = perpendicular(S0, line(O, S0));
+
+        point A = intersectionpoint(AB, DA);
+        point B = intersectionpoint(AB, BC);
+        point C = intersectionpoint(BC, CD);
+        point D = intersectionpoint(CD, DA);
+
+        dot("$A$", A, NW, p=PointPen);
+        dot("$B$", B, NE, p=PointPen);
+        dot("$C$", C, SE, p=PointPen);
+        dot("$D$", D, S, p=PointPen);
+
+        circle c1 = circle(A, length(A-D));
+        point X = intersectionpoint(c1, A--B);
+        circle c2 = circle(C, length(C-D));
+        point Y = intersectionpoint(c2, B--C);
+
+        dot("$X$", X, NW, p=PointPen);
+        dot("$Y$", Y, NE, p=PointPen);
+
+        dot("$I$", O, SE, p=PointPen);
+
+        draw(A--X, StickIntervalMarker(1,1,size=8));
+        draw(A--D, StickIntervalMarker(1,1,size=8));
+        draw(C--Y, StickIntervalMarker(1,2,size=8));
+        draw(C--D, StickIntervalMarker(1,2,size=8));
+        draw(B--X, StickIntervalMarker(1,3,size=8));
+        draw(B--Y, StickIntervalMarker(1,3,size=8));
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим выпуклый четырёхугольник $ABCD$, в котором $AB + CD = BC + AD$.
+
+Докажем, что в него можно вписать окружность.
+
+Не умаляя общности, можно считать, что $AB>AD$. Тогда и $BC = AB + CD - AD > CD$. Следовательно, на отрезках $AB$ и $BC$ соответственно можно отметить точки $X$ и $Y$ так, что $AX = AD$, $CY = CD$.
+
+Тогда $BX=AB-AX=(AB+CD)-AX-CD=(BC+AD)-AD-CY=BC-CY=BY$.
+
+Пусть, $I$ - центр описанной окружности треугольника $DXY$.
+
+$\triangle AXI=\triangle ADI$ - по трём сторонам ($AX=AD$, $XI=DI$, $AI$ - общая) $\Rightarrow$ $\angle XAI=\angle DAI$ $\Rightarrow$ $AI$ - биссектриса угла $BAC$, откуда $I$ равноудалена от сторон $AB$ и $BC$.
+
+Аналогично, $CI$ - биссектриса угла $BCD$, а $BI$ - биссектриса угла $ABC$. Следовательно, $I$ - равноудалена от всех сторон четырёехугольника.
+
+Тогда по признаку касательной окружность с центром в точке $I$ и радиусом, равным расстоянию от $I$ до любой стороны четырёхугольника, касается всех его сторон.

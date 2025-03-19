@@ -12,7 +12,15 @@
 \usepackage{mdframed}
 \usepackage{wrapfig}
 \usepackage{asymptote}
-\usepackage{arcs}
+\usepackage{arcs}\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black
+}
 
 \begin{asydef}
 defaultpen(fontsize(10pt));
@@ -22,6 +30,7 @@ size(8cm);
 texpreamble("\usepackage[T1,T2A]{fontenc}\usepackage[utf8]{inputenc}
 \usepackage{mathtext}\usepackage[russian]{babel}");
 import geometry;
+import graph;
 
 void RectByCenter(pair center, real width, real height, Label rectLabel = null, Label bottomLabel = null, Label rightLabel = null, Label topLabel = null, Label leftLabel = null, pen p = defaultpen) {
     pair A = (center.x - width / 2, center.y - height / 2);
@@ -48,6 +57,15 @@ void DrawTriangle(picture pic=currentpicture, triangle t, Label LA="$A$", Label 
 point PerpendicularBase(point M, line l) {
     return intersectionpoint(l, perpendicular(M, l));
 }
+
+pair NormalDir(point P, point Q, real d = 0) {
+    return dir(d + 90 + degrees(line(P, Q)));
+}
+
+real GetDegrees(point P, point Q) {
+    return degrees(line(P, Q));
+}
+
 \end{asydef}
 
 \parindent=0mm
@@ -67,7 +85,7 @@ point PerpendicularBase(point M, line l) {
   bottomline=false,
   rightline=false,
   skipbelow=\parskip,
-  innerrightmargin=0pt
+  innerrightmargin=1pt
 ]{defenv}
 
 \def\simpledefine#1 {
@@ -167,5 +185,20 @@ point PerpendicularBase(point M, line l) {
 \section{Вписанная окружность треугольника}
 \input{06_polygons_and_circles/04_incircle_triangle}
 
-\end{document}
+\section{Описанный четырехугольник}
+\input{06_polygons_and_circles/05_tangential_quadrilateral}
 
+\section{Вневписанная окружность треугольника}
+\input{06_polygons_and_circles/06_excircle_triangle}
+
+\section{Формула Герона}
+\input{06_polygons_and_circles/07_herons_formula}
+
+\newpage
+\section{Теорема Птолемея}
+\input{06_polygons_and_circles/08_ptolemys_theorem}
+
+\section{Правильные многоугольники}
+\input{06_polygons_and_circles/09_regular_polygons}
+
+\end{document}

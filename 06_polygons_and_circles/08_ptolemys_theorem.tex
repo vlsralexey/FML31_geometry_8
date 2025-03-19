@@ -1,0 +1,56 @@
+\textbf{(Th) (Теорема Птолемея)} Во вписанном четырехугольнике произведение диагоналей равняется сумме произведений его противоположных сторон.
+
+\begin{center}
+    \begin{asy}
+        size(8cm);
+
+        real r = 5;
+        draw(Circle((0,0), r));
+
+
+        point A = r * dir(-170);
+        point B = r * dir(125);
+        point C = r * dir(30);
+        point D = r * dir(-20);
+
+        dot("$A$", A, W, p=PointPen);
+        dot("$B$", B, NW, p=PointPen);
+        dot("$C$", C, NE, p=PointPen);
+        dot("$D$", D, E, p=PointPen);
+
+        draw(A--B--C--D--cycle);
+        draw(A--C);
+        draw(B--D);
+
+        point E = r * dir(-170 + 30 - (-20));
+        point X = intersectionpoint(line(A, C), line(B, E));
+        dot("$X$", X, NW, p=PointPen);
+        draw(B--X);
+
+        markangle(radius=15, line(B, A), line(B, X));
+        markangle(radius=15, line(B, D), line(B, C));
+
+        markangle(radius=15, n=2, line(A, C), line(A, B));
+        markangle(radius=15, n=2, line(D, C), line(D, B));
+
+        label("$\omega$", r*dir(-50), dir(-50));
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим вписанный в окружность $\omega$ четырёхугольник $ABCD$.
+
+Докажем, что $AC \cdot BD = AB \cdot CD + BC \cdot AD$.
+
+Отметим на диагонали $AC$ точку $X$ такую, что $\angle ABX = \angle DBC$.
+
+$\angle BAX = \angle BDC$ - как вписанные углы, опирующиеся на дугу $\overset{\smile}{BC}$ окружности $\omega$
+\begin{gather*}
+    \angle ABX = \angle DBC, \angle BAX = \angle BDC \Rightarrow \triangle ABX \sim DBC \Rightarrow\\
+    \Rightarrow \frac{AX}{CD} = \frac{AB}{BD} \Rightarrow AX \cdot BD = AB \cdot CD
+\end{gather*}
+
+Аналогично из подобия треугольников $BCX$ и $BDA$ получаем:
+$$CX \cdot BD = BC \cdot AD$$
+
+Следовательно:
+$$AC \cdot BD = AX \cdot BD + CX \cdot BD = AB \cdot CD + BC \cdot AD$$

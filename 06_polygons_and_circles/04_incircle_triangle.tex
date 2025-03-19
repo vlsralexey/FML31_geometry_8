@@ -116,3 +116,149 @@ $J$ - лежит на бисектрисах углов $\angle ABC$ и $\angle 
 	perpendicularmark(line(C1, I), line(B, A));
 	\end{asy}
 \end{center}
+
+\textbf{(Th)} Длина отрезка касательной из вершины $A$ треугольника $ABC$ до точки касания вписанной окружности равна $p-a$, где $p$ - полупериметр треугольника, а $a$ - длина стороны $BC$.
+
+\begin{center}
+	\begin{asy}
+		size(10cm);
+		
+		point A = (2,4), B = (0,0), C = (6,0);
+		dot("$A$", A, NW, PointPen);
+		dot("$B$", B, SW, PointPen);
+		dot("$C$", C, SE, PointPen);
+		
+		triangle t = triangle(A, B, C);
+
+		point I = incenter(t);
+		dot("$I$", I, SE, PointPen);
+
+		point A0 = intouch(t.BC);
+		point B0 = intouch(t.AC);
+		point C0 = intouch(t.AB);
+		dot("$A_0$", A0, S, PointPen);
+		dot("$B_0$", B0, NE, PointPen);
+		dot("$C_0$", C0, NW, PointPen);
+
+		draw(A--B0, StickIntervalMarker(1, 1, size=5));
+		draw(A--C0, StickIntervalMarker(1, 1, size=5));
+		draw(B--A0, StickIntervalMarker(1, 2, size=5));
+		draw(B--C0, StickIntervalMarker(1, 2, size=5));
+		draw(C--A0, StickIntervalMarker(1, 3, size=5));
+		draw(C--B0, StickIntervalMarker(1, 3, size=5));
+
+		draw(I--A0);
+		draw(I--B0);
+		draw(I--C0);
+
+		draw(incircle(t));
+
+		perpendicularmark(line(I, A0), line(B, C), quarter=2);
+		perpendicularmark(line(I, B0), line(A, C), quarter=3);
+		perpendicularmark(line(I, C0), line(A, B), quarter=2);
+
+		real k = 8;
+		label("$a$", B--C, -k*NormalDir(B, C), fontsize(11pt));
+		label("$b$", A--C, k*NormalDir(A, C), fontsize(11pt));
+		label("$c$", A--B, -k*NormalDir(A, B), fontsize(11pt));
+
+		real k2 = 1.5;
+		label(rotate(GetDegrees(A, C)) * "$p-a$", A--B0, k2*NormalDir(A, C));
+		label(rotate(180+GetDegrees(A, B)) * "$p-a$", A--C0, -k2*NormalDir(A, B));
+		label(rotate(GetDegrees(B, C)) * "$p-b$", B--A0, -k2*NormalDir(B, C));
+		label(rotate(GetDegrees(B, A)) * "$p-b$", B--C0, k2*NormalDir(B, A));
+		label(rotate(180+GetDegrees(C, B)) * "$p-c$", C--A0, k2*NormalDir(C, B));
+		label(rotate(180+GetDegrees(C, A)) * "$p-c$", C--B0, -k2*NormalDir(C, A));
+	\end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $ABC$, в котором $a = BC$, $b = AC$, $c = AB$, $p = \frac{a+b+c}{2}$, а вписанная окружность касается его сторон $BC$, $AC$, $AB$ в точках $A_0$, $B_0$, $C_0$ соответственно.
+
+Докажем, что $AB_0 = AC_0 = p-a$.
+
+$AC_0 = AB_0$, $BA_0 = BC_0$, $CA_0 = CB_0$ - как отрезки касательных
+
+Тогда $2AB_0=2AC_0=AB+AC-BC_0-CB_0=AB+AC-BA_0-CA_0=AB+AC-BC=(AB+BC+AC)-2BC=2p-2a \Rightarrow AB_0=AC_0=p-a$.
+
+\textbf{(Th) (Следствие)} Радиус вписанной окружности правильного треугольника равен $\frac{\sqrt{3}a}{6}$, где $a$ - длина стороны треугольника.
+
+\begin{center}
+	\begin{asy}
+		size(5cm);
+		point A = dir(90), B = dir(210), C = dir(330);
+		point I = (0, 0);
+		point A0 = (B + C) / 2;
+
+		dot("$A$", A, 1.5*N);
+		dot("$B$", B, SW);
+		dot("$C$", C, SE);
+		dot("$I$", I, SE);
+		dot(A0);
+
+		draw(incircle(triangle(A, B, C)));
+		draw(A--B--C--cycle);
+		draw(I--A0);
+
+		perpendicularmark(line(A0, I), line(B, C), quarter=4);
+
+		label("$a$", B--C, S);
+		label("$a$", A--C, dir(30));
+		label("$a$", A--B, dir(150));
+		label("$\frac{a}{2\sqrt{3}}$", I--A0, W);
+	\end{asy}
+\end{center}
+
+\textbf{Доказательство.} Пусть $a$ - длина стороны треугольника, тогда $p = \frac{3a}{2}$, $S = \frac{\sqrt{3}a^2}{4}$. Следовательно, $r = \frac{S}{p} = \frac{\sqrt{3}a}{6}$.
+
+\textbf{(Th)} Радиус вписанной окружности прямоугольного треугугольника со катетами $a$, $b$, гипотенузой $c$ и полупериметром $p=\frac{a+b+c}{2}$ равен $p-c$.
+
+\begin{center}
+	\begin{asy}
+	size(6cm);
+	
+	point A=(4,0), B=(0,3), C=(0,0);
+	
+	dot("$A$", A, SE, PointPen);
+	dot("$B$", B, NW, PointPen);
+	dot("$C$", C, SW, PointPen);
+	
+	triangle t = triangle(A, B, C);
+
+	point I = incenter(t);
+	dot("$I$", I, NE, PointPen);
+
+	point A0 = intouch(t.BC);
+	point B0 = intouch(t.AC);
+	dot("$A_0$", A0, W, PointPen);
+	dot("$B_0$", B0, S, PointPen);
+	
+	draw(C--A0, StickIntervalMarker(1, 1, size=5));
+	draw(C--B0, StickIntervalMarker(1, 1, size=5));
+	draw(A--B);
+	draw(A0--B);
+	draw(B0--A);
+
+	draw(I--A0, StickIntervalMarker(1, 2, size=5));
+	draw(I--B0, StickIntervalMarker(1, 2, size=5));
+
+	perpendicularmark(line(I, A0), line(B, C), quarter=2);
+	perpendicularmark(line(I, B0), line(A, C), quarter=3);
+
+	perpendicularmark(line(A, C), line(B, C), quarter=3);
+
+	real k = 2;
+	label("$a$", B--C, -k*NormalDir(B, C));
+	label("$b$", A--C, k*NormalDir(A, C));
+	label("$c$", A--B, -k*NormalDir(A, B));
+	\end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим прямоугольный треугольник $ABC$, в котором $a = BC$, $b = AC$, $c = AB$, $p = \frac{a+b+c}{2}$, а вписанная окружность с центром в точке $I$ и радиусом $r$ касается его сторон $BC$, $AC$ в точках $A_0$, $B_0$ соответственно.
+
+Докажем, что $r = p-c$.
+
+$IA_0 = IB_0 = r$ - как радиусы вписанной окружности.
+
+По свойству касательной: $\angle{CB_0I}=\angle{CA_0I}=90^\circ$. Также $\angle{C} = 90^\circ$. Следовательно, $CA_0IB_0$ - прямоугольник, а так как $IA_0=IB_0$, квадрат. Тогда $r = IA_0 = IB_0 = CA_0 = CB_0$.
+
+$CA_0 = CB_0 = p - c$ - как отрезки касательных $\Rightarrow r = p - c$

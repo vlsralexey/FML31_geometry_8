@@ -1,0 +1,160 @@
+\textbf{(Th)} В правильный многоугольник можно вписать окружность, а также описать около него окружность. При этом центры этих окружностей будут совпадать.
+
+\begin{center}
+    \begin{asy}
+        size(8cm);
+
+        real r = 5;
+        draw(Circle((0, 0), r));
+
+        real a = -50;
+        real b = 25;
+        point A1 = r * dir(a);
+        point A2 = r * dir(a + b);
+        point A3 = r * dir(a + 2 * b);
+        point A4 = r * dir(a + 3 * b);
+        point A5 = r * dir(a + 4 * b);
+
+        dot("$A_{i-2}$", A1, dir(a), PointPen);
+        dot("$A_{i-1}$", A2, dir(a + b), PointPen);
+        dot("$A_{i}$", A3, dir(a + 2 * b), PointPen);
+        dot("$A_{i+1}$", A4, dir(a + 3 * b), PointPen);
+        dot("$A_{i+2}$", A5, dir(a + 4 * b), PointPen);
+
+        point O = (0, 0);
+        dot("$O$", O, N, PointPen);
+
+        draw(A1--A2--A3--A4--A5);
+        draw(O--A1, StickIntervalMarker(1, 1, size=5));
+        draw(O--A2, StickIntervalMarker(1, 1, size=5));
+        draw(O--A3, StickIntervalMarker(1, 1, size=5));
+        draw(O--A4);
+
+        markangle(radius=10, line(A1, A2), line(A1, O));
+        markangle(radius=10, line(A2, O), line(A2, A1));
+        markangle(radius=12, line(A2, A3), line(A2, O));
+        markangle(radius=12, line(A3, O), line(A3, A2));
+        markangle(radius=10, line(A3, A4), line(A3, O));
+
+        real c = a - 6 * b;
+        point B1 = r * dir(c);
+        point B2 = r * dir(c + b);
+        point B3 = r * dir(c + 2 * b);
+        point B4 = r * dir(c + 3 * b);
+
+        dot("$A_n$", B1, dir(c), PointPen);
+        dot("$A_1$", B2, dir(c + b), PointPen);
+        dot("$A_2$", B3, dir(c + 2 * b), PointPen);
+        dot("$A_3$", B4, dir(c + 3 * b), PointPen);
+
+        draw(B1--B2--B3--B4);
+        draw(O--B2, StickIntervalMarker(1, 1, size=5));
+        draw(O--B3, StickIntervalMarker(1, 1, size=5));
+
+        markangle(radius=12, line(B2, O), line(B2, B1));
+        markangle(radius=10, line(B2, B3), line(B2, O));
+        markangle(radius=10, line(B3, O), line(B3, B2));
+        markangle(radius=12, line(B3, B4), line(B3, O));
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.}
+
+Рассмотрим правильный многоугольник $A_1A_2A_3...A_n$. Докажем, что в него можно вписать окружность и около него описать окружность с общим центром.
+
+Пусть $O$ - пересечение биссектрис углов $\angle A_1$ и $\angle A_2$.
+
+Докажем по индукции по $k$, что биссектрисы углов $\angle A_1, \angle A_2, ..., \angle A_k$ пересекаются в точке $O$, а также, что $OA_1 = OA_2 = ... = OA_k$.
+
+База индукции: $k = 2$. Биссектрисы углов $\angle A_1$ и $\angle A_2$ пересекаются в точке $O$ по построению. При этом $\angle A_2A_1O = \frac{1}{2}\angle A_1 = \frac{1}{2}\angle A_2 = \angle A_1A_2O \Rightarrow \triangle OA_1A_2$ - равнобедренный $\Rightarrow OA_1 = OA_2$.
+
+Переход индукции: пусть утверждение верно для $k = i$. Докажем для $k = i + 1$.
+
+По предположению индукции биссектрисы угла $\angle A_i$ проходит через $O$. Следовательно, $\triangle OA_iA_{i-1} = \triangle OA_iA_{i+1}$ - по двум сторонам и углу между ними ($A_iA_{i-1}=A_iA_{i+1}$, $OA_i$ - общая, $\angle A_{i-1}A_iO = \angle A_{i+1}A_iO$).
+
+Следовательно:
+\begin{multline*}
+OA_{i+1} = OA_i, \angle OA_{i+1}A_i = \angle OA_iA_{i+1} = \frac{1}{2} \angle A_i = \frac{1}{2} \angle A_{i+1} \Rightarrow\\
+\Rightarrow \angle A_{i+1}A_iO = \angle A_iA_{i+1}O
+\end{multline*}
+
+Следовательно, биссектрисы углов $\angle A_1, \angle A_2, ..., \angle A_{i+1}$ пересекаются в точке $O$, а также $OA_1 = OA_2 = ... = OA_{i+1}$. Переход индукции доказан.
+
+Таким образом, биссектрисы углов правильного многоугольника пересекаются в одной точке $O$. Следовательно, $O$ равноудалена от всех сторон многоугольника, а, значит, по признаку касательной окружность с центром $O$ и радиусом, равным расстоянию от $O$ до всех сторон многоугольника, касается всех сторон многоугольника. Также, так как $O$ равноудалена от всех вершин многоугольника, то существует окружность с центром $O$, проходящая через все вершины многоугольника.
+
+Следовательно, в правильный многоугольник можно вписать окружность и описать около него окружность с общим центром.
+
+\textbf{(Th)} Дан правильный n-угольник со стороной $a$. Пусть $r$ - радиус вписанной в него окружности, $R$ - радиус описанной окружности, $S$ - его площадь, $p$ - полупериметр. Тогда:
+\begin{gather*}
+r = \frac{a}{2 \cdot \tg{\frac{180^\circ}{n}}},\ R = \frac{a}{2 \cdot \sin{\frac{180^\circ}{n}}}\\
+S = p \cdot r = \frac{n \cdot R^2 \cdot \sin{\frac{360^\circ}{n}}}{2}
+\end{gather*}
+
+\begin{center}
+    \begin{asy}
+        size(8cm);
+
+        real r = 5;
+        draw(Circle((0, 0), r));
+
+        point O = (0, 0);
+        dot("$O$", O, NW, PointPen);
+
+        point A1 = r * dir(-90 - 18 - 36);
+        point A2 = r * dir(-90 - 18);
+        point A3 = r * dir(-90 + 18);
+        point A4 = r * dir(-90 + 18 + 36);
+        point A5 = r * dir(-90 + 18 + 36 * 2);
+        point A6 = r * dir(-90 + 18 + 36 * 3);
+
+        dot(A1);
+        dot("$A$", A2, SW, PointPen);
+        dot("$B$", A3, SE, PointPen);
+        dot(A4);
+        dot(A5);
+        dot(A6);
+
+        draw(A1--A2--A3--A4--A5--A6);
+
+        draw(O--A2);
+        draw(O--A3);
+        draw(O--A4);
+        draw(O--A5);
+
+        point H = (A2 + A3) / 2;
+        dot("$H$", H, 3*S, PointPen);
+
+        draw(O--H);
+        perpendicularmark(line(O, H), line(A2, A3), quarter=2);
+
+        label("$r$", O--H, E);
+        label("$R$", O--A2, -NormalDir(O, A2));
+
+        draw(A2--H, StickIntervalMarker(1, 1, size=5));
+        draw(A3--H, StickIntervalMarker(1, 1, size=5));
+
+        label("$\frac{a}{2}$", A2--H, 2*N);
+        label("$\frac{a}{2}$", A3--H, 2*N);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим правильный n-угольник со стороной $a$, в котором $r$ - радиус вписанной в него окружности, $R$ - радиус описанной окружности, $S$ - его площадь, $p$ - полупериметр. Пусть $O$ - центр его описанной и вписанной окружностей.
+
+Рассмотрим некоторую сторону $AB$ мноугольника.
+
+$\angle AOB = \frac{360^\circ}{n}$
+
+$OA = OB = R$
+
+Опустим перпендикуляр $OH$ из центра $O$ на сторону $AB$. Так как $OH \perp AB$, то $OH = r$.
+
+$OA = OB \Rightarrow \triangle OAB$ - равнобедренный $\Rightarrow$ высота $OH$ является в нём медианой и биссектрисой угла $AOB$ $\Rightarrow \angle AOH = \angle BOH = \frac{180^\circ}{n}$
+
+$$\frac{\frac{a}{2}}{R} = \frac{AH}{OA} = \sin{\angle AOH} = \sin{\frac{180^\circ}{n}} \Rightarrow R = \frac{a}{2 \cdot \sin{\frac{180^\circ}{n}}}$$
+
+$$\frac{r}{\frac{a}{2}} = \frac{OH}{AH} = \tg{\angle AOH} = \tg{\frac{180^\circ}{n}} \Rightarrow r = \frac{a}{2 \cdot \tg{\frac{180^\circ}{n}}}$$
+\begin{gather*}
+    S_{AOB} = \frac{1}{2} \cdot R^2 \cdot \sin{\angle AOB} = \frac{R^2 \cdot \sin{\frac{360^\circ}{n}}}{2} \Rightarrow\\
+    \Rightarrow S = n \cdot S_{AOB} = \frac{n \cdot R^2 \cdot \sin{\frac{360^\circ}{n}}}{2}\\
+    S_{AOB} = \frac{1}{2} \cdot AB \cdot OH = \frac{1}{2} \cdot a \cdot r \Rightarrow S = n \cdot S_{AOB} = \frac{1}{2} \cdot n \cdot a \cdot r = p \cdot r
+\end{gather*}

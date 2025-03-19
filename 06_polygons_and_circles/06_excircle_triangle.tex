@@ -1,0 +1,119 @@
+\define{Вневписанная окружность треугольника - это окружность, касающаяся одной из сторон этого треугольника и продолжений двух других его сторон.}
+
+\textit{Доказательство существование вневписанной окружности треугольника для каждой из вершин аналогично доказательству существования вписанной окружности.}
+
+\textbf{(Th)} Длина отрезка касательной, проведённой от вершины треугольника до точки касания его вневписанной окружности, соответствующей этой вершине, равна полупериметру треугольника.
+
+\begin{center}
+    \begin{asy}
+        size(12cm);
+
+        point A = (2, 5), B = (0, 0), C = (6, 0);
+
+        dot("$A$", A, N, p=PointPen);
+        dot("$B$", B, W, p=PointPen);
+        dot("$C$", C, E, p=PointPen);
+
+        draw(line(A, false, B, true));
+        draw(line(A, false, C, true));
+        draw(B--C);
+
+        circle ec = excircle(C, B, A);
+        draw(ec);
+
+        point I_a = ec.C;
+        dot("$I_a$", I_a, SE);
+
+        point A_0 = PerpendicularBase(I_a, line(B, C));
+        point B_0 = PerpendicularBase(I_a, line(A, C));
+        point C_0 = PerpendicularBase(I_a, line(A, B));
+
+        dot("$A_0$", A_0, S, PointPen);
+        dot("$B_0$", B_0, NE, PointPen);
+        dot("$C_0$", C_0, NW, PointPen);
+
+        draw(B--A_0, StickIntervalMarker(1, 1, size=5));
+        draw(B--C_0, StickIntervalMarker(1, 1, size=5));
+        draw(C--A_0, StickIntervalMarker(1, 2, size=5));
+        draw(C--B_0, StickIntervalMarker(1, 2, size=5));
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $ABC$, полупериметр которого равен $p$, и его вневписанную окружность, соответствуюую вершине $A$ и касающуюся прямых $BC$, $AC$, $AB$ в точках $A_0$, $B_0$, $C_0$. 
+
+Докажем, что $AB_0 = AC_0 = p$.
+
+$AB_0 = AC_0$, $BC_0 = BA_0$, $CA_0 = CB_0$ - как отрезки касательных
+
+Тогда $2AB_0 = 2AC_0 = AB_0 + AC_0 = AC + CB_0 + AB + BC_0 = AC + CA_0 + AC + BA_0 = AB + AC + BC = 2p \Rightarrow AB_0 = AC_0 = p$.
+
+\textbf{(Th)} Пусть $a$, $b$, $c$ - длины сторон $BC$, $AC$ и $AB$ соответственно треугольника $ABC$, $p = \frac{a+b+c}{2}$ - его полупериметр, $S$ - площадь, а $r_a$ - радиус вневписанной окружности, соответствующей вершине $A$. Тогда $S = (p-a) \cdot r_a$.
+
+\begin{center}
+    \begin{asy}
+        size(12cm);
+
+        point A = (2, 5), B = (0, 0), C = (6, 0);
+
+        dot("$A$", A, N, p=PointPen);
+        dot("$B$", B, W, p=PointPen);
+        dot("$C$", C, E, p=PointPen);
+
+        draw(line(A, false, B, true));
+        draw(line(A, false, C, true));
+        draw(B--C);
+
+        circle ec = excircle(C, B, A);
+        draw(ec);
+
+        point I_a = ec.C;
+        dot("$I_a$", I_a, SE);
+
+        point A_0 = PerpendicularBase(I_a, line(B, C));
+        point B_0 = PerpendicularBase(I_a, line(A, C));
+        point C_0 = PerpendicularBase(I_a, line(A, B));
+
+        dot("$A_0$", A_0, N, PointPen);
+        dot("$B_0$", B_0, NE, PointPen);
+        dot("$C_0$", C_0, NW, PointPen);
+
+        draw(B--A_0, StickIntervalMarker(1, 1, size=5));
+        draw(B--C_0, StickIntervalMarker(1, 1, size=5));
+        draw(C--A_0, StickIntervalMarker(1, 2, size=5));
+        draw(C--B_0, StickIntervalMarker(1, 2, size=5));
+
+        draw(I_a--A_0);
+        draw(I_a--B_0);
+        draw(I_a--C_0);
+
+        perpendicularmark(line(A_0, I_a), line(B, C), quarter=4);
+        perpendicularmark(line(B_0, I_a), line(A, C), quarter=4);
+        perpendicularmark(line(C_0, I_a), line(A, B), quarter=1);
+
+        real k2 = 1;
+        label(rotate(180+GetDegrees(A, B)) * "$p-c$", B--C_0, -k2*NormalDir(A, B));
+        label(rotate(GetDegrees(B, C)) * "$p-c$", B--A_0, k2*NormalDir(B, C));
+
+        label(rotate(GetDegrees(A, C)) * "$p-b$", C--B_0, k2*NormalDir(A, C));
+        label(rotate(GetDegrees(B, C)) * "$p-b$", C--A_0, k2*NormalDir(B, C));
+
+        label(rotate(180+GetDegrees(A, B)) * "$c$", A--B, -k2*NormalDir(A, B));
+        label(rotate(GetDegrees(A, C)) * "$b$", A--C, k2*NormalDir(A, C));
+
+        label(rotate(GetDegrees(I_a, A_0)) * "$r_a$", I_a--A_0, k2*NormalDir(I_a, A_0));
+        label(rotate(GetDegrees(I_a, B_0)) * "$r_a$", I_a--B_0, -k2*NormalDir(I_a, B_0));
+        label(rotate(180+GetDegrees(I_a, C_0)) * "$r_a$", I_a--C_0, k2*NormalDir(I_a, C_0));
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $ABC$, в котором $a = BC$, $b = AC$, $c = AB$, $p = \frac{a+b+c}{2}$, а вневписанная окружность, соответствующая вершине $A$, с радиусом $r_a$ касается прямых $BC$, $AC$, $AB$ в точках $A_0$, $B_0$, $C_0$ соответственно.
+
+Докажем, что $S_{ABC} = (p-a) \cdot r_a$.
+
+$AC_0 = AB_0 = p$ - как отрезки касательных $\Rightarrow$ $BC_0 = BA_0 = p - c$, $CB_0 = CA_0 = p - b$
+
+$\triangle BA_0I_a = \triangle BC_0I_a$ - по трём сторонам ($BA_0 = BC_0$, $A_0I_a = C_0I_a$, $BI_a$ - общая)
+
+Аналогично, $\triangle CA_0I_a = \triangle CB_0I_a$.
+
+$S_{ABC} = S_{AB_0I_a} + S_{AC_0I_a} - S_{CB_0I_a} - S_{CA_0I_a} - S_{BA_0I_a} - S_{BC_0I_a} = 2S_{AB_0I_a} - 2S_{BCI_a} = p \cdot r_a - a \cdot r_a = (p - a) \cdot r_a$
