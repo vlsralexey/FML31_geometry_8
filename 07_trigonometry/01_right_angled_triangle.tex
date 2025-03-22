@@ -1,0 +1,105 @@
+\begin{center}
+	\begin{asy}
+		size(4cm);
+		
+		point A=(0,3), B=(4,0), C=(0,0);
+		
+		dot("$A$", A, NW, PointPen);
+		dot("$B$", B, SE, PointPen);
+		dot("$C$", C, SW, PointPen);
+		
+		draw(segment(line(A, C)));
+		draw(segment(line(B, C)));
+		draw(segment(line(A, B)));
+		perpendicularmark(line(C, A), line(C, B), quarter=4);
+		
+		markangle("$\alpha$", radius=13, line(A, C), line(A, B));
+		label("$a$", B--C, S);
+		label("$b$", A--C, W);
+		label("$c$", A--B, NE);
+	\end{asy}
+\end{center}
+
+\begin{defenv}
+	\simpledefine{Синусом острого угла в прямоугольном треугольнике называется отношение противолежащего катета к гипотенузе.}
+	$$\sin{\alpha}=\frac{a}{c}$$
+	
+	\simpledefine{Косинусом острого угла в прямоугольном треугольнике называется отношение прилежащего катета к гипотенузе.}
+	$$\cos{\alpha}=\frac{b}{c}$$
+	
+	\simpledefine{Тангенсом острого угла в прямоугольном треугольнике называется отношение длин противолежащего катета к прилежащему.}
+	$$\tg{\alpha}=\frac{a}{b}$$
+	
+	\simpledefine{Котангенсом острого угла в прямоугольном треугольнике называется отношение длин прилежащего катета к противолежащему.}
+	$$\ctg{\alpha}=\frac{b}{a}$$
+\end{defenv}
+
+\textbf{(Th) (Основное тригонометрическое тождество)} В прямоугольном треугольнике $\triangle ABC$ с $\angle C = 90^\circ$ и $\angle A = \alpha$:
+$$\sin^2\alpha + \cos^2\alpha = 1$$
+
+\textbf{Доказательство.}
+\begin{align*}
+	&a^2 + b^2 = c^2 \text{ - по теореме Пифагора} \Rightarrow\\
+	&\sin^2\alpha + \cos^2\alpha = \frac{a^2}{c^2} + \frac{b^2}{c^2} = \frac{a^2 + b^2}{c^2} = 1
+\end{align*}
+
+\textbf{(Th) (Зависимость тангенса и котангенса от синуса и косинуса в прямоугольном треугольнике)} В прямоугольном треугольнике $\triangle ABC$ с $\angle C = 90^\circ$ и $\angle A = \alpha$:
+$$\tg{\alpha}=\frac{\sin{\alpha}}{\cos{\alpha}}, \qquad \ctg{\alpha}=\frac{\cos{\alpha}}{\sin{\alpha}}$$
+
+\textbf{Доказательство.}
+Пусть $a = BC$, $b = AC$, $c = AB$. Тогда:
+\begin{align*}
+\tg{\alpha}&=\frac{a}{b}=\frac{a}{c} \cdot \frac{c}{b}=\frac{\sin{\alpha}}{\cos{\alpha}}\\
+\ctg{\alpha}&=\frac{b}{a}=\frac{b}{c} \cdot \frac{c}{a}=\frac{\cos{\alpha}}{\sin{\alpha}}
+\end{align*}
+
+\textbf{(Th) (Теорема о независимости синуса, косинуса, тангенса, котангенса острого угла от прямоугольного треугольника)}
+Синус, косинус, тангенс, котангенс острого угла не зависят от сторон прямоугольного треугольника, в котором он находится.
+
+\begin{center}
+	\begin{asy}
+		size(8cm);
+		
+		point A1=(0,4), B1=(3,0), C1=(0,0);
+		point A2=(0,5), B2=(3.75,0), C2=(0,0);
+		point shift = (6.5, 0);
+		
+		dot("$A_1$", A1, NW, PointPen);
+		dot("$B_1$", B1, SE, PointPen);
+		dot("$C_1$", C1, SW, PointPen);
+		
+		draw(segment(line(A1, C1)));
+		draw(segment(line(B1, C1)));
+		draw(segment(line(A1, B1)));
+		perpendicularmark(line(C1, A1), line(C1, B1), quarter=4);
+		markangle("$\alpha$", radius=13, line(A1, C1), line(A1, B1));
+		
+		A2 = A2 + shift;
+		B2 = B2 + shift;
+		C2 = C2 + shift;
+		
+		dot("$A_2$", A2, NW, PointPen);
+		dot("$B_2$", B2, SE, PointPen);
+		dot("$C_2$", C2, SW, PointPen);
+		
+		draw(segment(line(A2, C2)));
+		draw(segment(line(B2, C2)));
+		draw(segment(line(A2, B2)));
+		perpendicularmark(line(C2, A2), line(C2, B2), quarter=4);
+		markangle("$\alpha$", radius=13, line(A2, C2), line(A2, B2));
+	\end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим прямоугольные треугольники $\triangle A_1B_1C_1$ и $\triangle A_2B_2C_2$ такие, что $\angle C_1 = \angle C_2 = 90^\circ$ и $\angle A_1 = \angle A_2 = \alpha$.
+
+Докажем, что синусы, косинусы, тангенсы и котангенсы углов $\angle A_1$ и $\angle A_2$ в соответствующих прямоугольниках равны.
+
+$\triangle A_1B_1C_1 \sim \triangle A_2B_2C_2$ - по двум углам ($\angle C_1 = \angle C_2$ и $\angle A_1 = \angle A_2$)
+
+Из подобия следует:
+\begin{align*}
+	\frac{B_1C_1}{B_2C_2} = \frac{A_1B_1}{A_2B_2} &\Rightarrow \frac{B_1C_1}{A_1B_1} = \frac{B_2C_2}{A_2B_2} = \sin{\alpha}\\
+	\frac{A_1C_1}{A_2C_2} = \frac{A_1B_1}{A_2B_2} &\Rightarrow \frac{A_1C_1}{A_1B_1} = \frac{A_2C_2}{A_2B_2} = \cos{\alpha}\\
+	\frac{B_1C_1}{B_2C_2} = \frac{A_1C_1}{A_2C_2} &\Rightarrow \frac{B_1C_1}{A_1C_1} = \frac{B_2C_2}{A_2C_2} = \tg{\alpha}\\
+	\frac{A_1C_1}{A_2C_2} = \frac{B_1C_1}{B_2C_2} &\Rightarrow \frac{A_1C_1}{B_1C_1} = \frac{A_2C_2}{B_2C_2} = \ctg{\alpha}\\
+\end{align*}

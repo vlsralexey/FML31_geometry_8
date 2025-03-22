@@ -1,0 +1,135 @@
+\textbf{(Th)} В треугольнике со сторонами $a$, $b$ и $c$ и углом $\alpha$ против стороны $a$ выполняется равенство:
+$$a^2 = b^2 + c^2 - 2bc\cdot \cos \alpha$$
+
+\textbf{Доказательство.} Рассмотрим треугольник $\triangle ABH$, в котором проведна высота $BH$. Пусть $a = BC$, $b = AC$, $c = AB$, $\alpha = \angle A$.
+\begingroup
+\renewcommand\labelenumi{\theenumi)}
+\begin{enumerate}
+    \item $\angle A$ острый
+    \begin{center}
+        \begin{asy}
+            size(6cm);
+
+            point A = (0, 0), B = (2, 4), C = (6, 0);
+            point H = (B.x, 0);
+
+            dot("$A$", A, SW, p=PointPen);
+            dot("$B$", B, NW, p=PointPen);
+            dot("$C$", C, SE, p=PointPen);
+            dot("$H$", H, S, p=PointPen);
+
+            draw(A--B--C--cycle);
+            draw(B--H);
+
+            perpendicularmark(line(B, H), line(A, C), quarter=2);
+
+            label("$a$", B--C, NormalDir(B, C));
+            label("$b$", A--C, S);
+            label("$c$", A--B, NormalDir(A, B));
+
+            markangle("$\alpha$", radius=10, C, A, B);
+        \end{asy}
+    \end{center}
+
+    По теореме Пифагора для треугольника $\triangle BHC$ (независимо от того, по какую сторону относительно точки $C$ на прямой $AC$ лежит точка $H$):
+    $$a^2 = BH^2 + CH^2$$
+
+    Из прямоугольного треугольника $\triangle ABH$:
+    $$AH = c \cdot \cos \alpha,\ BH=c \cdot \sin \alpha$$
+    Следовательно:
+    \begin{gather*}
+        a^2=BH^2+CH^2 = BH^2+(b-AH)^2 =\\
+        = BH^2+b^2-2b \cdot AH + AH^2=\\
+        =c^2 \cdot \sin^2 \alpha + b^2 - 2b \cdot c \cdot \cos \alpha + c^2 \cdot \cos^2 \alpha =\\
+        =b^2+c^2 \cdot (\sin^2 \alpha + \cos^2 \alpha) - 2bc \cdot \cos \alpha = b^2 + c^2 - 2bc \cdot \cos \alpha
+    \end{gather*}
+
+    \item $\angle A$ прямой
+    \begin{center}
+        \begin{asy}
+            size(6cm);
+    
+            point A = (0, 0), B = (0, 4), C = (6, 0);
+    
+            dot("$A$", A, SW, p=PointPen);
+            dot("$B$", B, NW, p=PointPen);
+            dot("$C$", C, SE, p=PointPen);
+    
+            draw(A--B--C--cycle);
+    
+            perpendicularmark(line(B, A), line(A, C), quarter=2);
+            label("$a$", B--C, NormalDir(B, C));
+            label("$b$", A--C, S);
+            label("$c$", A--B, NW);
+            label(rotate(45)*"$\alpha=90^\circ$", (0, 0), 5*NE);
+        \end{asy}
+    \end{center}
+
+    $\alpha = 90^\circ \Rightarrow \cos \alpha = 0$
+
+    По теореме Пифагора для треугольника $\triangle ABC$:
+    $$a^2 = b^2 + c^2 = b^2 + c^2 - 2bc \cdot \cos \alpha$$
+
+    \item $\angle A$ тупой
+    \begin{center}
+        \begin{asy}
+            size(6cm);
+
+            point A = (0, 0), B = (-2, 4), C = (6, 0);
+            point H = (B.x, 0);
+
+            dot("$A$", A, S, p=PointPen);
+            dot("$B$", B, NW, p=PointPen);
+            dot("$C$", C, SE, p=PointPen);
+            dot("$H$", H, SW, p=PointPen);
+
+            draw(A--B--C--cycle);
+            draw(B--H);
+            draw(A--H);
+
+            perpendicularmark(line(B, H), line(A, C), quarter=2);
+
+            label("$a$", B--C, NormalDir(B, C));
+            label("$b$", A--C, S);
+            label("$c$", A--B, NormalDir(A, B));
+
+            markangle("$\alpha$", radius=10, C, A, B);
+        \end{asy}
+    \end{center}
+
+    По теореме Пифагора для треугольника $\triangle BHC$ (независимо от того, по какую сторону относительно точки $C$ на прямой $AC$ лежит точка $H$):
+    $$a^2 = BH^2 + CH^2$$
+
+    Из прямоугольного треугольника $\triangle ABH$:
+    \begin{align*}
+        &AH = c \cdot \cos (180^\circ-\alpha) = -c \cdot \cos \alpha\\
+        &BH = c \cdot \sin (180^\circ-\alpha) = c \cdot \sin \alpha
+    \end{align*}
+
+    Следовательно:
+    \begin{gather*}
+        a^2=BH^2+CH^2 = BH^2+(b+AH)^2 =\\
+        = BH^2+b^2+2b \cdot AH + AH^2=\\
+        =c^2 \cdot \sin^2 \alpha + b^2 - 2b \cdot c \cdot \cos \alpha + c^2 \cdot \cos^2 \alpha =\\
+        =b^2+c^2 \cdot (\sin^2 \alpha + \cos^2 \alpha) - 2bc \cdot \cos \alpha = b^2 + c^2 - 2bc \cdot \cos \alpha
+    \end{gather*}
+\end{enumerate}
+\endgroup
+
+\textbf{(Th) (Следствие из теоремы косинусов)} Пусть в треугольнике $\triangle ABC$ со сторонами $a$, $b$, $c$, в котором $a$ - наибольшая сторона. Тогда:
+\begin{align*}
+    \triangle ABC \text{ - остроугольный} &\Leftrightarrow a^2<b^2+c^2 \\
+    \triangle ABC \text{ - прямоугольный} &\Leftrightarrow a^2=b^2+c^2 \\
+    \triangle ABC \text{ - тупоугольный} &\Leftrightarrow a^2>b^2+c^2
+\end{align*}
+
+\textbf{Доказательство.} Рассмотрим треугольник $ABC$, в котором $BC$ - наибольшая сторона. Пусть $a=BC$, $b=AC$, $c=AB$.
+
+$BC$ - наибольшая сторона $\Rightarrow$ $\angle A$ - наибольший угол
+
+Следовательно:
+\begin{align*}
+    \triangle ABC \text{ - остроугольный} \Leftrightarrow \angle A < 90^\circ &\Leftrightarrow a^2<b^2+c^2\\
+    \triangle ABC \text{ - прямоугольный} \Leftrightarrow \angle A = 90^\circ &\Leftrightarrow a^2=b^2+c^2\\
+    \triangle ABC \text{ - тупоугольный} \Leftrightarrow \angle A > 90^\circ &\Leftrightarrow a^2>b^2+c^2\\
+\end{align*}

@@ -1,0 +1,136 @@
+\vspace{\thskip}
+\begin{defenv}
+	\simpledefine{Синусом угла $\alpha$ называется ордината точки, полученной при повороте вокруг начала координат точки $(1, 0)$ на угол $\alpha$ против часовой стрелки.}
+	
+	\simpledefine{Косинусом угла $\alpha$ называется абсцисса точки, полученной при повороте вокруг начала координат точки $(1, 0)$ на угол $\alpha$ против часовой стрелки.}
+	
+	\simpledefine{Тангенсом угла $\alpha$ называется отношение ординаты и абсциссы точки, полученной при повороте вокруг начала координат точки $(1, 0)$ на угол $\alpha$ против часовой стрелки, если оно существует.}
+\end{defenv}
+\begin{defenv}	
+	\simpledefine{Котангенсом угла $\alpha$ называется отношение абсциссы и ординаты точки, полученной при повороте вокруг начала координат точки $(1, 0)$ на угол $\alpha$ против часовой стрелки, если оно существует.}
+\end{defenv}
+
+\begin{center}
+	\begin{asy}
+	size(8cm);
+	
+	real r = 1.5;
+	
+	draw((-r,0)--(r,0), arrow=Arrow(
+	arrowhead=DefaultHead,size=3mm,angle=15,filltype=Fill));
+	label("$x$", (0.95*r, 0), 2*S);
+	
+	draw((0,-r)--(0,r), arrow=Arrow(arrowhead=DefaultHead,size=3mm,angle=15,filltype=Fill));
+	label("$y$", (0, 0.95*r), 2*W);
+	
+	circle w = circle((point)(0, 0), 1);
+	draw(w);
+	
+	dot("$0$", (0, 0), 2*SW);
+	dot("$1$", (1, 0), 2*SE);
+	dot("$1$", (0, 1), 2*NW);
+	
+	point X = (0.6, 0.8);
+	dot("$(x, y)$", X, NE);
+	
+	draw(segment(line((0, 0), X)));
+	markangle("$\alpha$", radius=11, line((0,0), (1, 0)), line((0, 0), X));
+	
+	label("$\sin \alpha = y$", (2, 0.45), align=E);
+	label("$\cos \alpha = x$", (2, 0.15), align=E);
+	label("$\tg \alpha = \frac{y}{x}$", (2, -0.15), align=E);
+	label("$\ctg \alpha = \frac{x}{y}$", (2, -0.45), align=E);
+	\end{asy}
+\end{center}
+
+\textbf{(Th) (Зависимость тангенса и котангенса от синуса и косинуса)}
+$$\tg{\alpha}=\frac{\sin{\alpha}}{\cos{\alpha}}, \qquad \ctg{\alpha}=\frac{\cos{\alpha}}{\sin{\alpha}}$$
+
+\textbf{Доказательство.} Пусть при повороте вокруг начала координат на угол $\alpha$ против часовой стрелки точка $(1, 0)$ переходит в точку $(x, y)$. Тогда:
+\begin{align*}
+	\tg{\alpha}&=\frac{y}{x}=\frac{\sin{\alpha}}{\cos{\alpha}}\\
+	\ctg{\alpha}&=\frac{x}{y}=\frac{\cos{\alpha}}{\sin{\alpha}}
+\end{align*}
+
+\textbf{(Th) (Теорема о равенстве синусов смежных углов)} Синусы двух смежных углов равны.
+
+\textbf{(Th)} Косинусы двух смежных углов противоположны.
+
+\textbf{Доказательство.} Рассмотрим угол $\alpha$ такой, что $0^\circ \leqslant \alpha \leqslant 180^\circ$.
+
+Докажем, что $\sin \alpha = \sin(180^\circ-\alpha)$ и $\cos \alpha = -\cos(180^\circ-\alpha)$
+
+Не умаляя общности, можно считать, что $0 \leqslant \alpha \leqslant 90^\circ$.
+
+\begingroup
+
+\renewcommand\labelenumi{\theenumi)}
+
+\begin{enumerate}
+\item $\alpha = 90^\circ$
+$$\sin \alpha = \sin 90^\circ = \sin(180^\circ - \alpha)$$
+$$\cos \alpha = \cos 90^\circ = 0 = -\cos 90^\circ = -\cos(180^\circ - \alpha)$$
+
+\item $\alpha = 0^\circ$
+$$\sin \alpha = \sin 0^\circ = 0 = \sin 180^\circ = \sin(180^\circ - \alpha)$$
+$$\cos \alpha = \cos 0^\circ = 1 = -\cos 180^\circ = -\cos(180^\circ - \alpha)$$
+	
+\item $\alpha < 90^\circ$
+
+\begin{center}
+	\begin{asy}
+	size(7cm);
+	
+	real r = 1.5;
+	
+	draw((-r,0)--(r,0), arrow=Arrow(
+	arrowhead=DefaultHead,size=3mm,angle=15,filltype=Fill));
+	label("$x$", (0.95*r, 0), 2*S);
+	
+	draw((0,-r)--(0,r), arrow=Arrow(arrowhead=DefaultHead,size=3mm,angle=15,filltype=Fill));
+	label("$y$", (0, 0.95*r), 2*W);
+	
+	circle w = circle((point)(0, 0), 1);
+	draw(w);
+	
+	dot("$O$", (0, 0), SW);
+	
+	point A1 = (0.6, 0.8);
+	point H1 = (0.6, 0);
+	point A2 = (-0.6, 0.8);
+	point H2 = (-0.6, 0);
+	
+	dot("$A_1$", A1, NE);
+	dot("$H_1$", H1, S);
+	dot("$A_2$", A2, NW);
+	dot("$H_2$", H2, S);
+	
+	draw(segment(line((0, 0), A1)));
+	draw(segment(line(A1, H1)));
+	perpendicularmark(line((0, 0), (1, 0)), line(A1, H1), quarter=2);
+	markangle("$\alpha$", radius=11, line((0, 0), (1, 0)), line((0, 0), A1));
+	
+	draw(segment(line((0, 0), A2)));
+	draw(segment(line(A2, H2)));
+	perpendicularmark(line((0, 0), (1, 0)), line(A2, H2), quarter=1);
+	markangle("$\alpha$", radius=11, line((0, 0), A2), line((0, 0), (1, 0)));
+	\end{asy}
+\end{center}
+
+Пусть при повороте вокруг начала координат на угол $\alpha$ против часовой стрелки точка $(1, 0)$ переходит в точку $A_1$, а при повороте вокруг начала координат на угол $180^\circ - \alpha$ против часовой стрелки переходит в точку $A_2$.
+
+$0^\circ < \alpha < 90^\circ \Rightarrow 0^\circ < \alpha < 90^\circ < 180^\circ - \alpha < 180^\circ \Rightarrow$ ординаты $A_1$ и $A_2$ положительны, абсцисса $A_1$ положительна, а абсцисса $A_2$ отрицательна $\Rightarrow \sin \alpha > 0$, $\sin(180^\circ - \alpha) > 0$, $\cos \alpha > 0$, $\cos(180^\circ - \alpha) < 0$.
+
+Пусть $H_1$ и $H_2$ - проекции $A_1$ и $A_2$ на ось $Ox$ соответственно.
+
+Тогда: $\sin \alpha = A_1H_1$, $\sin(180^\circ - \alpha) = A_2H_2$, $\cos \alpha = OH_1$, $\cos(180^\circ - \alpha) = -OH_2$
+
+$\angle A_2OH_2 = 180^\circ - \angle H_1OA_2 = 180^\circ - (180^\circ - \alpha) = \alpha = \angle A_1OH_1$
+
+$\triangle A_1H_1O = \triangle A_2H_2O$ - по стороне и двум прилежащим к ней углам ($OA_1 = OA_2 = 1$, $\angle A_1OH_1 = \angle A_2OH_2 = \alpha$, $\angle OA_1H_1 = \angle OA_2H_2 = 90^\circ - \alpha$) $\Rightarrow OH_1 = OH_2$, $A_1H_1 = A_2H_2$
+
+$\Rightarrow \sin \alpha = A_1H_1 = A_2H_2 = \sin(180^\circ-\alpha)$, $\cos \alpha = OH_1 = OH_2 = -\cos(180^\circ-\alpha)$
+
+\end{enumerate}
+
+\endgroup

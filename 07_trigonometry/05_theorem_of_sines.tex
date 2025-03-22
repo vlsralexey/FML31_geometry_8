@@ -1,0 +1,34 @@
+\textbf{(Th)} Стороны треугольника пропорциональны синусам противолежащих углов.
+
+\begin{center}
+    \begin{asy}
+        size(6cm);
+
+        point A = (0, 0), B = (2, 4), C = (6, 0);
+
+        dot("$A$", A, SW, p=PointPen);
+        dot("$B$", B, NW, p=PointPen);
+        dot("$C$", C, SE, p=PointPen);
+
+        draw(A--B--C--cycle);
+
+        label("$a$", B--C, NormalDir(B, C));
+        label("$b$", C--A, S);
+        label("$c$", A--B, NormalDir(A, B));
+
+        markangle("$\alpha$", n=1, radius=10, C, A, B);
+        markangle("$\beta$", n=2, radius=10, A, B, C);
+        markangle("$\gamma$", n=3, radius=10, B, C, A);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $ABC$ площади $S$. Пусть $a=BC$, $b=AC$, $c=AB$, $\alpha=\angle A$, $\beta=\angle B$, $\gamma=\angle C$.
+
+Докажем, что:
+$$\frac{a}{\sin \alpha} = \frac{b}{\sin \beta} = \frac{c}{\sin \gamma}$$
+
+Заметим, что:
+$$S = \frac{1}{2} \cdot b \cdot c \cdot \sin \alpha = \frac{1}{2} \cdot a \cdot c \cdot \sin \beta = \frac{1}{2} \cdot a \cdot b \cdot \sin \gamma$$
+
+Поделим каждую часть на $\frac{abc}{2}$:
+$$\frac{\sin \alpha}{a}=\frac{\sin \beta}{b}=\frac{\sin \gamma}{c}\ \Rightarrow\ \frac{a}{\sin \alpha} = \frac{b}{\sin \beta} = \frac{c}{\sin \gamma}$$

@@ -1,0 +1,196 @@
+\textbf{(Th)} Площадь треугольника равна половине произведения двух его сторон на синус угла между ними.
+
+\begin{center}
+    \begin{asy}
+        size(10cm);
+
+        point A = (0, 0), B = (2, 4), C = (6, 0);
+        point H = (2, 0);
+
+        dot("$A$", A, SW, p=PointPen);
+        dot("$B$", B, NW, p=PointPen);
+        dot("$C$", C, SE, p=PointPen);
+        dot("$H$", H, S, p=PointPen);
+
+        draw(A--B--C--cycle);
+        draw(B--H);
+
+        perpendicularmark(line(B, H), line(A, C), quarter=2);
+        label(rotate(-90)*"$c\cdot\sin\alpha$", B--H, E);
+        label("$b$", A--C, S);
+        label("$c$", A--B, NW);
+
+        markangle("$\alpha$", radius=10, C, A, B);
+
+        label("$S = \frac{1}{2} \cdot b \cdot c \cdot \sin \alpha$", (7, 2), fontsize(12pt), align=E);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим треугольник $\triangle ABC$ площади $S$, в котором проведена высота $BH$. Пусть $\alpha = \angle BAC$, $b=AC$, $a=AB$.
+
+Докажем, что $S = \frac{1}{2} \cdot b \cdot c \cdot \sin\alpha$.
+
+\begingroup
+
+\renewcommand\labelenumi{\theenumi)}
+
+\begin{enumerate}
+    \item $\angle A$ острый
+    
+    $BH = c \cdot \sin \alpha$ - из треугольника $\triangle ABH$
+    $$S = \frac{1}{2} \cdot b \cdot BH = \frac{1}{2} \cdot b \cdot c \cdot \sin\alpha$$
+
+    \item $\angle A$ прямой
+    
+    \begin{center}
+        \begin{asy}
+            size(6cm);
+    
+            point A = (0, 0), B = (0, 4), C = (6, 0);
+    
+            dot("$A$", A, SW, p=PointPen);
+            dot("$B$", B, NW, p=PointPen);
+            dot("$C$", C, SE, p=PointPen);
+    
+            draw(A--B--C--cycle);
+    
+            perpendicularmark(line(B, A), line(A, C), quarter=2);
+            label("$b$", A--C, S);
+            label("$c$", A--B, NW);
+            label(rotate(45)*"$\alpha=90^\circ$", (0, 0), 5*NE);
+        \end{asy}
+    \end{center}
+    
+    $$S = \frac{1}{2} \cdot b \cdot c = \frac{1}{2} \cdot b \cdot c \cdot \sin 90^\circ = \frac{1}{2} \cdot b \cdot c \cdot \sin\alpha$$
+
+    \item $\angle A$ тупой
+    
+    \begin{center}
+        \begin{asy}
+            size(8cm);
+    
+            point A = (0, 0), B = (-2, 4), C = (6, 0);
+            point H = (-2, 0);
+    
+            dot("$A$", A, SW, p=PointPen);
+            dot("$B$", B, NW, p=PointPen);
+            dot("$C$", C, SE, p=PointPen);
+            dot("$H$", H, S, p=PointPen);
+    
+            draw(A--B--C--cycle);
+            draw(B--H);
+            draw(A--H);
+    
+            perpendicularmark(line(B, H), line(A, C), quarter=2);
+            label(rotate(90)*"$c\cdot\sin\alpha$", B--H, W);
+            label("$b$", A--C, S);
+            label("$c$", A--B, NormalDir(A, B));
+    
+            markangle("$\alpha$", radius=10, C, A, B);
+        \end{asy}
+    \end{center}
+
+    $BH = c \cdot \sin (180^\circ-\alpha)$ - из треугольника $\triangle ABH$
+    $$S = \frac{1}{2} \cdot b \cdot BH = \frac{1}{2} \cdot b \cdot c \cdot \sin (180^\circ-\alpha)=\frac{1}{2} \cdot b \cdot c \cdot \sin\alpha$$
+\end{enumerate}
+\endgroup
+
+\textbf{(Th)} Площадь параллелограмма равна произведению двух соседних его сторон на синус угла между ними.
+
+\begin{center}
+    \begin{asy}
+        size(6cm);
+    
+        point A = (0,0), B = (1,3), C = (7,3), D = (6,0);
+    
+        dot("$A$", A, SW, PointPen);
+        dot("$B$", B, NW, PointPen);
+        dot("$C$", C, NE, PointPen);
+        dot("$D$", D, SE, PointPen);
+
+        draw(A--B--C--D--cycle);
+        markangle("$\alpha$", radius=10, D, A, B);
+        label("$a$", A--B, NormalDir(A, B));
+        label("$b$", A--D, S);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим параллелограмм $ABCD$ площади $S$. Пусть $\alpha = \angle BAD$, $a = AB$, $b = AD$.
+
+Докажем, что $S = a \cdot b \cdot \sin \alpha$.
+$$\triangle ABD = \triangle CDB \Rightarrow S = 2S_{ABD} = 2 \cdot \frac{1}{2} \cdot a \cdot b \cdot \sin \alpha = a \cdot b \cdot \sin \alpha$$
+
+\textbf{(Th)} Площадь четырёхугольника равна половине произведения диагоналей на синус угла между ними.
+
+\begin{center}
+    \begin{asy}
+        size(6cm);
+
+        point A = (0, 0), B = (1, 3), C = (5, 4), D = (8, -2);
+        point O = intersectionpoint(line(A, C), line(B, D));
+
+        dot("$A$", A, SW, p=PointPen);
+        dot("$B$", B, NW, p=PointPen);
+        dot("$C$", C, NE, p=PointPen);
+        dot("$D$", D, SE, p=PointPen);
+        dot("$O$", O, 1.5*S, p=PointPen);
+
+        draw(A--B--C--D--cycle);
+        draw(A--C);
+        draw(B--D);
+
+        markangle("$\alpha$", radius=10, D, O, C);
+    \end{asy}
+\end{center}
+
+\textbf{Доказательство.} Рассмотрим четырёхугольник $ABCD$ площади $S$. Пусть прямые $AC$ и $BD$ пересекаются в точке $O$, а угол между ними равен $\alpha$.
+
+Докажем, что $S = \frac{1}{2} \cdot AC \cdot BD \cdot \sin \alpha$.
+
+\begingroup
+\renewcommand\labelenumi{\theenumi)}
+
+\begin{enumerate}
+    \item $ABCD$ выпуклый
+    
+    Тогда точка $O$ лежит на отрезках $AC$ и $BD$.
+    \begin{gather*}
+        S = S_{AOB} + S_{BOC} + S_{COD} + S_{DOA} =\\
+        = \frac{1}{2} \cdot \sin \alpha \cdot (AO \cdot BO + BO \cdot CO + CO \cdot DO + DO \cdot AO) =\\
+        = \frac{1}{2} \cdot \sin \alpha \cdot (AO + CO) \cdot (BO + DO) =\\
+        = \frac{1}{2} \cdot AC \cdot BD \cdot \sin \alpha
+    \end{gather*}
+
+    \item $ABCD$ невыпуклый
+    
+    Тогда, не умаляя общности, можно считать, что точка $O$ лежит на отрезке $BD$ и на продолжении отрезка $AC$ за точку $C$.
+
+    \begin{center}
+        \begin{asy}
+            size(6cm);
+    
+            point A = (0, 0), B = (6, 5), C = (5, 1), D = (8, -2);
+            point O = intersectionpoint(line(A, C), line(B, D));
+    
+            dot("$A$", A, SW, p=PointPen);
+            dot("$B$", B, NE, p=PointPen);
+            dot("$C$", C, NW, p=PointPen);
+            dot("$D$", D, SE, p=PointPen);
+            dot("$O$", O, NE, p=PointPen);
+    
+            draw(A--B--C--D--cycle);
+            draw(A--C);
+            draw(B--D, dashed);
+            draw(C--O, dashed);
+    
+            markangle("$\alpha$", radius=10, B, O, C);
+        \end{asy}
+    \end{center}
+    \begin{gather*}
+        S = S_{AOB} - S_{BOC} + S_{AOD} - S_{COD} =\\
+        = \frac{1}{2} \cdot \sin \alpha \cdot (AO \cdot BO - BO \cdot CO + AO \cdot DO - CO \cdot DO) =\\
+        = \frac{1}{2} \cdot \sin \alpha \cdot (AO - CO) \cdot (BO + DO) =\\
+        = \frac{1}{2} \cdot AC \cdot BD \cdot \sin \alpha
+    \end{gather*}
+\end{enumerate}
+\endgroup

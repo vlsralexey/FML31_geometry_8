@@ -1,0 +1,151 @@
+\begin{enumerate}
+\item $30^\circ$, $60^\circ$
+\begin{center}
+    \begin{asy}
+        size(5cm);
+
+        real a = 1;
+        real b = a * Tan(30);
+
+        point C = (a, 0);
+        point A = (0, 0);
+        point B = (a, b);
+
+        dot("$A$", A, SW, p=PointPen);
+        dot("$B$", B, NE, p=PointPen);
+        dot("$C$", C, SE, p=PointPen);
+
+        draw(A--B--C--cycle);
+        perpendicularmark(line(A, C), line(B, C), quarter=2);
+        markangle("$30^\circ$", radius=20, C, A, B);
+        markangle("$60^\circ$", radius=20, A, B, C);
+
+        label("$x$", B--C, E);
+        label("$\sqrt{3}x$", A--C, S);
+        label("$2x$", A--B, NormalDir(A, B));
+    \end{asy}
+\end{center}
+
+Рассмотрим прямоугольный треугольник $ABC$, где $\angle{C}=90^\circ$, $\angle{A}=30^\circ$. Тогда: $\angle B = 90^\circ - \angle A = 60^\circ$. Пусть $BC=x$.
+
+По свойству прямоугольного треугольника с углом $30^\circ$: $AB=2BC=2x$. По теореме Пифагора: $AB^2=AC^2+BC^2$, откуда:
+$$AC=\sqrt{AB^2-BC^2}=\sqrt{4x^2-x^2}=\sqrt{3}x$$
+
+Следовательно:
+\begin{align*}
+    &\sin 30^\circ = \frac{AC}{AB} = \frac{\sqrt{3}x}{2x} = \frac{\sqrt{3}}{2} & &\cos 30^\circ = \frac{BC}{AB} = \frac{x}{2x} = \frac{1}{2} \\
+    &\tg 30^\circ = \frac{AC}{BC} = \frac{\sqrt{3}x}{x} = \sqrt{3} & &\ctg 30^\circ = \frac{BC}{AC} = \frac{x}{\sqrt{3}x} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}
+\end{align*}
+
+Аналогично:
+\begin{align*}
+    &\sin 60^\circ = \frac{AC}{AB} = \frac{\sqrt{3}x}{2x} = \frac{\sqrt{3}}{2} & &\cos 60^\circ = \frac{BC}{AB} = \frac{x}{2x} = \frac{1}{2} \\
+    &\tg 60^\circ = \frac{AC}{BC} = \frac{\sqrt{3}x}{x} = \sqrt{3} & &\ctg 60^\circ = \frac{BC}{AC} = \frac{x}{\sqrt{3}x} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}
+\end{align*}
+
+\item $45^\circ$
+\begin{center}
+    \begin{asy}
+        size(5cm);
+
+        real a = 1;
+        real b = a * Tan(45);
+
+        point C = (a, 0);
+        point A = (0, 0);
+        point B = (a, b);
+
+        dot("$A$", A, SW, p=PointPen);
+        dot("$B$", B, NE, p=PointPen);
+        dot("$C$", C, SE, p=PointPen);
+
+        draw(A--B--C--cycle);
+        perpendicularmark(line(A, C), line(B, C), quarter=2);
+        markangle("$45^\circ$", radius=20, C, A, B);
+
+        label("$x$", B--C, E);
+        label("$x$", A--C, S);
+        label("$\sqrt{2}x$", A--B, NormalDir(A, B));
+    \end{asy}
+\end{center}
+
+Рассмотрим прямоугольный треугольник $ABC$, где $\angle{C}=90^\circ$, $\angle{A}=30^\circ$. Пусть $BC=x$.
+
+Прямоугольный треугольник с углом $45^\circ$ является равнобедренным, поэтому $AC=BC=x$. По теореме Пифагора: $AB^2=AC^2+BC^2=2x^2$. Следовательно: $AB=\sqrt{2}x$.
+
+Тогда:
+\begin{align*}
+    &\sin 45^\circ = \frac{AC}{AB} = \frac{x}{\sqrt{2}x} = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}\\
+    &\cos 45^\circ = \frac{BC}{AB} = \frac{x}{\sqrt{2}x} = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2} \\
+    &\tg 45^\circ = \frac{AC}{BC} = \frac{x}{x} = 1\\
+    &\ctg 45^\circ = \frac{BC}{AC} = \frac{x}{x} = 1
+\end{align*}
+
+\end{enumerate}
+
+\newcommand{\cellcontent}[2]{%
+  \parbox[c][#1][c]{0.85cm}{\centering #2}%
+}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    \cellcontent{0.7cm}{$\displaystyle \alpha$} &
+    \cellcontent{0.7cm}{$\displaystyle 0^\circ$} &
+    \cellcontent{0.7cm}{$\displaystyle 30^\circ$} &
+    \cellcontent{0.7cm}{$\displaystyle 45^\circ$} &
+    \cellcontent{0.7cm}{$\displaystyle 60^\circ$} &
+    \cellcontent{0.7cm}{$\displaystyle 90^\circ$} &
+    \cellcontent{0.7cm}{$\displaystyle 120^\circ$} &
+    \cellcontent{0.7cm}{$\displaystyle 135^\circ$} &
+    \cellcontent{0.7cm}{$\displaystyle 150^\circ$} &
+    \cellcontent{0.7cm}{$\displaystyle 180^\circ$} \\
+    \hline
+    \cellcontent{1.4cm}{$\displaystyle \sin \alpha$} &
+    \cellcontent{1.4cm}{$\displaystyle 0$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{1}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{\sqrt{2}}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{\sqrt{3}}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle 1$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{\sqrt{3}}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{\sqrt{2}}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{1}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle 0$} \\
+    \hline
+    \cellcontent{1.4cm}{$\displaystyle \cos \alpha$} &
+    \cellcontent{1.4cm}{$\displaystyle 1$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{\sqrt{3}}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{\sqrt{2}}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{1}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle 0$} &
+    \cellcontent{1.4cm}{$\displaystyle -\frac{1}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle -\frac{\sqrt{2}}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle -\frac{\sqrt{3}}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle -1$} \\
+    \hline
+    \cellcontent{1.4cm}{$\displaystyle \tg \alpha$} &
+    \cellcontent{1.4cm}{$\displaystyle 0$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{\sqrt{3}}{2}$} &
+    \cellcontent{1.4cm}{$\displaystyle 1$} &
+    \cellcontent{1.4cm}{$\displaystyle \sqrt{3}$} &
+    \cellcontent{1.4cm}{-} &
+    \cellcontent{1.4cm}{$\displaystyle -\sqrt{3}$} &
+    \cellcontent{1.4cm}{$\displaystyle -1$} &
+    \cellcontent{1.4cm}{$\displaystyle -\frac{\sqrt{3}}{3}$} &
+    \cellcontent{1.4cm}{$\displaystyle 0$} \\
+    \hline
+    \cellcontent{1.4cm}{$\displaystyle \ctg \alpha$} &
+    \cellcontent{1.4cm}{-} &
+    \cellcontent{1.4cm}{$\displaystyle \sqrt{3}$} &
+    \cellcontent{1.4cm}{$\displaystyle 1$} &
+    \cellcontent{1.4cm}{$\displaystyle \frac{\sqrt{3}}{3}$} &
+    \cellcontent{1.4cm}{$\displaystyle 0$} &
+    \cellcontent{1.4cm}{$\displaystyle -\frac{\sqrt{3}}{3}$} &
+    \cellcontent{1.4cm}{$\displaystyle -1$} &
+    \cellcontent{1.4cm}{$\displaystyle -\sqrt{3}$} &
+    \cellcontent{1.4cm}{-} \\
+    \hline
+\end{tabular}
+\end{center}
+
+\textit{Остальные табличные значения тригонометрических функций легко получаются из определения и зависимостей синусов и косинусов смежных углов.}
