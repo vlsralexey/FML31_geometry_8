@@ -125,11 +125,14 @@ $$a^2 = b^2 + c^2 - 2bc\cdot \cos \alpha$$
 
 \textbf{Доказательство.} Рассмотрим треугольник $ABC$, в котором $BC$ - наибольшая сторона. Пусть $a=BC$, $b=AC$, $c=AB$.
 
+По теореме косинусов:
+$$a^2=b^2+c^2-2bc\cdot\cos \alpha \Rightarrow \cos \alpha = \frac{b^2+c^2-a^2}{2bc}$$
+
 $BC$ - наибольшая сторона $\Rightarrow$ $\angle A$ - наибольший угол
 
 Следовательно:
 \begin{align*}
-    \triangle ABC \text{ - остроугольный} \Leftrightarrow \angle A < 90^\circ &\Leftrightarrow a^2<b^2+c^2\\
-    \triangle ABC \text{ - прямоугольный} \Leftrightarrow \angle A = 90^\circ &\Leftrightarrow a^2=b^2+c^2\\
-    \triangle ABC \text{ - тупоугольный} \Leftrightarrow \angle A > 90^\circ &\Leftrightarrow a^2>b^2+c^2\\
+    \triangle ABC \text{ - остроугольный} \Leftrightarrow \angle A < 90^\circ \Leftrightarrow \cos \alpha > 0 &\Leftrightarrow a^2<b^2+c^2\\
+    \triangle ABC \text{ - прямоугольный} \Leftrightarrow \angle A = 90^\circ \Leftrightarrow \cos \alpha = 0 &\Leftrightarrow a^2=b^2+c^2\\
+    \triangle ABC \text{ - тупоугольный} \Leftrightarrow \angle A > 90^\circ \Leftrightarrow \cos \alpha < 0 &\Leftrightarrow a^2>b^2+c^2\\
 \end{align*}
