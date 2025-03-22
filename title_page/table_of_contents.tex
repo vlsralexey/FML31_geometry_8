@@ -2,6 +2,12 @@
   {\centering \normalfont \bfseries}{}{0pt}{\huge}
 \titlespacing*{\chapter}{0pt}{-30pt}{0pt}
 
+\makeatletter
+\renewcommand{\l@section}{
+  \@dottedtocline{1}{1.5em}{0em}
+}
+\makeatother
+
 \tableofcontents
 
 \titleformat{\chapter}[display]
